@@ -592,21 +592,53 @@ img{-webkit-user-drag:none;user-select:none}
   transition:transform .15s,box-shadow .15s;
   position:relative;overflow:hidden;
   cursor:pointer;
+  isolation:isolate;
+  z-index:0;
 }
 .btn::after{
   content:'';position:absolute;inset:0;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
   transform:translateX(-100%);
   transition:transform .6s var(--ease-out);
+  z-index:-1;
+  pointer-events:none;
+  opacity:.4;
 }
 .btn:hover::after{transform:translateX(100%)}
+
 .btn-primary{
-  background:var(--brand);color:#fff;
+  background:var(--brand);color:#fff !important;
   box-shadow:0 3px 0 #061a30;
 }
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 5px 0 #061a30}
-.cta-banner .btn-primary{background:#fff;color:var(--brand);box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.cta-banner .btn-primary:hover{box-shadow:0 5px 0 rgba(0,0,0,.15)}
+
+/* ===== FIX: CTA Banner Button Visibility ===== */
+.cta-banner .btn-primary,
+.cta-banner .btn-primary:link,
+.cta-banner .btn-primary:visited,
+.cta-banner .btn-primary:hover,
+.cta-banner .btn-primary:active,
+.cta-banner .btn-primary:focus{
+  background:#ffffff !important;
+  color:var(--brand,#0f2a4a) !important;
+  text-decoration:none !important;
+  box-shadow:0 3px 0 rgba(0,0,0,.15);
+}
+.cta-banner .btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 0 rgba(0,0,0,.15);
+  color:var(--brand,#0f2a4a) !important;
+}
+.cta-banner .btn-primary:active{
+  transform:translateY(1px);
+  box-shadow:0 2px 0 rgba(0,0,0,.15);
+  color:var(--brand,#0f2a4a) !important;
+}
+.cta-banner .btn-primary svg,
+.cta-banner .btn-primary i{
+  color:var(--brand,#0f2a4a) !important;
+  stroke:var(--brand,#0f2a4a) !important;
+}
 
 /* ===== FOOTER ===== */
 .footer{
@@ -710,6 +742,17 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 .nav-cta:hover,.nav-cta:active,.nav-cta:focus{
   color:#ffffff !important;
   text-decoration:none !important;
+}
+
+/* CTA banner override (must be AFTER the global rule above) */
+.cta-banner .btn-primary,
+.cta-banner .btn-primary:link,
+.cta-banner .btn-primary:visited,
+.cta-banner .btn-primary:hover,
+.cta-banner .btn-primary:active,
+.cta-banner .btn-primary:focus{
+  color:var(--brand,#0f2a4a) !important;
+  background:#ffffff !important;
 }
 </style>
 </head>
