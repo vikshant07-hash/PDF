@@ -516,6 +516,9 @@ img{-webkit-user-drag:none;user-select:none}
 .form-group input::placeholder,
 .form-group textarea::placeholder{color:#b8c2d0}
 
+/* ============================================
+   FIXED: Send Message Button — Text Always Visible
+   ============================================ */
 .submit-btn{
   display:inline-flex;
   align-items:center;
@@ -524,24 +527,59 @@ img{-webkit-user-drag:none;user-select:none}
   border:none;
   border-radius:12px;
   background:var(--brand);
-  color:#fff;
+  color:#ffffff !important;
   font-weight:600;
   font-size:.95rem;
   cursor:pointer;
   box-shadow:0 3px 0 #061a30;
-  transition:transform .15s,box-shadow .15s;
+  transition:transform .15s,box-shadow .15s,background .15s;
   position:relative;
   overflow:hidden;
+  isolation:isolate; /* naya stacking context */
+  z-index:0;
+}
+.submit-btn > *{
+  position:relative;
+  z-index:2;
+  color:#ffffff !important;
+}
+.submit-btn svg{
+  color:#ffffff !important;
+  stroke:#ffffff !important;
+  flex-shrink:0;
+  position:relative;
+  z-index:2;
 }
 .submit-btn::after{
-  content:'';position:absolute;inset:0;
+  content:'';
+  position:absolute;
+  inset:0;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
   transform:translateX(-100%);
   transition:transform .6s var(--ease-out);
+  z-index:-1;            /* text ke bilkul peeche */
+  pointer-events:none;
+  opacity:.5;
 }
-.submit-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #061a30}
+.submit-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 0 #061a30;
+  color:#ffffff !important;
+  background:var(--brand-2);
+}
 .submit-btn:hover::after{transform:translateX(100%)}
-.submit-btn:active{transform:translateY(1px);box-shadow:0 2px 0 #061a30}
+.submit-btn:hover > *{color:#ffffff !important}
+.submit-btn:active{
+  transform:translateY(1px);
+  box-shadow:0 2px 0 #061a30;
+  color:#ffffff !important;
+  background:var(--brand);
+}
+.submit-btn:active > *{color:#ffffff !important}
+.submit-btn:focus{
+  color:#ffffff !important;
+  background:var(--brand-2);
+}
 
 .form-note{
   margin-top:12px;
@@ -717,57 +755,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
   color:#ffffff !important;
   text-decoration:none !important;
 }
-
-/* ============================================
-   FIX: Send Message Button Hover Text Visibility
-   ============================================ */
-
-/* 1. Button ka text + icon hamesha shine layer ke upar */
-.submit-btn {
-  position: relative;
-  overflow: hidden;
-  color: #ffffff !important;
-  isolation: isolate; /* naya stacking context — text kabhi hide nahi hoga */
-}
-
-.submit-btn > * {
-  position: relative;
-  z-index: 2;
-  color: #ffffff !important;
-}
-
-.submit-btn svg {
-  color: #ffffff !important;
-  stroke: #ffffff !important;
-  flex-shrink: 0;
-}
-
-/* 2. Shine overlay ko sirf background mein rakho (text ke neeche) */
-.submit-btn::after {
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.35; /* pehle 1 tha — ab subtle */
-}
-
-/* 3. Hover par bhi text white aur fully visible rahe */
-.submit-btn:hover,
-.submit-btn:focus,
-.submit-btn:active {
-  color: #ffffff !important;
-}
-
-.submit-btn:hover > *,
-.submit-btn:focus > *,
-.submit-btn:active > * {
-  color: #ffffff !important;
-}
-
-/* 4. Active press state — text still visible */
-.submit-btn:active {
-  background: var(--brand-2, #1b4b8a);
-  color: #ffffff !important;
-}
-  
 </style>
 </head>
 <body>
@@ -928,8 +915,10 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
             </div>
           </div>
           <button type="submit" class="submit-btn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-            Send Message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+            <span>Send Message</span>
           </button>
           <p class="form-note" id="formNote">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
