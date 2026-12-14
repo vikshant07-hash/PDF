@@ -717,6 +717,57 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
   color:#ffffff !important;
   text-decoration:none !important;
 }
+
+/* ============================================
+   FIX: Send Message Button Hover Text Visibility
+   ============================================ */
+
+/* 1. Button ka text + icon hamesha shine layer ke upar */
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+  color: #ffffff !important;
+  isolation: isolate; /* naya stacking context — text kabhi hide nahi hoga */
+}
+
+.submit-btn > * {
+  position: relative;
+  z-index: 2;
+  color: #ffffff !important;
+}
+
+.submit-btn svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  flex-shrink: 0;
+}
+
+/* 2. Shine overlay ko sirf background mein rakho (text ke neeche) */
+.submit-btn::after {
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35; /* pehle 1 tha — ab subtle */
+}
+
+/* 3. Hover par bhi text white aur fully visible rahe */
+.submit-btn:hover,
+.submit-btn:focus,
+.submit-btn:active {
+  color: #ffffff !important;
+}
+
+.submit-btn:hover > *,
+.submit-btn:focus > *,
+.submit-btn:active > * {
+  color: #ffffff !important;
+}
+
+/* 4. Active press state — text still visible */
+.submit-btn:active {
+  background: var(--brand-2, #1b4b8a);
+  color: #ffffff !important;
+}
+  
 </style>
 </head>
 <body>
