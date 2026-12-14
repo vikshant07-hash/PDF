@@ -610,6 +610,152 @@ ul{list-style:none}
     transition-duration:.01ms !important;
   }
 }
+  /* ============================================
+   REMOVE BROWSER DEFAULT HOVER / FOCUS / TAP
+   ============================================ */
+
+/* 1. Sabhi elements par default tap highlight hatao (mobile) */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* 2. Links: default underline, color, cursor hatao */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+a:focus {
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+  cursor: default;          /* default pointer nahi */
+}
+
+/* 3. Buttons: default hover/focus/active styles hatao */
+button,
+button:hover,
+button:active,
+button:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: default;
+}
+
+/* 4. Inputs / textarea / select (agar future mein add karo) */
+input,
+textarea,
+select,
+input:hover,
+textarea:hover,
+select:hover,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  cursor: default;
+}
+
+/* 5. Images: default drag ghost hatao */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* 6. Selection color (browser default blue ki jagah theme color) */
+::selection {
+  background: rgba(217, 119, 6, 0.25);
+  color: var(--ink);
+}
+::-moz-selection {
+  background: rgba(217, 119, 6, 0.25);
+  color: var(--ink);
+}
+
+/* 7. Scrollbar (optional — clean look) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: #c9bfae;
+  border-radius: 10px;
+  border: 2px solid var(--paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ============================================
+   CUSTOM HOVER — sirf jab tum chaho
+   ============================================ */
+
+/* Nav links: custom underline (already hai, lekin ensure karo) */
+.nav-links a:not(.nav-cta) {
+  cursor: pointer;          /* yahan pointer chahiye */
+}
+.nav-links a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width .25s var(--ease-out);
+}
+.nav-links a:not(.nav-cta):hover::after {
+  width: 100%;
+}
+
+/* Buttons: custom cursor + hover */
+.btn,
+.nav-cta,
+.tool-link,
+.faq-q,
+.nav-burger,
+.brand,
+.footer-links a,
+.footer-social a,
+.contact-email {
+  cursor: pointer;
+}
+
+/* Tool cards: cursor pointer poore card par */
+.tool {
+  cursor: pointer;
+}
+
+/* FAQ questions: cursor pointer */
+.faq-q {
+  cursor: pointer;
+}
+
+/* ============================================
+   FOCUS-VISIBLE (keyboard accessibility ke liye)
+   — sirf keyboard se focus karne par dikhega
+   ============================================ */
+a:focus-visible,
+button:focus-visible,
+.faq-q:focus-visible,
+.tool:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Mouse click par focus ring nahi dikhega */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}
 </style>
 </head>
 <body>
