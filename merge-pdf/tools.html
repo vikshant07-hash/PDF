@@ -1,2161 +1,1156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PDFBoon - All PDF Tools</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-        /* ===== RESET & BASE ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #edf2f9;
-            color: #0d2545;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        :root {
-            --ink: #0d2545;
-            --ink-soft: #3d5578;
-            --paper: #edf2f9;
-            --paper-raised: #f8fafc;
-            --stamp: #2563eb;
-            --stamp-dark: #1d4ed8;
-            --teal: #0891b2;
-            --success: #10b981;
-            --line: #d6e0ee;
-            --shadow: 0 10px 30px rgba(13, 37, 69, 0.10);
-            --serif: 'Fraunces', serif;
-            --sans: 'Inter', sans-serif;
-        }
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-        /* ===== NAVBAR ===== */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(237, 242, 249, 0.88);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--line);
-        }
-        .nav-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 12px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-        .logo-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .logo-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #fff;
-            border: 1px solid var(--line);
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .logo-title {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: var(--ink);
-            line-height: 1.2;
-        }
-        .logo-subtitle {
-            font-size: 0.7rem;
-            color: var(--ink-soft);
-        }
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-        .nav-link {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--ink-soft);
-            padding: 4px 0;
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -2px;
-            width: 0;
-            height: 2px;
-            background: var(--stamp);
-            transition: width .25s;
-        }
-        .nav-link:hover::after,
-        .nav-link.active-link::after {
-            width: 100%;
-        }
-        .nav-link.active-link {
-            color: var(--ink);
-        }
-        .mobile-menu {
-            display: none;
-            width: 40px;
-            height: 40px;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            background: none;
-            border: none;
-            font-size: 1.2rem;
-            cursor: pointer;
-            color: var(--ink);
-        }
-        @media (max-width: 920px) {
-            .nav-links {
-                position: fixed;
-                inset: 68px 0 auto 0;
-                flex-direction: column;
-                align-items: stretch;
-                background: var(--paper-raised);
-                padding: 20px;
-                gap: 12px;
-                border-bottom: 1px solid var(--line);
-                box-shadow: var(--shadow);
-                transform: translateY(-140%);
-                opacity: 0;
-                transition: transform .3s, opacity .3s;
-            }
-            .nav-links.active {
-                transform: translateY(0);
-                opacity: 1;
-            }
-            .mobile-menu {
-                display: flex;
-            }
-            .logo-subtitle {
-                display: none;
-            }
-        }
+<!-- ===== PRIMARY META ===== -->
+<title>All PDF Tools — Free Online PDF Toolkit | PDFBoon</title>
+<meta name="description" content="Explore all free PDF tools on PDFBoon — compress, merge, split, edit, lock, unlock, scan, watermark, and convert PDFs right in your browser. No sign-up, no server upload.">
+<meta name="keywords" content="all pdf tools, free pdf tools, compress pdf, merge pdf, split pdf, edit pdf, lock pdf, unlock pdf, scan to pdf, watermark pdf, pdf to word, pdfboon">
+<meta name="author" content="Vikshant Kralta">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://pdfboon.com/tools.html">
+<meta name="theme-color" content="#0f2a4a">
 
-        /* ===== PAGE HEADER ===== */
-        .page-header {
-            max-width: 1280px;
-            margin: 30px auto 20px;
-            padding: 0 24px;
-            text-align: center;
-        }
-        .page-header h1 {
-            font-family: var(--serif);
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--ink);
-        }
-        .page-header p {
-            color: var(--ink-soft);
-            font-size: 1rem;
-            margin-top: 4px;
-        }
+<!-- ===== FAVICON / ICONS ===== -->
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="shortcut icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
 
-        /* ===== TOOLS GRID ===== */
-        .tools-section {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px 40px;
-            flex: 1;
-        }
-        .tools-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 24px;
-        }
-        @media (min-width: 640px) {
-            .tools-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (min-width: 1024px) {
-            .tools-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+<!-- ===== PERFORMANCE + FONTS ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        /* ===== TOOL CARD ===== */
-        .tool-card {
-            background: var(--paper-raised);
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            padding: 24px;
-            box-shadow: var(--shadow);
-            transition: transform .2s, box-shadow .2s, border-color .2s;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .tool-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--stamp);
-            box-shadow: 0 16px 34px rgba(13, 37, 69, 0.14);
-        }
-        .tool-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: #fff;
-            box-shadow: 0 6px 14px rgba(13, 37, 69, 0.15);
-            flex-shrink: 0;
-        }
-        .tool-card h3 {
-            font-family: var(--serif);
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-        .tool-card p {
-            font-size: 0.85rem;
-            color: var(--ink-soft);
-            line-height: 1.5;
-            flex: 1;
-        }
-        .tool-card-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #2563eb;
-            color: #ffffff !important;
-            padding: 10px 20px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 8px;
-            text-decoration: none !important;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
-            margin-top: 4px;
-            align-self: flex-start;
-        }
-        .tool-card-link:hover {
-            background-color: #1d4ed8;
-            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
-            transform: translateY(-2px);
-        }
-        .tool-card-link:hover i {
-            transform: translateX(4px);
-            transition: transform 0.3s ease;
-        }
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-        /* ================================================================
-           ANIMATION STAGES — Process Animations
-           ================================================================ */
+/* ===== COLOR THEME ===== */
+:root{
+  --ink:#0b1f38;
+  --ink-soft:#4a5e78;
+  --paper:#faf8f5;
+  --card:#ffffff;
+  --line:#e8e2d9;
+  --brand:#0f2a4a;
+  --brand-2:#1b4b8a;
+  --accent:#d97706;
+  --accent-dark:#b45309;
+  --success:#059669;
+  --radius:16px;
+  --shadow:0 1px 3px rgba(11,31,56,.06),0 8px 24px rgba(11,31,56,.06);
+  --shadow-hover:0 16px 40px rgba(11,31,56,.14);
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.34,1.56,.64,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
 
-        .anim-stage {
-            width: 100%;
-            height: 130px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background: transparent;
-            margin: 0 0 4px;
-            perspective: 800px;
-        }
-        .anim-wrap {
-            position: relative;
-            width: 120px;
-            height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+img{max-width:100%;height:auto;display:block}
+ul{list-style:none}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:640px){.container{padding:0 16px}}
 
-        /* ----- COMPRESS: hydraulic press ----- */
-        .compress-plate-top,
-        .compress-plate-bottom {
-            width: 70px;
-            height: 4px;
-            background: var(--stamp);
-            border-radius: 2px;
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
-            z-index: 2;
-        }
-        .compress-plate-top {
-            top: 14px;
-            animation: compressDown 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .compress-plate-bottom {
-            bottom: 30px;
-            animation: compressUp 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .compress-doc {
-            width: 56px;
-            height: 72px;
-            background: linear-gradient(135deg, #fff, #f1f5f9);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 20px rgba(13, 37, 69, 0.08);
-            position: relative;
-            z-index: 1;
-            animation: compressSquish 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .compress-doc i {
-            font-size: 24px;
-            color: #ef4444;
-            animation: compressIconColor 4s infinite;
-        }
-        .compress-doc .doc-tag {
-            font-size: 8px;
-            font-weight: 800;
-            color: var(--ink-soft);
-            margin-top: 2px;
-        }
-        .compress-ring {
-            position: absolute;
-            top: 40%;
-            left: 50%;
-            width: 70px;
-            height: 70px;
-            border: 2px dashed var(--teal);
-            border-radius: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            opacity: 0;
-            animation: ringBurst 4s infinite;
-            pointer-events: none;
-        }
-        @keyframes compressDown {
-            0%,
-            20% {
-                top: 14px;
-            }
-            45%,
-            55% {
-                top: 38px;
-            }
-            75%,
-            100% {
-                top: 14px;
-            }
-        }
-        @keyframes compressUp {
-            0%,
-            20% {
-                bottom: 30px;
-            }
-            45%,
-            55% {
-                bottom: 54px;
-            }
-            75%,
-            100% {
-                bottom: 30px;
-            }
-        }
-        @keyframes compressSquish {
-            0%,
-            20% {
-                transform: scale(1, 1) rotateX(0);
-            }
-            45%,
-            55% {
-                transform: scale(1.1, 0.4) rotateX(20deg);
-                border-color: var(--success);
-            }
-            75%,
-            100% {
-                transform: scale(0.95, 0.95) rotateX(0);
-                border-color: var(--success);
-            }
-        }
-        @keyframes compressIconColor {
-            0%,
-            35% {
-                color: #ef4444;
-            }
-            45%,
-            100% {
-                color: var(--success);
-            }
-        }
-        @keyframes ringBurst {
-            0%,
-            40% {
-                transform: translate(-50%, -50%) scale(0.3);
-                opacity: 0;
-            }
-            50% {
-                opacity: 0.7;
-            }
-            65%,
-            100% {
-                transform: translate(-50%, -50%) scale(1.4);
-                opacity: 0;
-            }
-        }
+/* ===== REMOVE BROWSER DEFAULTS ===== */
+*{
+  -webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;
+}
+a,a:link,a:visited,a:hover,a:active,a:focus{
+  text-decoration:none;
+  color:inherit;
+  outline:none;
+}
+button,button:hover,button:active,button:focus,button:focus-visible{
+  outline:none;
+  -webkit-appearance:none;
+  appearance:none;
+  font-family:inherit;
+  border:none;
+  background:none;
+}
+img{-webkit-user-drag:none;user-select:none}
 
-        /* ----- MERGE: two docs slide together ----- */
-        .merge-doc {
-            width: 44px;
-            height: 60px;
-            background: linear-gradient(135deg, #fff, #f1f5f9);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 16px rgba(13, 37, 69, 0.08);
-            position: absolute;
-        }
-        .merge-doc i {
-            font-size: 18px;
-            color: #ef4444;
-        }
-        .merge-doc .doc-num {
-            font-size: 7px;
-            font-weight: 800;
-            color: var(--ink-soft);
-            margin-top: 2px;
-        }
-        .merge-doc-left {
-            animation: mergeLeft 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .merge-doc-right {
-            animation: mergeRight 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .merged-doc-final {
-            width: 50px;
-            height: 66px;
-            background: linear-gradient(135deg, #fff, #f1f5f9);
-            border: 1.5px solid var(--stamp);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.2);
-            position: absolute;
-            opacity: 0;
-            transform: scale(0.6) rotateY(180deg);
-            animation: mergeFinal 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .merged-doc-final i {
-            font-size: 20px;
-            color: var(--stamp);
-        }
-        .merged-doc-final .final-badge {
-            font-size: 7px;
-            font-weight: 800;
-            color: var(--success);
-            margin-top: 2px;
-        }
-        .merge-sparkle {
-            position: absolute;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.2), transparent 70%);
-            opacity: 0;
-            animation: mergeGlow 4s infinite;
-            pointer-events: none;
-        }
-        @keyframes mergeLeft {
-            0%,
-            15% {
-                transform: translateX(-28px) rotate(-8deg);
-                opacity: 1;
-            }
-            40% {
-                transform: translateX(0) rotate(0) scale(0.9);
-                opacity: 0.8;
-            }
-            50%,
-            100% {
-                transform: translateX(0) scale(0.5);
-                opacity: 0;
-            }
-        }
-        @keyframes mergeRight {
-            0%,
-            15% {
-                transform: translateX(28px) rotate(8deg);
-                opacity: 1;
-            }
-            40% {
-                transform: translateX(0) rotate(0) scale(0.9);
-                opacity: 0.8;
-            }
-            50%,
-            100% {
-                transform: translateX(0) scale(0.5);
-                opacity: 0;
-            }
-        }
-        @keyframes mergeFinal {
-            0%,
-            40% {
-                opacity: 0;
-                transform: scale(0.5) rotateY(90deg);
-            }
-            52% {
-                opacity: 1;
-                transform: scale(1.08) rotateY(0);
-            }
-            65%,
-            90% {
-                opacity: 1;
-                transform: scale(1) rotateY(0);
-                border-color: var(--success);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-        }
-        @keyframes mergeGlow {
-            0%,
-            35% {
-                transform: scale(0.3);
-                opacity: 0;
-            }
-            45% {
-                transform: scale(1.3);
-                opacity: 0.8;
-            }
-            65%,
-            100% {
-                transform: scale(1.6);
-                opacity: 0;
-            }
-        }
+::selection{background:rgba(217,119,6,.25);color:var(--ink)}
+::-moz-selection{background:rgba(217,119,6,.25);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:#c9bfae;border-radius:10px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 
-        /* ----- SPLIT: laser cut + scissors ----- */
-        .split-doc-original {
-            width: 54px;
-            height: 70px;
-            background: linear-gradient(135deg, #fff, #f1f5f9);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 20px rgba(13, 37, 69, 0.08);
-            position: absolute;
-            z-index: 2;
-            animation: origFade 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .split-doc-original i {
-            font-size: 22px;
-            color: #ef4444;
-        }
-        .split-doc-original .doc-tag {
-            font-size: 7px;
-            font-weight: 800;
-            color: var(--ink-soft);
-            margin-top: 2px;
-        }
-        .cut-line {
-            position: absolute;
-            width: 2px;
-            height: 0;
-            background: var(--stamp);
-            box-shadow: 0 0 10px var(--stamp);
-            z-index: 4;
-            animation: laserCut 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .scissors-icon {
-            position: absolute;
-            font-size: 16px;
-            color: var(--stamp-dark);
-            z-index: 5;
-            opacity: 0;
-            animation: scissorsMove 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .split-piece {
-            width: 42px;
-            height: 62px;
-            background: linear-gradient(135deg, #fff, #f1f5f9);
-            border: 1.5px solid var(--stamp);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 16px rgba(13, 37, 69, 0.08);
-            position: absolute;
-            opacity: 0;
-        }
-        .split-piece i {
-            font-size: 16px;
-        }
-        .split-piece-left {
-            border-color: var(--stamp);
-            animation: splitLeft 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .split-piece-right {
-            border-color: var(--success);
-            animation: splitRight 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .piece-num {
-            font-size: 6px;
-            font-weight: 800;
-            margin-top: 2px;
-            color: var(--ink-soft);
-        }
-        @keyframes origFade {
-            0%,
-            20% {
-                opacity: 1;
-            }
-            40% {
-                opacity: 1;
-            }
-            45%,
-            100% {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-        }
-        @keyframes laserCut {
-            0%,
-            15% {
-                height: 0;
-                top: 8px;
-                opacity: 0;
-            }
-            20% {
-                opacity: 1;
-            }
-            40% {
-                height: 68px;
-                top: 8px;
-                opacity: 1;
-            }
-            48%,
-            100% {
-                height: 68px;
-                opacity: 0;
-            }
-        }
-        @keyframes scissorsMove {
-            0%,
-            15% {
-                top: 0;
-                opacity: 0;
-                transform: rotate(-90deg) scale(0.8);
-            }
-            20% {
-                opacity: 1;
-            }
-            40% {
-                top: 66px;
-                opacity: 1;
-                transform: rotate(-90deg) scale(1.1);
-            }
-            45%,
-            100% {
-                top: 66px;
-                opacity: 0;
-            }
-        }
-        @keyframes splitLeft {
-            0%,
-            40% {
-                opacity: 0;
-                transform: translateX(0);
-            }
-            50% {
-                opacity: 1;
-                transform: translateX(-24px) rotateY(-10deg);
-            }
-            75%,
-            90% {
-                opacity: 1;
-                transform: translateX(-24px);
-            }
-            100% {
-                opacity: 0;
-            }
-        }
-        @keyframes splitRight {
-            0%,
-            40% {
-                opacity: 0;
-                transform: translateX(0);
-            }
-            50% {
-                opacity: 1;
-                transform: translateX(24px) rotateY(10deg);
-            }
-            75%,
-            90% {
-                opacity: 1;
-                transform: translateX(24px);
-            }
-            100% {
-                opacity: 0;
-            }
-        }
+/* ===== LOGO IMAGE HELPER ===== */
+.logo-img{
+  width:38px;height:38px;border-radius:10px;
+  object-fit:contain;
+  background:#fff;
+  padding:4px;
+  box-shadow:0 4px 12px rgba(15,42,74,.15);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.logo-img:hover{
+  transform:rotate(-6deg) scale(1.08);
+  box-shadow:0 8px 20px rgba(15,42,74,.25);
+}
 
-        /* ----- IMAGE to PDF: scan + convert ----- */
-        .source-img-card {
-            width: 42px;
-            height: 42px;
-            background: #fff;
-            border: 1.5px solid var(--line);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 6px 16px rgba(13, 37, 69, 0.08);
-            position: absolute;
-            z-index: 2;
-        }
-        .source-img-card i {
-            font-size: 16px;
-            color: #3b82f6;
-        }
-        .source-img-card .img-ext {
-            font-size: 6px;
-            font-weight: 800;
-            color: var(--ink-soft);
-            margin-top: 2px;
-        }
-        .source-img-1 {
-            animation: imgOne 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .source-img-2 {
-            animation: imgTwo 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .img-scan-beam {
-            position: absolute;
-            width: 60px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--stamp), transparent);
-            box-shadow: 0 0 8px var(--stamp);
-            z-index: 3;
-            opacity: 0;
-            animation: scannerLight 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .img-converted-pdf {
-            width: 50px;
-            height: 66px;
-            background: linear-gradient(135deg, #fff, #f1f5f9);
-            border: 1.5px solid var(--stamp);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.2);
-            position: absolute;
-            z-index: 1;
-            opacity: 0;
-            animation: convertedPdfPop 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .img-converted-pdf i {
-            font-size: 20px;
-            color: #ef4444;
-        }
-        .img-converted-pdf .pdf-badge {
-            font-size: 7px;
-            font-weight: 800;
-            color: var(--success);
-            margin-top: 2px;
-        }
-        @keyframes imgOne {
-            0% {
-                opacity: 0;
-                transform: translate(-18px, -10px) rotate(-10deg) scale(0.8);
-            }
-            15% {
-                opacity: 1;
-                transform: translate(-14px, -6px) rotate(-8deg);
-            }
-            38% {
-                opacity: 1;
-                transform: translate(0, 0) rotate(0) scale(0.85);
-            }
-            48%,
-            100% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-        }
-        @keyframes imgTwo {
-            0% {
-                opacity: 0;
-                transform: translate(18px, 10px) rotate(10deg) scale(0.8);
-            }
-            15% {
-                opacity: 1;
-                transform: translate(14px, 6px) rotate(8deg);
-            }
-            38% {
-                opacity: 1;
-                transform: translate(0, 0) rotate(0) scale(0.85);
-            }
-            48%,
-            100% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-        }
-        @keyframes scannerLight {
-            0%,
-            20% {
-                opacity: 0;
-                transform: translateY(-24px);
-            }
-            25% {
-                opacity: 1;
-            }
-            40% {
-                opacity: 1;
-                transform: translateY(24px);
-            }
-            45%,
-            100% {
-                opacity: 0;
-            }
-        }
-        @keyframes convertedPdfPop {
-            0%,
-            42% {
-                opacity: 0;
-                transform: scale(0.6) rotateY(90deg);
-            }
-            52% {
-                opacity: 1;
-                transform: scale(1.08) rotateY(0);
-            }
-            65%,
-            90% {
-                opacity: 1;
-                transform: scale(1);
-                border-color: var(--success);
-            }
-            100% {
-                opacity: 0;
-            }
-        }
+/* ===== SCROLL REVEAL ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .6s var(--ease-out), transform .6s var(--ease-out);
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
 
-        /* ----- EDIT: pen writing on document ----- */
-        .edit-pdf-card {
-            width: 52px;
-            height: 68px;
-            background: linear-gradient(135deg, #fff, #f8fafc);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            padding: 6px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            align-items: flex-start;
-            box-shadow: 0 8px 20px rgba(13, 37, 69, 0.08);
-            position: absolute;
-            z-index: 1;
-            animation: docFloat 4s infinite ease-in-out;
-        }
-        .doc-line {
-            height: 4px;
-            border-radius: 2px;
-            background: var(--line);
-            width: 100%;
-        }
-        .doc-line.short {
-            width: 60%;
-        }
-        .doc-line.active-edit {
-            background: var(--stamp);
-            width: 0%;
-            animation: lineWriting 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .doc-line.active-edit-2 {
-            background: var(--success);
-            width: 0%;
-            animation: lineWritingTwo 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .edit-pen-icon {
-            position: absolute;
-            font-size: 20px;
-            color: var(--stamp-dark);
-            z-index: 3;
-            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.15));
-            animation: penWritingPath 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .edit-sparkle {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 14px;
-            color: #f59e0b;
-            opacity: 0;
-            animation: editSparklePop 4s infinite;
-            z-index: 4;
-        }
-        @keyframes docFloat {
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-3px);
-            }
-            70% {
-                border-color: var(--success);
-            }
-        }
-        @keyframes lineWriting {
-            0%,
-            15% {
-                width: 0%;
-            }
-            30%,
-            85% {
-                width: 80%;
-            }
-            100% {
-                width: 0%;
-            }
-        }
-        @keyframes lineWritingTwo {
-            0%,
-            32% {
-                width: 0%;
-            }
-            50%,
-            85% {
-                width: 60%;
-            }
-            100% {
-                width: 0%;
-            }
-        }
-        @keyframes penWritingPath {
-            0% {
-                opacity: 0;
-                transform: translate(-16px, -16px) rotate(-45deg);
-            }
-            12% {
-                opacity: 1;
-                transform: translate(-8px, -6px) rotate(-20deg);
-            }
-            30% {
-                transform: translate(12px, -6px) rotate(-10deg);
-            }
-            35% {
-                transform: translate(-10px, 2px) rotate(-20deg);
-            }
-            50% {
-                transform: translate(6px, 2px) rotate(-10deg);
-            }
-            60%,
-            85% {
-                opacity: 1;
-                transform: translate(20px, -14px) rotate(15deg);
-            }
-            100% {
-                opacity: 0;
-            }
-        }
-        @keyframes editSparklePop {
-            0%,
-            55% {
-                opacity: 0;
-                transform: scale(0.4);
-            }
-            65% {
-                opacity: 1;
-                transform: scale(1.3) rotate(45deg);
-            }
-            80%,
-            100% {
-                opacity: 0;
-            }
-        }
+/* ===== NAVBAR ===== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,248,245,.85);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s,background .3s;
+}
+.nav.scrolled{
+  box-shadow:0 4px 20px rgba(11,31,56,.08);
+  background:rgba(250,248,245,.97);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;height:64px;max-width:1200px;margin:0 auto;padding:0 20px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.1}
+.brand-sub{font-size:.65rem;color:var(--ink-soft);letter-spacing:.02em}
 
-        /* ----- LOCK: padlock snaps onto PDF ----- */
-        .lock-pdf-card {
-            width: 52px;
-            height: 68px;
-            background: linear-gradient(135deg, #fff, #f8fafc);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 20px rgba(13, 37, 69, 0.08);
-            position: absolute;
-            z-index: 1;
-            animation: docSecurityPulse 4s infinite ease-in-out;
-        }
-        .lock-pdf-card i.doc-pdf-icon {
-            font-size: 20px;
-            color: #ef4444;
-            animation: iconShieldFade 4s infinite;
-        }
-        .lock-pdf-card .doc-tag {
-            font-size: 7px;
-            font-weight: 800;
-            color: var(--ink-soft);
-            margin-top: 2px;
-        }
-        .lock-padlock-icon {
-            position: absolute;
-            font-size: 28px;
-            color: #f59e0b;
-            z-index: 3;
-            filter: drop-shadow(0 6px 12px rgba(245, 158, 11, 0.35));
-            animation: padlockSnap 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .security-shield-glow {
-            position: absolute;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.2), transparent 70%);
-            opacity: 0;
-            animation: securityGlowBurst 4s infinite;
-            pointer-events: none;
-            z-index: 2;
-        }
-        @keyframes docSecurityPulse {
-            0%,
-            35% {
-                border-color: var(--line);
-            }
-            50%,
-            90% {
-                border-color: #f59e0b;
-            }
-            100% {
-                border-color: var(--line);
-            }
-        }
-        @keyframes iconShieldFade {
-            0%,
-            35% {
-                opacity: 1;
-            }
-            45%,
-            85% {
-                opacity: 0.3;
-                transform: scale(0.85);
-            }
-            100% {
-                opacity: 1;
-            }
-        }
-        @keyframes padlockSnap {
-            0% {
-                opacity: 0;
-                transform: translateY(-30px) scale(0.6) rotate(-15deg);
-            }
-            20% {
-                opacity: 1;
-                transform: translateY(-16px) scale(1);
-            }
-            42% {
-                transform: translateY(0) scale(1.15);
-            }
-            48% {
-                transform: translateY(-2px) scale(1);
-            }
-            75%,
-            90% {
-                opacity: 1;
-                transform: translateY(-2px);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(12px) scale(0.7);
-            }
-        }
-        @keyframes securityGlowBurst {
-            0%,
-            38% {
-                opacity: 0;
-                transform: scale(0.3);
-            }
-            48% {
-                opacity: 1;
-                transform: scale(1.3);
-            }
-            68%,
-            100% {
-                opacity: 0;
-            }
-        }
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{
+  font-size:.875rem;font-weight:500;color:var(--ink-soft);
+  transition:color .15s;position:relative;cursor:pointer;
+}
+.nav-links a:not(.nav-cta)::after{
+  content:'';position:absolute;left:0;bottom:-4px;
+  width:0;height:2px;background:var(--accent);
+  transition:width .25s var(--ease-out);
+}
+.nav-links a:not(.nav-cta):hover{color:var(--brand)}
+.nav-links a:not(.nav-cta):hover::after{width:100%}
+.nav-links a.active-link{color:var(--brand)}
+.nav-links a.active-link::after{width:100%}
 
-        /* ----- UNLOCK: key unlocks padlock ----- */
-        .unlock-pdf-card {
-            width: 52px;
-            height: 68px;
-            background: linear-gradient(135deg, #fff, #f8fafc);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 20px rgba(13, 37, 69, 0.08);
-            position: absolute;
-            z-index: 1;
-            animation: docUnlockPulse 4s infinite ease-in-out;
-        }
-        .unlock-pdf-card i.doc-pdf-icon {
-            font-size: 20px;
-            color: #ef4444;
-            animation: iconUnlockShift 4s infinite;
-        }
-        .unlock-pdf-card .doc-tag {
-            font-size: 7px;
-            font-weight: 800;
-            color: var(--ink-soft);
-            margin-top: 2px;
-        }
-        .unlock-padlock-icon {
-            position: absolute;
-            font-size: 26px;
-            color: #f59e0b;
-            z-index: 3;
-            filter: drop-shadow(0 6px 12px rgba(245, 158, 11, 0.3));
-            animation: padlockUnlockAction 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .unlock-key-icon {
-            position: absolute;
-            font-size: 20px;
-            color: var(--stamp-dark);
-            z-index: 4;
-            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.15));
-            animation: keyInsertTurn 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .unlock-burst-glow {
-            position: absolute;
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.25), transparent 70%);
-            opacity: 0;
-            animation: unlockGlowBurst 4s infinite;
-            pointer-events: none;
-            z-index: 2;
-        }
-        @keyframes docUnlockPulse {
-            0%,
-            40% {
-                border-color: var(--line);
-            }
-            55%,
-            90% {
-                border-color: var(--success);
-            }
-            100% {
-                border-color: var(--line);
-            }
-        }
-        @keyframes iconUnlockShift {
-            0%,
-            45% {
-                color: #ef4444;
-            }
-            55%,
-            90% {
-                color: var(--success);
-            }
-            100% {
-                color: #ef4444;
-            }
-        }
-        @keyframes keyInsertTurn {
-            0% {
-                opacity: 0;
-                transform: translate(30px, 16px) rotate(-45deg) scale(0.7);
-            }
-            15% {
-                opacity: 1;
-                transform: translate(10px, 6px) rotate(-20deg);
-            }
-            30%,
-            42% {
-                transform: translate(4px, 2px) rotate(90deg);
-            }
-            50%,
-            100% {
-                opacity: 0;
-                transform: translate(-8px, -8px) rotate(120deg) scale(0.6);
-            }
-        }
-        @keyframes padlockUnlockAction {
-            0%,
-            30% {
-                opacity: 1;
-                transform: scale(1);
-                color: #f59e0b;
-            }
-            48% {
-                opacity: 1;
-                transform: scale(1.15) translateY(-4px);
-                color: var(--success);
-            }
-            60%,
-            88% {
-                opacity: 0.8;
-                transform: scale(1) translateY(-4px);
-                color: var(--success);
-            }
-            100% {
-                opacity: 0;
-                transform: scale(0.7) translateY(8px);
-            }
-        }
-        @keyframes unlockGlowBurst {
-            0%,
-            42% {
-                opacity: 0;
-                transform: scale(0.3);
-            }
-            52% {
-                opacity: 1;
-                transform: scale(1.3);
-            }
-            70%,
-            100% {
-                opacity: 0;
-            }
-        }
+.nav-cta{
+  background:var(--accent);color:#fff !important;
+  padding:8px 18px;border-radius:10px;font-weight:600;
+  box-shadow:0 2px 0 var(--accent-dark);
+  transition:transform .15s,box-shadow .15s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--accent-dark)}
 
-        /* ----- SCAN: laser sweeps over document ----- */
-        .scan-doc-card {
-            width: 54px;
-            height: 70px;
-            background: linear-gradient(135deg, #fff, #f1f5f9);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            padding: 6px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            box-shadow: 0 8px 20px rgba(13, 37, 69, 0.08);
-            position: absolute;
-            z-index: 1;
-            animation: docScanGlow 4s infinite ease-in-out;
-            overflow: hidden;
-        }
-        .scan-line-item {
-            height: 4px;
-            border-radius: 2px;
-            background: #cbd5e1;
-            width: 100%;
-        }
-        .scan-line-item.short {
-            width: 55%;
-        }
-        .scan-line-item.photo-box {
-            height: 16px;
-            background: #e2e8f0;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .scan-line-item.photo-box i {
-            font-size: 10px;
-            color: #94a3b8;
-        }
-        .laser-scanner-beam {
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: #10b981;
-            box-shadow: 0 0 10px #10b981, 0 0 20px #10b981;
-            z-index: 3;
-            opacity: 0;
-            animation: laserSweep 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .scanner-lens-icon {
-            position: absolute;
-            top: -4px;
-            right: 8px;
-            font-size: 16px;
-            color: #059669;
-            z-index: 4;
-            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.15));
-            animation: lensPulse 4s infinite ease-in-out;
-        }
-        .scan-pdf-badge {
-            position: absolute;
-            bottom: 4px;
-            right: 4px;
-            background: #ef4444;
-            color: #fff;
-            font-size: 6px;
-            font-weight: 800;
-            padding: 2px 5px;
-            border-radius: 4px;
-            z-index: 5;
-            opacity: 0;
-            transform: scale(0.5);
-            animation: badgePopUp 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        @keyframes docScanGlow {
-            0%,
-            20% {
-                border-color: var(--line);
-            }
-            50%,
-            85% {
-                border-color: var(--success);
-            }
-            100% {
-                border-color: var(--line);
-            }
-        }
-        @keyframes laserSweep {
-            0%,
-            15% {
-                opacity: 0;
-                top: 0%;
-            }
-            22% {
-                opacity: 1;
-                top: 0%;
-            }
-            50% {
-                opacity: 1;
-                top: 88%;
-            }
-            58%,
-            100% {
-                opacity: 0;
-                top: 88%;
-            }
-        }
-        @keyframes lensPulse {
-            0%,
-            15% {
-                opacity: 0.6;
-                transform: scale(0.9);
-            }
-            25%,
-            50% {
-                opacity: 1;
-                transform: scale(1.1);
-            }
-            60%,
-            100% {
-                opacity: 0.6;
-            }
-        }
-        @keyframes badgePopUp {
-            0%,
-            50% {
-                opacity: 0;
-                transform: scale(0.5);
-            }
-            60%,
-            88% {
-                opacity: 1;
-                transform: scale(1);
-            }
-            100% {
-                opacity: 0;
-            }
-        }
+.nav-burger{
+  display:none;width:40px;height:40px;border-radius:8px;
+  align-items:center;justify-content:center;color:var(--ink);
+  transition:background .15s;cursor:pointer;
+}
+.nav-burger:hover{background:rgba(15,42,74,.06)}
 
-        /* ===== STATUS AREA ===== */
-        .status-area {
-            position: relative;
-            height: 22px;
-            width: 100%;
-            text-align: center;
-            margin-top: -2px;
-        }
-        .status-text {
-            font-size: 0.75rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .status-text.action {
-            color: var(--stamp);
-            animation: textOut 4s infinite;
-        }
-        .status-text.done {
-            color: var(--success);
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            opacity: 0;
-            white-space: nowrap;
-            animation: textIn 4s infinite;
-        }
-        @keyframes textOut {
-            0%,
-            40% {
-                opacity: 1;
-            }
-            48%,
-            100% {
-                opacity: 0;
-            }
-        }
-        @keyframes textIn {
-            0%,
-            45% {
-                opacity: 0;
-                transform: translate(-50%, 4px);
-            }
-            55%,
-            85% {
-                opacity: 1;
-                transform: translate(-50%, 0);
-            }
-            100% {
-                opacity: 0;
-            }
-        }
+@media(max-width:860px){
+  .nav-links{
+    position:fixed;inset:64px 0 auto 0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--card);padding:12px 20px 20px;
+    border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    transform:translateY(-110%);opacity:0;pointer-events:none;
+    transition:transform .25s var(--ease-out),opacity .25s;
+  }
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-cta{text-align:center;margin-top:8px}
+  .nav-burger{display:flex}
+  .brand-sub{display:none}
+}
 
-        /* ===== FOOTER STYLES ===== */
-        .footer {
-            background: #0d2545;
-            color: #dfe6f2;
-            margin-top: 40px;
-            padding: 40px 20px 16px;
-            border-top: 3px solid var(--stamp);
-            position: relative;
-            overflow: hidden;
-        }
+/* ===== PAGE HEADER ===== */
+.page-header{
+  padding:48px 0 32px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(15,42,74,.06),transparent 70%);
+  pointer-events:none;
+}
+.page-header .container{position:relative;z-index:1}
+.page-header .eyebrow{
+  font-size:.7rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+}
+.page-header h1{
+  font-family:var(--serif);
+  font-size:clamp(1.9rem,4.5vw,2.8rem);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.02em;
+  margin-bottom:10px;
+}
+.page-header p{
+  color:var(--ink-soft);
+  font-size:1rem;
+  max-width:600px;
+  margin:0 auto;
+}
 
-        .footer::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #2563eb, #7c3aed, #0891b2, #2563eb);
-            background-size: 300% 100%;
-            animation: footerGradientMove 6s ease-in-out infinite;
-        }
+/* ===== TOOLS GRID ===== */
+.tools-section{
+  padding:0 0 48px;
+  flex:1;
+}
+.tools-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+}
+@media(min-width:600px){.tools-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.tools-grid{grid-template-columns:repeat(3,1fr)}}
 
-        @keyframes footerGradientMove {
-            0%,
-            100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-        }
+/* ===== TOOL CARD ===== */
+.tool{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:var(--shadow);
+  transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+.tool::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(27,75,138,.06),transparent 70%);
+  opacity:0;transition:opacity .3s;
+  pointer-events:none;
+}
+.tool:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-hover);
+  border-color:var(--brand-2);
+}
+.tool:hover::before{opacity:1}
+.tool-icon{
+  width:46px;height:46px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;flex-shrink:0;
+  transition:transform .3s var(--ease),box-shadow .3s;
+  box-shadow:0 4px 10px rgba(11,31,56,.12);
+  font-size:1.2rem;
+}
+.tool:hover .tool-icon{
+  transform:scale(1.1) rotate(-6deg);
+  box-shadow:0 8px 18px rgba(11,31,56,.2);
+}
+.tool h3{
+  font-family:var(--serif);font-size:1.1rem;font-weight:700;
+  transition:color .2s;
+}
+.tool:hover h3{color:var(--brand-2)}
+.tool p{
+  font-size:.85rem;color:var(--ink-soft);line-height:1.55;flex:1;
+}
+.tool-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.85rem;font-weight:600;color:var(--brand-2);
+  margin-top:4px;transition:gap .2s var(--ease-out),color .2s;
+  width:fit-content;cursor:pointer;
+}
+.tool-link svg{transition:transform .2s var(--ease-out)}
+.tool:hover .tool-link{gap:8px;color:var(--accent)}
+.tool:hover .tool-link svg{transform:translateX(3px)}
 
-        .footer-container {
-            max-width: 1180px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
+/* ===== ANIMATION STAGES ===== */
+.anim-stage{
+  width:100%;height:130px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;background:transparent;
+  margin:0 0 4px;perspective:800px;
+}
+.anim-wrap{
+  position:relative;width:120px;height:90px;
+  display:flex;align-items:center;justify-content:center;
+}
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr 1fr;
-            gap: 32px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
+/* COMPRESS */
+.compress-plate-top,.compress-plate-bottom{
+  width:70px;height:4px;background:var(--brand-2);border-radius:2px;
+  position:absolute;left:50%;transform:translateX(-50%);
+  box-shadow:0 2px 8px rgba(27,75,138,.3);z-index:2;
+}
+.compress-plate-top{top:14px;animation:compressDown 4s infinite cubic-bezier(.4,0,.2,1)}
+.compress-plate-bottom{bottom:30px;animation:compressUp 4s infinite cubic-bezier(.4,0,.2,1)}
+.compress-doc{
+  width:56px;height:72px;background:linear-gradient(135deg,#fff,#f1f5f9);
+  border:1.5px solid var(--line);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(13,37,69,.08);position:relative;z-index:1;
+  animation:compressSquish 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.compress-doc i{font-size:24px;color:#ef4444;animation:compressIconColor 4s infinite}
+.compress-doc .doc-tag{font-size:8px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.compress-ring{
+  position:absolute;top:40%;left:50%;width:70px;height:70px;
+  border:2px dashed var(--accent);border-radius:50%;
+  transform:translate(-50%,-50%) scale(0);opacity:0;
+  animation:ringBurst 4s infinite;pointer-events:none;
+}
+@keyframes compressDown{0%,20%{top:14px}45%,55%{top:38px}75%,100%{top:14px}}
+@keyframes compressUp{0%,20%{bottom:30px}45%,55%{bottom:54px}75%,100%{bottom:30px}}
+@keyframes compressSquish{
+  0%,20%{transform:scale(1,1) rotateX(0)}
+  45%,55%{transform:scale(1.1,.4) rotateX(20deg);border-color:var(--success)}
+  75%,100%{transform:scale(.95,.95) rotateX(0);border-color:var(--success)}
+}
+@keyframes compressIconColor{0%,35%{color:#ef4444}45%,100%{color:var(--success)}}
+@keyframes ringBurst{
+  0%,40%{transform:translate(-50%,-50%) scale(.3);opacity:0}
+  50%{opacity:.7}
+  65%,100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}
+}
 
-        @media (max-width: 820px) {
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-        }
+/* MERGE */
+.merge-doc{
+  width:44px;height:60px;background:linear-gradient(135deg,#fff,#f1f5f9);
+  border:1.5px solid var(--line);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(13,37,69,.08);position:absolute;
+}
+.merge-doc i{font-size:18px;color:#ef4444}
+.merge-doc .doc-num{font-size:7px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.merge-doc-left{animation:mergeLeft 4s infinite cubic-bezier(.4,0,.2,1)}
+.merge-doc-right{animation:mergeRight 4s infinite cubic-bezier(.4,0,.2,1)}
+.merged-doc-final{
+  width:50px;height:66px;background:linear-gradient(135deg,#fff,#f1f5f9);
+  border:1.5px solid var(--brand-2);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 10px 22px rgba(27,75,138,.2);position:absolute;opacity:0;
+  transform:scale(.6) rotateY(180deg);
+  animation:mergeFinal 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.merged-doc-final i{font-size:20px;color:var(--brand-2)}
+.merged-doc-final .final-badge{font-size:7px;font-weight:800;color:var(--success);margin-top:2px}
+.merge-sparkle{
+  position:absolute;width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle,rgba(27,75,138,.2),transparent 70%);opacity:0;
+  animation:mergeGlow 4s infinite;pointer-events:none;
+}
+@keyframes mergeLeft{
+  0%,15%{transform:translateX(-28px) rotate(-8deg);opacity:1}
+  40%{transform:translateX(0) rotate(0) scale(.9);opacity:.8}
+  50%,100%{transform:translateX(0) scale(.5);opacity:0}
+}
+@keyframes mergeRight{
+  0%,15%{transform:translateX(28px) rotate(8deg);opacity:1}
+  40%{transform:translateX(0) rotate(0) scale(.9);opacity:.8}
+  50%,100%{transform:translateX(0) scale(.5);opacity:0}
+}
+@keyframes mergeFinal{
+  0%,40%{opacity:0;transform:scale(.5) rotateY(90deg)}
+  52%{opacity:1;transform:scale(1.08) rotateY(0)}
+  65%,90%{opacity:1;transform:scale(1) rotateY(0);border-color:var(--success)}
+  100%{opacity:0;transform:scale(.8)}
+}
+@keyframes mergeGlow{
+  0%,35%{transform:scale(.3);opacity:0}
+  45%{transform:scale(1.3);opacity:.8}
+  65%,100%{transform:scale(1.6);opacity:0}
+}
 
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
+/* SPLIT */
+.split-doc-original{
+  width:54px;height:70px;background:linear-gradient(135deg,#fff,#f1f5f9);
+  border:1.5px solid var(--line);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(13,37,69,.08);position:absolute;z-index:2;
+  animation:origFade 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.split-doc-original i{font-size:22px;color:#ef4444}
+.split-doc-original .doc-tag{font-size:7px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.cut-line{
+  position:absolute;width:2px;height:0;background:var(--brand-2);
+  box-shadow:0 0 10px var(--brand-2);z-index:4;
+  animation:laserCut 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.scissors-icon{
+  position:absolute;font-size:16px;color:var(--accent);z-index:5;opacity:0;
+  animation:scissorsMove 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.split-piece{
+  width:42px;height:62px;background:linear-gradient(135deg,#fff,#f1f5f9);
+  border:1.5px solid var(--brand-2);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(13,37,69,.08);position:absolute;opacity:0;
+}
+.split-piece i{font-size:16px}
+.split-piece-left{border-color:var(--brand-2);animation:splitLeft 4s infinite cubic-bezier(.4,0,.2,1)}
+.split-piece-right{border-color:var(--success);animation:splitRight 4s infinite cubic-bezier(.4,0,.2,1)}
+.piece-num{font-size:6px;font-weight:800;margin-top:2px;color:var(--ink-soft)}
+@keyframes origFade{0%,20%{opacity:1}40%{opacity:1}45%,100%{opacity:0;transform:scale(.95)}}
+@keyframes laserCut{
+  0%,15%{height:0;top:8px;opacity:0}
+  20%{opacity:1}
+  40%{height:68px;top:8px;opacity:1}
+  48%,100%{height:68px;opacity:0}
+}
+@keyframes scissorsMove{
+  0%,15%{top:0;opacity:0;transform:rotate(-90deg) scale(.8)}
+  20%{opacity:1}
+  40%{top:66px;opacity:1;transform:rotate(-90deg) scale(1.1)}
+  45%,100%{top:66px;opacity:0}
+}
+@keyframes splitLeft{
+  0%,40%{opacity:0;transform:translateX(0)}
+  50%{opacity:1;transform:translateX(-24px) rotateY(-10deg)}
+  75%,90%{opacity:1;transform:translateX(-24px)}
+  100%{opacity:0}
+}
+@keyframes splitRight{
+  0%,40%{opacity:0;transform:translateX(0)}
+  50%{opacity:1;transform:translateX(24px) rotateY(10deg)}
+  75%,90%{opacity:1;transform:translateX(24px)}
+  100%{opacity:0}
+}
 
-        .footer-logo-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            flex-shrink: 0;
-        }
-        .footer-logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+/* IMAGE TO PDF */
+.source-img-card{
+  width:42px;height:42px;background:#fff;border:1.5px solid var(--line);
+  border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(13,37,69,.08);position:absolute;z-index:2;
+}
+.source-img-card i{font-size:16px;color:#3b82f6}
+.source-img-card .img-ext{font-size:6px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.source-img-1{animation:imgOne 4s infinite cubic-bezier(.4,0,.2,1)}
+.source-img-2{animation:imgTwo 4s infinite cubic-bezier(.4,0,.2,1)}
+.img-scan-beam{
+  position:absolute;width:60px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--brand-2),transparent);
+  box-shadow:0 0 8px var(--brand-2);z-index:3;opacity:0;
+  animation:scannerLight 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.img-converted-pdf{
+  width:50px;height:66px;background:linear-gradient(135deg,#fff,#f1f5f9);
+  border:1.5px solid var(--brand-2);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 10px 22px rgba(27,75,138,.2);position:absolute;z-index:1;opacity:0;
+  animation:convertedPdfPop 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.img-converted-pdf i{font-size:20px;color:#ef4444}
+.img-converted-pdf .pdf-badge{font-size:7px;font-weight:800;color:var(--success);margin-top:2px}
+@keyframes imgOne{
+  0%{opacity:0;transform:translate(-18px,-10px) rotate(-10deg) scale(.8)}
+  15%{opacity:1;transform:translate(-14px,-6px) rotate(-8deg)}
+  38%{opacity:1;transform:translate(0,0) rotate(0) scale(.85)}
+  48%,100%{opacity:0;transform:scale(.5)}
+}
+@keyframes imgTwo{
+  0%{opacity:0;transform:translate(18px,10px) rotate(10deg) scale(.8)}
+  15%{opacity:1;transform:translate(14px,6px) rotate(8deg)}
+  38%{opacity:1;transform:translate(0,0) rotate(0) scale(.85)}
+  48%,100%{opacity:0;transform:scale(.5)}
+}
+@keyframes scannerLight{0%,20%{opacity:0;transform:translateY(-24px)}25%{opacity:1}40%{opacity:1;transform:translateY(24px)}45%,100%{opacity:0}}
+@keyframes convertedPdfPop{
+  0%,42%{opacity:0;transform:scale(.6) rotateY(90deg)}
+  52%{opacity:1;transform:scale(1.08) rotateY(0)}
+  65%,90%{opacity:1;transform:scale(1);border-color:var(--success)}
+  100%{opacity:0}
+}
 
-        .footer-title {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: #ffffff;
-            letter-spacing: -0.01em;
-        }
+/* EDIT */
+.edit-pdf-card{
+  width:52px;height:68px;background:linear-gradient(135deg,#fff,#f8fafc);
+  border:1.5px solid var(--line);border-radius:8px;padding:6px;
+  display:flex;flex-direction:column;gap:4px;align-items:flex-start;
+  box-shadow:0 8px 20px rgba(13,37,69,.08);position:absolute;z-index:1;
+  animation:docFloat 4s infinite ease-in-out;
+}
+.doc-line{height:4px;border-radius:2px;background:var(--line);width:100%}
+.doc-line.short{width:60%}
+.doc-line.active-edit{background:var(--brand-2);width:0%;animation:lineWriting 4s infinite cubic-bezier(.4,0,.2,1)}
+.doc-line.active-edit-2{background:var(--success);width:0%;animation:lineWritingTwo 4s infinite cubic-bezier(.4,0,.2,1)}
+.edit-pen-icon{
+  position:absolute;font-size:20px;color:var(--accent);z-index:3;
+  filter:drop-shadow(2px 4px 6px rgba(0,0,0,.15));
+  animation:penWritingPath 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.edit-sparkle{
+  position:absolute;top:10px;right:10px;font-size:14px;color:#f59e0b;opacity:0;
+  animation:editSparklePop 4s infinite;z-index:4;
+}
+@keyframes docFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}70%{border-color:var(--success)}}
+@keyframes lineWriting{0%,15%{width:0%}30%,85%{width:80%}100%{width:0%}}
+@keyframes lineWritingTwo{0%,32%{width:0%}50%,85%{width:60%}100%{width:0%}}
+@keyframes penWritingPath{
+  0%{opacity:0;transform:translate(-16px,-16px) rotate(-45deg)}
+  12%{opacity:1;transform:translate(-8px,-6px) rotate(-20deg)}
+  30%{transform:translate(12px,-6px) rotate(-10deg)}
+  35%{transform:translate(-10px,2px) rotate(-20deg)}
+  50%{transform:translate(6px,2px) rotate(-10deg)}
+  60%,85%{opacity:1;transform:translate(20px,-14px) rotate(15deg)}
+  100%{opacity:0}
+}
+@keyframes editSparklePop{
+  0%,55%{opacity:0;transform:scale(.4)}
+  65%{opacity:1;transform:scale(1.3) rotate(45deg)}
+  80%,100%{opacity:0}
+}
 
-        .footer-subtitle {
-            font-size: 0.7rem;
-            color: #9fb0cc;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
+/* LOCK */
+.lock-pdf-card{
+  width:52px;height:68px;background:linear-gradient(135deg,#fff,#f8fafc);
+  border:1.5px solid var(--line);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(13,37,69,.08);position:absolute;z-index:1;
+  animation:docSecurityPulse 4s infinite ease-in-out;
+}
+.lock-pdf-card i.doc-pdf-icon{font-size:20px;color:#ef4444;animation:iconShieldFade 4s infinite}
+.lock-pdf-card .doc-tag{font-size:7px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.lock-padlock-icon{
+  position:absolute;font-size:28px;color:#f59e0b;z-index:3;
+  filter:drop-shadow(0 6px 12px rgba(245,158,11,.35));
+  animation:padlockSnap 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.security-shield-glow{
+  position:absolute;width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,158,11,.2),transparent 70%);opacity:0;
+  animation:securityGlowBurst 4s infinite;pointer-events:none;z-index:2;
+}
+@keyframes docSecurityPulse{0%,35%{border-color:var(--line)}50%,90%{border-color:#f59e0b}100%{border-color:var(--line)}}
+@keyframes iconShieldFade{0%,35%{opacity:1}45%,85%{opacity:.3;transform:scale(.85)}100%{opacity:1}}
+@keyframes padlockSnap{
+  0%{opacity:0;transform:translateY(-30px) scale(.6) rotate(-15deg)}
+  20%{opacity:1;transform:translateY(-16px) scale(1)}
+  42%{transform:translateY(0) scale(1.15)}
+  48%{transform:translateY(-2px) scale(1)}
+  75%,90%{opacity:1;transform:translateY(-2px)}
+  100%{opacity:0;transform:translateY(12px) scale(.7)}
+}
+@keyframes securityGlowBurst{0%,38%{opacity:0;transform:scale(.3)}48%{opacity:1;transform:scale(1.3)}68%,100%{opacity:0}}
 
-        .footer-text {
-            font-size: 0.85rem;
-            color: #9fb0cc;
-            max-width: 30ch;
-            line-height: 1.7;
-            margin-bottom: 12px;
-        }
+/* UNLOCK */
+.unlock-pdf-card{
+  width:52px;height:68px;background:linear-gradient(135deg,#fff,#f8fafc);
+  border:1.5px solid var(--line);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(13,37,69,.08);position:absolute;z-index:1;
+  animation:docUnlockPulse 4s infinite ease-in-out;
+}
+.unlock-pdf-card i.doc-pdf-icon{font-size:20px;color:#ef4444;animation:iconUnlockShift 4s infinite}
+.unlock-pdf-card .doc-tag{font-size:7px;font-weight:800;color:var(--ink-soft);margin-top:2px}
+.unlock-padlock-icon{
+  position:absolute;font-size:26px;color:#f59e0b;z-index:3;
+  filter:drop-shadow(0 6px 12px rgba(245,158,11,.3));
+  animation:padlockUnlockAction 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.unlock-key-icon{
+  position:absolute;font-size:20px;color:var(--accent);z-index:4;
+  filter:drop-shadow(2px 4px 6px rgba(0,0,0,.15));
+  animation:keyInsertTurn 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.unlock-burst-glow{
+  position:absolute;width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle,rgba(16,185,129,.25),transparent 70%);opacity:0;
+  animation:unlockGlowBurst 4s infinite;pointer-events:none;z-index:2;
+}
+@keyframes docUnlockPulse{0%,40%{border-color:var(--line)}55%,90%{border-color:var(--success)}100%{border-color:var(--line)}}
+@keyframes iconUnlockShift{0%,45%{color:#ef4444}55%,90%{color:var(--success)}100%{color:#ef4444}}
+@keyframes keyInsertTurn{
+  0%{opacity:0;transform:translate(30px,16px) rotate(-45deg) scale(.7)}
+  15%{opacity:1;transform:translate(10px,6px) rotate(-20deg)}
+  30%,42%{transform:translate(4px,2px) rotate(90deg)}
+  50%,100%{opacity:0;transform:translate(-8px,-8px) rotate(120deg) scale(.6)}
+}
+@keyframes padlockUnlockAction{
+  0%,30%{opacity:1;transform:scale(1);color:#f59e0b}
+  48%{opacity:1;transform:scale(1.15) translateY(-4px);color:var(--success)}
+  60%,88%{opacity:.8;transform:scale(1) translateY(-4px);color:var(--success)}
+  100%{opacity:0;transform:scale(.7) translateY(8px)}
+}
+@keyframes unlockGlowBurst{0%,42%{opacity:0;transform:scale(.3)}52%{opacity:1;transform:scale(1.3)}70%,100%{opacity:0}}
 
-        .footer-copyright p {
-            font-size: 0.75rem;
-            color: #8494b5;
-            margin: 0;
-        }
+/* SCAN */
+.scan-doc-card{
+  width:54px;height:70px;background:linear-gradient(135deg,#fff,#f1f5f9);
+  border:1.5px solid var(--line);border-radius:8px;padding:6px;
+  display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 8px 20px rgba(13,37,69,.08);position:absolute;z-index:1;
+  animation:docScanGlow 4s infinite ease-in-out;overflow:hidden;
+}
+.scan-line-item{height:4px;border-radius:2px;background:#cbd5e1;width:100%}
+.scan-line-item.short{width:55%}
+.scan-line-item.photo-box{
+  height:16px;background:#e2e8f0;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+}
+.scan-line-item.photo-box i{font-size:10px;color:#94a3b8}
+.laser-scanner-beam{
+  position:absolute;left:0;width:100%;height:3px;background:var(--success);
+  box-shadow:0 0 10px var(--success),0 0 20px var(--success);z-index:3;opacity:0;
+  animation:laserSweep 4s infinite cubic-bezier(.4,0,.2,1);
+}
+.scanner-lens-icon{
+  position:absolute;top:-4px;right:8px;font-size:16px;color:var(--success);z-index:4;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.15));
+  animation:lensPulse 4s infinite ease-in-out;
+}
+.scan-pdf-badge{
+  position:absolute;bottom:4px;right:4px;background:#ef4444;color:#fff;
+  font-size:6px;font-weight:800;padding:2px 5px;border-radius:4px;z-index:5;
+  opacity:0;transform:scale(.5);
+  animation:badgePopUp 4s infinite cubic-bezier(.4,0,.2,1);
+}
+@keyframes docScanGlow{0%,20%{border-color:var(--line)}50%,85%{border-color:var(--success)}100%{border-color:var(--line)}}
+@keyframes laserSweep{0%,15%{opacity:0;top:0%}22%{opacity:1;top:0%}50%{opacity:1;top:88%}58%,100%{opacity:0;top:88%}}
+@keyframes lensPulse{0%,15%{opacity:.6;transform:scale(.9)}25%,50%{opacity:1;transform:scale(1.1)}60%,100%{opacity:.6}}
+@keyframes badgePopUp{0%,50%{opacity:0;transform:scale(.5)}60%,88%{opacity:1;transform:scale(1)}100%{opacity:0}}
 
-        .footer-stats {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding-top: 4px;
-        }
+/* ===== STATUS AREA ===== */
+.status-area{
+  position:relative;height:22px;width:100%;text-align:center;margin-top:-2px;
+}
+.status-text{
+  font-size:.75rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.status-text.action{color:var(--brand-2);animation:textOut 4s infinite}
+.status-text.done{
+  color:var(--success);position:absolute;left:50%;transform:translateX(-50%);
+  opacity:0;white-space:nowrap;animation:textIn 4s infinite;
+}
+@keyframes textOut{0%,40%{opacity:1}48%,100%{opacity:0}}
+@keyframes textIn{
+  0%,45%{opacity:0;transform:translate(-50%,4px)}
+  55%,85%{opacity:1;transform:translate(-50%,0)}
+  100%{opacity:0}
+}
 
-        .stat-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 8px 14px;
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.3s ease;
-        }
+/* ===== FOOTER (GRADIENT, CLEAN) ===== */
+.footer{
+  background:linear-gradient(135deg,#0b1f38 0%,#0f2a4a 50%,#1b3b6b 100%);
+  color:#c7d2e0;
+  padding:44px 0 20px;margin-top:48px;
+  border-top:3px solid var(--brand-2);
+  position:relative;
+}
+.footer::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:.6;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;
+  gap:32px;padding-bottom:24px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:24px}}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.footer-brand .logo-img{
+  width:36px;height:36px;padding:3px;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.footer-brand h3{font-family:var(--serif);font-size:1.05rem;color:#fff}
+.footer-brand p{font-size:.65rem;color:#8a9bb5;letter-spacing:.03em}
+.footer-text{font-size:.84rem;color:#8a9bb5;max-width:36ch;line-height:1.7;margin-top:4px}
+.footer h4{
+  font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  color:#8a9bb5;margin-bottom:10px;font-weight:600;
+}
+.footer-links{display:flex;flex-direction:column;gap:7px}
+.footer-links a{
+  font-size:.84rem;color:#c7d2e0;
+  transition:color .15s,transform .15s;
+  width:fit-content;cursor:pointer;
+}
+.footer-links a:hover{color:#fff;transform:translateX(3px)}
 
-        .stat-item:hover {
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateX(4px);
-        }
+/* SOCIAL ICONS WITH TOOLTIP */
+.footer-social{display:flex;gap:10px;margin-top:14px}
+.social-btn{
+  position:relative;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:#c7d2e0;
+  transition:background .25s,color .25s,transform .25s var(--ease),border-color .25s,box-shadow .25s;
+  cursor:pointer;
+}
+.social-btn svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.social-btn:hover{transform:translateY(-4px) scale(1.08);color:#fff;border-color:transparent}
+.social-btn:hover svg{transform:scale(1.1)}
+.social-btn::before{
+  content:attr(data-name);position:absolute;bottom:calc(100% + 10px);left:50%;
+  transform:translateX(-50%) translateY(4px);
+  background:rgba(11,31,56,.95);color:#fff;font-size:.68rem;font-weight:600;
+  padding:5px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s var(--ease-out);
+  box-shadow:0 4px 12px rgba(0,0,0,.25);letter-spacing:.02em;
+}
+.social-btn::after{
+  content:'';position:absolute;bottom:calc(100% + 4px);left:50%;
+  transform:translateX(-50%) translateY(4px);
+  border:5px solid transparent;border-top-color:rgba(11,31,56,.95);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease-out);
+}
+.social-btn:hover::before,.social-btn:hover::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.social-btn.facebook:hover{background:#1877f2;box-shadow:0 8px 20px rgba(24,119,242,.4)}
+.social-btn.instagram:hover{
+  background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  box-shadow:0 8px 20px rgba(220,39,67,.4);
+}
+.social-btn.github:hover{background:#24292e;box-shadow:0 8px 20px rgba(36,41,46,.5)}
+.social-btn.whatsapp:hover{background:#25d366;box-shadow:0 8px 20px rgba(37,211,102,.4)}
 
-        .stat-item i {
-            width: 20px;
-            color: #60a5fa;
-            font-size: 0.9rem;
-        }
+.copyright{
+  font-size:.72rem;color:#6b7d96;padding-top:16px;margin-top:16px;
+  border-top:1px solid rgba(255,255,255,.05);text-align:center;
+}
 
-        .stat-label {
-            font-size: 0.75rem;
-            color: #9fb0cc;
-            flex: 1;
-            font-weight: 400;
-        }
+/* ===== REDUCED MOTION ===== */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
 
-        .stat-number {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #ffffff;
-            background: rgba(37, 99, 235, 0.15);
-            padding: 2px 12px;
-            border-radius: 20px;
-            font-variant-numeric: tabular-nums;
-        }
+/* ===== FOCUS-VISIBLE ===== */
+a:focus-visible,button:focus-visible,.social-btn:focus-visible{
+  outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;
+}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 
-        .footer-right h3 {
-            font-size: 0.75rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #8494b5;
-            margin-bottom: 16px;
-            font-weight: 600;
-            position: relative;
-            padding-bottom: 8px;
-        }
-
-        .footer-right h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 30px;
-            height: 2px;
-            background: var(--stamp);
-            border-radius: 2px;
-        }
-
-        .developer-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 14px;
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            margin-bottom: 12px;
-        }
-
-        .developer-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #fff;
-            flex-shrink: 0;
-        }
-
-        .developer-info {
-            flex: 1;
-        }
-
-        .dev-name {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: #ffffff;
-            margin: 0;
-        }
-
-        .dev-role {
-            font-size: 0.7rem;
-            color: #9fb0cc;
-            margin: 2px 0 6px;
-        }
-
-        .dev-social {
-            display: flex;
-            gap: 8px;
-        }
-
-        .dev-social a {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #9fb0cc;
-            font-size: 0.7rem;
-            transition: all 0.3s ease;
-        }
-
-        .dev-social a:hover {
-            background: var(--stamp);
-            color: #fff;
-            transform: translateY(-2px);
-            border-color: var(--stamp);
-        }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding-top: 16px;
-            font-size: 0.7rem;
-            color: #8494b5;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .footer-bottom-right {
-            display: flex;
-            gap: 19px;
-        }
-
-        .footer-bottom-right a {
-            color: #9fb9cc;
-            transition: color 0.3s ease;
-        }
-
-        .footer-bottom-right a:hover {
-            color: #ffffff;
-        }
-
-        @media (max-width: 600px) {
-            .footer {
-                padding: 28px 16px 12px;
-            }
-            .footer-grid {
-                gap: 18px;
-                padding-bottom: 16px;
-            }
-            .footer-bottom {
-                justify-content: center;
-                text-align: center;
-                gap: 8px;
-            }
-            .footer-bottom-right {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .stat-item {
-                padding: 6px 12px;
-            }
-            .stat-number {
-                font-size: 0.8rem;
-                padding: 1px 10px;
-            }
-            .developer-wrapper {
-                padding: 10px 12px;
-            }
-            .dev-social a {
-                width: 24px;
-                height: 24px;
-                font-size: 0.6rem;
-            }
-        }
-
-        #visitorCount {
-            animation: countPulse 3s ease-in-out infinite;
-        }
-        #onlineCount {
-            animation: countPulse 2s ease-in-out infinite;
-            color: #34d399;
-        }
-        @keyframes countPulse {
-            0%,
-            100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.7;
-            }
-        }
-    </style>
+/* ===== BUTTON TEXT WHITE FIX ===== */
+.btn-primary,.btn-primary:link,.btn-primary:visited,
+.btn-primary:hover,.btn-primary:active,.btn-primary:focus,
+.nav-cta,.nav-cta:link,.nav-cta:visited,
+.nav-cta:hover,.nav-cta:active,.nav-cta:focus{
+  color:#ffffff !important;
+  text-decoration:none !important;
+}
+</style>
 </head>
 <body>
 
-    <!-- ===== NAVBAR ===== -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo-wrapper">
-                <div class="logo-box">
-                    <img src="images/logo.png" alt="PDFBoon Logo" />
-                </div>
-                <div>
-                    <h2 class="logo-title">PDFBoon</h2>
-                    <p class="logo-subtitle">Fast PDF Toolkit</p>
-                </div>
-            </div>
-            <div class="nav-links" id="navLinks">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="tools.html" class="nav-link active-link">All Tools</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="contact.html" class="nav-link">Contact</a>
-            </div>
-            <button class="mobile-menu" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></button>
-        </div>
-    </nav>
-
-    <!-- ===== PAGE HEADER ===== -->
-    <div class="page-header">
-        <h1>📄 All PDF Tools</h1>
-        <p>Compress · Merge · Split · Edit · Lock · Unlock · Scan · Watermark · Convert</p>
+<!-- ===== NAVBAR ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand" aria-label="PDFBoon Home">
+      <img src="images/logo.png" alt="PDFBoon Logo" class="logo-img" width="38" height="38">
+      <div>
+        <div class="brand-name">PDFBoon</div>
+        <div class="brand-sub">Fast PDF Toolkit</div>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="tools.html" class="active-link">All Tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
     </div>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+  </div>
+</nav>
 
-    <!-- ===== TOOLS GRID ===== -->
-    <section class="tools-section">
-        <div class="tools-grid">
+<!-- ===== PAGE HEADER ===== -->
+<section class="page-header">
+  <div class="container">
+    <div class="eyebrow">All Tools</div>
+    <h1>Every PDF Tool in One Place</h1>
+    <p>Compress · Merge · Split · Edit · Lock · Unlock · Scan · Watermark · Convert</p>
+  </div>
+</section>
 
-            <!-- 1. COMPRESS PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#0891b2,#0e7490);">
-                    <i class="fa-solid fa-file-zipper"></i>
-                </div>
-                <h3>Compress PDF</h3>
-                <p>Shrink your PDF file size without losing quality.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="compress-plate-top"></div>
-                        <div class="compress-ring"></div>
-                        <div class="compress-doc"><i class="fa-solid fa-file-pdf"></i><span class="doc-tag">PDF</span></div>
-                        <div class="compress-plate-bottom"></div>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-arrows-to-line"></i> Compressing...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> 78% Smaller!</span>
-                </div>
-                <a href="compress.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
+<!-- ===== TOOLS GRID ===== -->
+<section class="tools-section">
+  <div class="container">
+    <div class="tools-grid">
 
-            <!-- 2. MERGE PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
-                    <i class="fa-solid fa-object-group"></i>
-                </div>
-                <h3>Merge PDF</h3>
-                <p>Combine multiple PDF files into one document.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="merge-sparkle"></div>
-                        <div class="merge-doc merge-doc-left"><i class="fa-solid fa-file-pdf"></i><span class="doc-num">DOC 1</span></div>
-                        <div class="merge-doc merge-doc-right"><i class="fa-solid fa-file-pdf"></i><span class="doc-num">DOC 2</span></div>
-                        <div class="merged-doc-final"><i class="fa-solid fa-file-circle-check"></i><span class="final-badge">MERGED</span></div>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-object-group"></i> Combining...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Merged!</span>
-                </div>
-                <a href="merge.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 3. SPLIT PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
-                    <i class="fa-solid fa-scissors"></i>
-                </div>
-                <h3>Split PDF</h3>
-                <p>Break a PDF into multiple files by page or range.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="split-doc-original"><i class="fa-solid fa-file-pdf"></i><span class="doc-tag">PDF</span></div>
-                        <div class="cut-line"></div>
-                        <i class="fa-solid fa-scissors scissors-icon"></i>
-                        <div class="split-piece split-piece-left"><i class="fa-solid fa-file-lines"></i><span class="piece-num">PART 1</span></div>
-                        <div class="split-piece split-piece-right"><i class="fa-solid fa-file-lines"></i><span class="piece-num">PART 2</span></div>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-scissors"></i> Cutting...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Split!</span>
-                </div>
-                <a href="split.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 4. IMAGE to PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#0284c7,#0369a1);">
-                    <i class="fa-solid fa-file-image"></i>
-                </div>
-                <h3>Image to PDF</h3>
-                <p>Convert JPG, PNG, WEBP images into a PDF.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="source-img-card source-img-1"><i class="fa-solid fa-image"></i><span class="img-ext">JPG</span></div>
-                        <div class="source-img-card source-img-2"><i class="fa-solid fa-file-image"></i><span class="img-ext">PNG</span></div>
-                        <div class="img-scan-beam"></div>
-                        <div class="img-converted-pdf"><i class="fa-solid fa-file-pdf"></i><span class="pdf-badge">READY</span></div>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-wand-magic-sparkles"></i> Converting...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> PDF Created!</span>
-                </div>
-                <a href="create.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 5. EDIT PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                </div>
-                <h3>Edit PDF</h3>
-                <p>Add text, images, shapes or drawings to your PDF.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="edit-pdf-card">
-                            <div class="doc-line"></div>
-                            <div class="doc-line active-edit"></div>
-                            <div class="doc-line active-edit-2"></div>
-                            <div class="doc-line short"></div>
-                        </div>
-                        <i class="fa-solid fa-pen-nib edit-pen-icon"></i>
-                        <i class="fa-solid fa-sparkles edit-sparkle"></i>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-pen"></i> Editing...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Saved!</span>
-                </div>
-                <a href="edit.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 6. LOCK PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#d97706,#b45309);">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h3>Protect PDF</h3>
-                <p>Encrypt your PDF with a strong password.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="security-shield-glow"></div>
-                        <div class="lock-pdf-card"><i class="fa-solid fa-file-pdf doc-pdf-icon"></i><span class="doc-tag">PDF</span></div>
-                        <i class="fa-solid fa-lock lock-padlock-icon"></i>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-key"></i> Encrypting...</span>
-                    <span class="status-text done"><i class="fa-solid fa-shield-halved"></i> Protected!</span>
-                </div>
-                <a href="lock.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 7. UNLOCK PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#16a34a,#15803d);">
-                    <i class="fa-solid fa-lock-open"></i>
-                </div>
-                <h3>Unlock PDF</h3>
-                <p>Remove passwords from your protected PDF files.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="unlock-burst-glow"></div>
-                        <div class="unlock-pdf-card"><i class="fa-solid fa-file-pdf doc-pdf-icon"></i><span class="doc-tag">PDF</span></div>
-                        <i class="fa-solid fa-unlock-keyhole unlock-padlock-icon"></i>
-                        <i class="fa-solid fa-key unlock-key-icon"></i>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-key"></i> Removing...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Unlocked!</span>
-                </div>
-                <a href="unlock.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 8. SCAN TO PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#059669,#047857);">
-                    <i class="fa-solid fa-camera"></i>
-                </div>
-                <h3>Scan to PDF</h3>
-                <p>Capture physical documents and turn them into clear PDFs.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <i class="fa-solid fa-expand scanner-lens-icon"></i>
-                        <div class="scan-doc-card">
-                            <div class="laser-scanner-beam"></div>
-                            <div class="scan-line-item photo-box"><i class="fa-solid fa-image"></i></div>
-                            <div class="scan-line-item"></div>
-                            <div class="scan-line-item"></div>
-                            <div class="scan-line-item short"></div>
-                            <div class="scan-pdf-badge">PDF</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-expand"></i> Scanning...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Scanned!</span>
-                </div>
-                <a href="scan.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 9. PDF TO WORD -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#0244e7,#0975a1);">
-                    <i class="fa-regular fa-file-word"></i>
-                </div>
-                <h3>PDF to Word</h3>
-                <p>Convert your PDF to an editable Word document.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="img-scan-beam"></div>
-                        <div class="img-converted-pdf" style="border-color:#0244e7;">
-                            <i class="fa-regular fa-file-word" style="color:#0244e7;"></i>
-                            <span class="pdf-badge" style="background:#0244e7;">DOCX</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-wand-magic-sparkles"></i> Converting...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Word Ready!</span>
-                </div>
-                <a href="word.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
-            <!-- 10. WATERMARK PDF -->
-            <div class="tool-card">
-                <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#6d28d9);">
-                    <i class="fa-solid fa-stamp"></i>
-                </div>
-                <h3>Watermark PDF</h3>
-                <p>Add text or image watermark to your PDF.</p>
-                <div class="anim-stage">
-                    <div class="anim-wrap">
-                        <div class="edit-pdf-card" style="border-color:#7c3aed;">
-                            <div class="doc-line"></div>
-                            <div class="doc-line" style="background:#7c3aed; width:70%;"></div>
-                            <div class="doc-line" style="background:#7c3aed; width:40%; opacity:0.5;"></div>
-                            <div class="doc-line short"></div>
-                        </div>
-                        <i class="fa-solid fa-stamp" style="position:absolute; font-size:22px; color:#7c3aed; z-index:3; animation:editSparklePop 4s infinite;"></i>
-                    </div>
-                </div>
-                <div class="status-area">
-                    <span class="status-text action"><i class="fa-solid fa-stamp"></i> Adding...</span>
-                    <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Watermark Added!</span>
-                </div>
-                <a href="watermark.html" class="tool-card-link">Open Tool <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-
+      <!-- 1. COMPRESS PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#0891b2,#0e7490)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>
         </div>
-    </section>
-
-    <!-- ===== FOOTER SECTION ===== -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-grid">
-
-                <!-- Left: Brand & Copyright -->
-                <div class="footer-left">
-                    <div class="footer-brand">
-                        <div class="footer-logo-box">
-                            <img src="images/logo.png" alt="PDFBoon Logo" />
-                        </div>
-                        <div>
-                            <h2 class="footer-title">PDFBoon</h2>
-                            <p class="footer-subtitle">Fast PDF Toolkit</p>
-                        </div>
-                    </div>
-                    <p class="footer-text">Secure, fast & free PDF tools that work directly in your browser.</p>
-                    <div class="footer-copyright">
-                        <p>&copy; 2026 All Rights Reserved by PDFBoon</p>
-                    </div>
-                </div>
-
-                <!-- Center: Visitor Count & Last Updated -->
-                <div class="footer-center">
-                    <div class="footer-stats">
-                        <div class="stat-item">
-                            <i class="fa-solid fa-eye"></i>
-                            <span class="stat-label">Total Visitors</span>
-                            <span class="stat-number" id="visitorCount">12,847</span>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fa-solid fa-calendar-check"></i>
-                            <span class="stat-label">Last Updated</span>
-                            <span class="stat-number" id="lastUpdated">July 31, 2026</span>
-                        </div>
-                        <div class="stat-item">
-                            <i class="fa-solid fa-users"></i>
-                            <span class="stat-label">Online Now</span>
-                            <span class="stat-number" id="onlineCount">42</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Developer Info -->
-                <div class="footer-right">
-                    <h3>Developer</h3>
-                    <div class="developer-wrapper">
-                        <div class="developer-avatar">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <div class="developer-info">
-                            <p class="dev-name">Vikshant Kralta</p>
-                            <p class="dev-role">Full Stack Developer</p>
-                            <div class="dev-social">
-                                <a href="not.html" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                                <a href="not.html" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                                <a href="not.html" title="Twitter"><i class="fa-brands fa-twitter"></i></a>
-                                <a href="mailto:vikshant07@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Bottom Bar -->
-            <div class="footer-bottom">
-                <div class="footer-bottom-right">
-                    <a href="privacy.html">Privacy Policy</a>
-                    <a href="terms.html">Terms of Service</a>
-                    <a href="contact.html">Contact</a>
-                </div>
-            </div>
+        <h3>Compress PDF</h3>
+        <p>Set a target size and shrink your PDF without losing visual quality. Ideal for email attachments and uploads.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="compress-plate-top"></div>
+            <div class="compress-ring"></div>
+            <div class="compress-doc"><i class="fa-solid fa-file-pdf"></i><span class="doc-tag">PDF</span></div>
+            <div class="compress-plate-bottom"></div>
+          </div>
         </div>
-    </footer>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-arrows-to-line"></i> Compressing...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> 78% Smaller!</span>
+        </div>
+        <a href="compress.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-    <script>
-        // Mobile menu toggle
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-            document.getElementById('navLinks').classList.toggle('active');
-        });
+      <!-- 2. MERGE PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1b4b8a,#0f2a4a)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5"/><circle cx="16" cy="16" r="5"/></svg>
+        </div>
+        <h3>Merge PDF</h3>
+        <p>Combine multiple PDF files into one organized document. Drag to reorder pages and files before merging.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="merge-sparkle"></div>
+            <div class="merge-doc merge-doc-left"><i class="fa-solid fa-file-pdf"></i><span class="doc-num">DOC 1</span></div>
+            <div class="merge-doc merge-doc-right"><i class="fa-solid fa-file-pdf"></i><span class="doc-num">DOC 2</span></div>
+            <div class="merged-doc-final"><i class="fa-solid fa-file-circle-check"></i><span class="final-badge">MERGED</span></div>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-object-group"></i> Combining...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Merged!</span>
+        </div>
+        <a href="merge.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-        // ===== VISITOR COUNT WITH LOCAL STORAGE =====
-        (function() {
-            const visitorElement = document.getElementById('visitorCount');
+      <!-- 3. SPLIT PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1b4b8a,#0f2a4a)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>
+        </div>
+        <h3>Split PDF</h3>
+        <p>Break a PDF into multiple files by page range, interval, or individual pages. Download as a ZIP.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="split-doc-original"><i class="fa-solid fa-file-pdf"></i><span class="doc-tag">PDF</span></div>
+            <div class="cut-line"></div>
+            <i class="fa-solid fa-scissors scissors-icon"></i>
+            <div class="split-piece split-piece-left"><i class="fa-solid fa-file-lines"></i><span class="piece-num">PART 1</span></div>
+            <div class="split-piece split-piece-right"><i class="fa-solid fa-file-lines"></i><span class="piece-num">PART 2</span></div>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-scissors"></i> Cutting...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Split!</span>
+        </div>
+        <a href="split.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-            let count = localStorage.getItem('pdfboon_visitors');
-            if (count === null) {
-                count = 12847;
-            } else {
-                count = parseInt(count) + 1;
-            }
+      <!-- 4. IMAGE TO PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#0284c7,#0369a1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </div>
+        <h3>Image to PDF</h3>
+        <p>Convert JPG, PNG, WEBP and other images into a single PDF. Adjust page size, orientation and margins.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="source-img-card source-img-1"><i class="fa-solid fa-image"></i><span class="img-ext">JPG</span></div>
+            <div class="source-img-card source-img-2"><i class="fa-solid fa-file-image"></i><span class="img-ext">PNG</span></div>
+            <div class="img-scan-beam"></div>
+            <div class="img-converted-pdf"><i class="fa-solid fa-file-pdf"></i><span class="pdf-badge">READY</span></div>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-wand-magic-sparkles"></i> Converting...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> PDF Created!</span>
+        </div>
+        <a href="create.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-            localStorage.setItem('pdfboon_visitors', count);
-            visitorElement.textContent = count.toLocaleString('en-US');
+      <!-- 5. EDIT PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#1b4b8a,#0f2a4a)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3>Edit PDF</h3>
+        <p>Add text, images, shapes or freehand drawings directly onto your PDF pages. Save and download instantly.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="edit-pdf-card">
+              <div class="doc-line"></div>
+              <div class="doc-line active-edit"></div>
+              <div class="doc-line active-edit-2"></div>
+              <div class="doc-line short"></div>
+            </div>
+            <i class="fa-solid fa-pen-nib edit-pen-icon"></i>
+            <i class="fa-solid fa-sparkles edit-sparkle"></i>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-pen"></i> Editing...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Saved!</span>
+        </div>
+        <a href="edit.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-            // ===== ONLINE USERS (simulated) =====
-            const onlineElement = document.getElementById('onlineCount');
+      <!-- 6. LOCK PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#d97706,#b45309)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Lock PDF</h3>
+        <p>Encrypt your PDF with a strong password to prevent unauthorized access. Uses standard PDF encryption.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="security-shield-glow"></div>
+            <div class="lock-pdf-card"><i class="fa-solid fa-file-pdf doc-pdf-icon"></i><span class="doc-tag">PDF</span></div>
+            <i class="fa-solid fa-lock lock-padlock-icon"></i>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-key"></i> Encrypting...</span>
+          <span class="status-text done"><i class="fa-solid fa-shield-halved"></i> Protected!</span>
+        </div>
+        <a href="lock.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-            function updateOnlineCount() {
-                const online = Math.floor(Math.random() * 40) + 28;
-                onlineElement.textContent = online;
-            }
+      <!-- 7. UNLOCK PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#059669,#047857)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+        </div>
+        <h3>Unlock PDF</h3>
+        <p>Remove passwords and restrictions from protected PDF files you own. Works entirely in your browser.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="unlock-burst-glow"></div>
+            <div class="unlock-pdf-card"><i class="fa-solid fa-file-pdf doc-pdf-icon"></i><span class="doc-tag">PDF</span></div>
+            <i class="fa-solid fa-unlock-keyhole unlock-padlock-icon"></i>
+            <i class="fa-solid fa-key unlock-key-icon"></i>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-key"></i> Removing...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Unlocked!</span>
+        </div>
+        <a href="unlock.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-            updateOnlineCount();
-            setInterval(updateOnlineCount, 30000);
+      <!-- 8. SCAN TO PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#059669,#047857)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <h3>Scan to PDF</h3>
+        <p>Capture physical documents via camera or image scanner and turn them into clear PDFs.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <i class="fa-solid fa-expand scanner-lens-icon"></i>
+            <div class="scan-doc-card">
+              <div class="laser-scanner-beam"></div>
+              <div class="scan-line-item photo-box"><i class="fa-solid fa-image"></i></div>
+              <div class="scan-line-item"></div>
+              <div class="scan-line-item"></div>
+              <div class="scan-line-item short"></div>
+              <div class="scan-pdf-badge">PDF</div>
+            </div>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-expand"></i> Scanning...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Scanned!</span>
+        </div>
+        <a href="scan.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
-            // ===== UPDATE LAST UPDATED DATE =====
-            const today = new Date();
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const formattedDate = today.toLocaleDateString('en-US', options);
-            document.getElementById('lastUpdated').textContent = formattedDate;
-        })();
-    </script>
+      <!-- 9. PDF TO WORD -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#2563eb,#1d4ed8)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        </div>
+        <h3>PDF to Word</h3>
+        <p>Convert PDF documents into editable Word files. Preserves text, basic formatting and layout.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="img-scan-beam"></div>
+            <div class="img-converted-pdf" style="border-color:#2563eb">
+              <i class="fa-regular fa-file-word" style="color:#2563eb"></i>
+              <span class="pdf-badge" style="background:#2563eb">DOCX</span>
+            </div>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-wand-magic-sparkles"></i> Converting...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Word Ready!</span>
+        </div>
+        <a href="word.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
 
+      <!-- 10. WATERMARK PDF -->
+      <article class="tool reveal">
+        <div class="tool-icon" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        </div>
+        <h3>Watermark PDF</h3>
+        <p>Add text or image watermarks to your PDF pages. Control opacity, position, rotation and size.</p>
+        <div class="anim-stage">
+          <div class="anim-wrap">
+            <div class="edit-pdf-card" style="border-color:#7c3aed">
+              <div class="doc-line"></div>
+              <div class="doc-line" style="background:#7c3aed;width:70%"></div>
+              <div class="doc-line" style="background:#7c3aed;width:40%;opacity:.5"></div>
+              <div class="doc-line short"></div>
+            </div>
+            <i class="fa-solid fa-stamp" style="position:absolute;font-size:22px;color:#7c3aed;z-index:3;animation:editSparklePop 4s infinite"></i>
+          </div>
+        </div>
+        <div class="status-area">
+          <span class="status-text action"><i class="fa-solid fa-stamp"></i> Adding...</span>
+          <span class="status-text done"><i class="fa-solid fa-circle-check"></i> Watermark Added!</span>
+        </div>
+        <a href="watermark.html" class="tool-link">
+          Open Tool
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="PDFBoon Logo" class="logo-img" width="36" height="36">
+          <div>
+            <h3>PDFBoon</h3>
+            <p>Fast PDF Toolkit</p>
+          </div>
+        </div>
+        <p class="footer-text">Fast, secure and modern PDF tools that work directly in your browser. No uploads, no accounts, no limits.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <div class="footer-links">
+          <a href="compress.html">Compress PDF</a>
+          <a href="merge.html">Merge PDF</a>
+          <a href="split.html">Split PDF</a>
+          <a href="tools.html">All Tools</a>
+        </div>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="#" class="social-btn facebook" data-name="Facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+          </a>
+          <a href="#" class="social-btn instagram" data-name="Instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="social-btn github" data-name="GitHub" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A10.5 10.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a href="#" class="social-btn whatsapp" data-name="WhatsApp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12 2C6.48 2 2 6.48 2 12c0 1.76.46 3.42 1.26 4.86L2 22l5.28-1.38A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2026 PDFBoon. All rights reserved. Built by Vikshant Kralta.</p>
+  </div>
+</footer>
+
+<script>
+/* NAV SCROLL SHADOW */
+(function(){
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+  }, {passive:true});
+})();
+
+/* MOBILE NAV */
+(function(){
+  var burger = document.getElementById('navBurger');
+  var links = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+})();
+
+/* SCROLL REVEAL */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){ io.observe(e); });
+})();
+</script>
 </body>
 </html>
