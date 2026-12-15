@@ -17,30 +17,17 @@
 
 <style>
 :root{
-  --ink:#0b1f3a;
-  --ink-soft:#4a6182;
-  --paper:#eef3fb;
-  --paper-raised:#ffffff;
-  --stamp:#2563eb;
-  --stamp-dark:#1d4ed8;
-  --teal:#0891b2;
-  --success:#10b981;
-  --success-dark:#0e9c6f;
-  --warn:#d97706;
-  --error:#dc2626;
-  --line:#dbe4f0;
-  --shadow-sm: 0 2px 8px rgba(11,31,58,0.06);
-  --shadow: 0 10px 30px rgba(11,31,58,0.10);
-  --shadow-lg: 0 20px 50px rgba(11,31,58,0.15);
-  --serif:'Fraunces', serif;
-  --sans:'Inter', sans-serif;
-  --radius: 18px;
-  --radius-lg: 26px;
+  --ink:#0b1f3a; --ink-soft:#4a6182; --paper:#eef3fb; --paper-raised:#ffffff;
+  --stamp:#2563eb; --stamp-dark:#1d4ed8; --teal:#0891b2;
+  --success:#10b981; --success-dark:#0e9c6f; --warn:#d97706; --error:#dc2626; --line:#dbe4f0;
+  --shadow-sm:0 2px 8px rgba(11,31,58,0.06);
+  --shadow:0 10px 30px rgba(11,31,58,0.10);
+  --shadow-lg:0 20px 50px rgba(11,31,58,0.15);
+  --serif:'Fraunces',serif; --sans:'Inter',sans-serif;
+  --radius:18px; --radius-lg:26px;
 }
-
-*{ margin:0; padding:0; box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
-
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{
   font-family:var(--sans);
   background:
@@ -48,766 +35,205 @@ body{
     radial-gradient(circle at 92% 10%, rgba(8,145,178,0.10), transparent 45%),
     radial-gradient(circle at 50% 100%, rgba(37,99,235,0.06), transparent 50%),
     var(--paper);
-  color:var(--ink);
-  min-height:100vh;
-  -webkit-font-smoothing:antialiased;
+  color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
 }
-a{ text-decoration:none; color:inherit; }
-.container{ max-width:1100px; margin:auto; padding:20px; }
+a{text-decoration:none;color:inherit;}
+.container{max-width:1100px;margin:auto;padding:20px;}
 
-/* ============ NAVBAR ============ */
-.navbar{
-  position:sticky; top:0; z-index:100;
-  background:rgba(238,243,251,0.82);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.nav-container{
-  max-width:1180px; margin-inline:auto; padding:14px 24px;
-  display:flex; align-items:center; justify-content:space-between;
-  gap:20px; flex-wrap:nowrap;
-}
-.logo-wrapper{ display:flex; align-items:center; gap:12px; min-width:0; }
-.logo-box{
-  width:44px; height:44px; min-width:44px; border-radius:12px; overflow:hidden;
-  background:#fff; border:1px solid var(--line); box-shadow:var(--shadow-sm); flex-shrink:0;
-}
-.logo-image{ width:100%; height:100%; object-fit:cover; }
-.logo-title{
-  font-family:var(--serif); font-weight:700; font-size:1.15rem;
-  color:var(--ink); line-height:1.2; white-space:nowrap;
-}
-.logo-subtitle{ font-size:0.75rem; color:var(--ink-soft); white-space:nowrap; }
-.nav-links{ display:flex; align-items:center; gap:26px; }
-.nav-link{
-  position:relative; font-size:0.94rem; font-weight:500; color:var(--ink-soft);
-  padding:6px 2px; transition:color .2s ease; white-space:nowrap;
-}
-.nav-link::after{
-  content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
-  background:var(--stamp); transition:width .25s ease; border-radius:2px;
-}
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(238,243,251,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.nav-container{max-width:1180px;margin-inline:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap;}
+.logo-wrapper{display:flex;align-items:center;gap:12px;min-width:0;}
+.logo-box{width:44px;height:44px;min-width:44px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);flex-shrink:0;}
+.logo-image{width:100%;height:100%;object-fit:cover;}
+.logo-title{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--ink);line-height:1.2;white-space:nowrap;}
+.logo-subtitle{font-size:0.75rem;color:var(--ink-soft);white-space:nowrap;}
+.nav-links{display:flex;align-items:center;gap:26px;}
+.nav-link{position:relative;font-size:0.94rem;font-weight:500;color:var(--ink-soft);padding:6px 2px;transition:color .2s ease;white-space:nowrap;}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--stamp);transition:width .25s ease;border-radius:2px;}
 .nav-link:hover{color:var(--ink);}
 .nav-link:hover::after{width:100%;}
-
-.current-tool-pill{
-  display:flex; align-items:center; gap:8px;
-  background:rgba(37,99,235,0.10); color:var(--stamp-dark);
-  padding:7px 14px; border-radius:100px; font-size:0.85rem;
-  font-weight:700; white-space:nowrap;
-  border:1px solid rgba(37,99,235,0.18);
-}
+.current-tool-pill{display:flex;align-items:center;gap:8px;background:rgba(37,99,235,0.10);color:var(--stamp-dark);padding:7px 14px;border-radius:100px;font-size:0.85rem;font-weight:700;white-space:nowrap;border:1px solid rgba(37,99,235,0.18);}
 .current-tool-pill i{font-size:0.75rem;}
-
-.nav-tools-btn{
-  display:flex; align-items:center; gap:8px;
-  background:var(--stamp); color:#fff !important;
-  padding:10px 18px; border-radius:12px; font-size:0.9rem;
-  font-weight:600; border:none; cursor:pointer;
-  box-shadow:0 4px 0 var(--stamp-dark);
-  transition:transform .15s ease, box-shadow .15s ease;
-  white-space:nowrap; font-family:var(--sans);
-}
-.nav-tools-btn:hover{transform:translateY(-2px); box-shadow:0 6px 0 var(--stamp-dark);}
-.nav-tools-btn:active{transform:translateY(1px); box-shadow:0 2px 0 var(--stamp-dark);}
-.nav-tools-btn .dropdown-arrow{ font-size:0.68rem; transition:transform .2s ease; }
-.nav-item.open .nav-tools-btn .dropdown-arrow{ transform:rotate(180deg); }
-
-.mobile-menu{
-  display:none; width:40px; height:40px;
-  align-items:center; justify-content:center;
-  border-radius:8px; color:var(--ink); font-size:1.1rem;
-  flex-shrink:0; border:none; background:none; cursor:pointer;
-}
+.nav-tools-btn{display:flex;align-items:center;gap:8px;background:var(--stamp);color:#fff !important;padding:10px 18px;border-radius:12px;font-size:0.9rem;font-weight:600;border:none;cursor:pointer;box-shadow:0 4px 0 var(--stamp-dark);transition:transform .15s ease,box-shadow .15s ease;white-space:nowrap;font-family:var(--sans);}
+.nav-tools-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--stamp-dark);}
+.nav-tools-btn:active{transform:translateY(1px);box-shadow:0 2px 0 var(--stamp-dark);}
+.nav-tools-btn .dropdown-arrow{font-size:0.68rem;transition:transform .2s ease;}
+.nav-item.open .nav-tools-btn .dropdown-arrow{transform:rotate(180deg);}
+.mobile-menu{display:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;color:var(--ink);font-size:1.1rem;flex-shrink:0;border:none;background:none;cursor:pointer;}
 .mobile-menu:hover{background:rgba(37,99,235,0.08);}
-
 @media (max-width:920px){
-  .nav-links{
-    position:fixed; inset:70px 0 auto 0; flex-direction:column;
-    align-items:flex-start; background:var(--paper-raised);
-    padding:20px 24px; gap:16px; border-bottom:1px solid var(--line);
-    box-shadow:var(--shadow); transform:translateY(-130%); opacity:0;
-    transition:transform .3s ease, opacity .3s ease;
-  }
-  .nav-links.active{ transform:translateY(0); opacity:1; }
+  .nav-links{position:fixed;inset:70px 0 auto 0;flex-direction:column;align-items:flex-start;background:var(--paper-raised);padding:20px 24px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-130%);opacity:0;transition:transform .3s ease,opacity .3s ease;}
+  .nav-links.active{transform:translateY(0);opacity:1;}
   .mobile-menu{display:flex;}
   .logo-subtitle{display:none;}
-  .nav-tools-btn{width:100%; justify-content:space-between;}
-  .current-tool-pill{width:100%; justify-content:center;}
+  .nav-tools-btn{width:100%;justify-content:space-between;}
+  .current-tool-pill{width:100%;justify-content:center;}
 }
 
-/* ============ DROPDOWN ============ */
-.nav-item{ position:relative; }
-.dropdown-menu{
-  position:absolute; top:calc(100% + 14px); left:50%;
-  transform:translateX(-50%); min-width:250px;
-  background:var(--paper-raised); border:1px solid var(--line);
-  border-radius:16px; box-shadow:var(--shadow-lg); padding:10px;
-  display:none; flex-direction:column; gap:4px; z-index:999;
-}
-.nav-item.open .dropdown-menu{ display:flex; }
-.dropdown-category{
-  font-size:0.68rem; font-weight:700; letter-spacing:0.05em;
-  text-transform:uppercase; color:var(--ink-soft); padding:10px 12px 4px;
-}
-.dropdown-link{
-  display:flex; align-items:center; gap:10px; padding:11px 12px;
-  border-radius:10px; font-size:0.88rem; font-weight:500;
-  color:var(--ink-soft); transition:background .15s ease, color .15s ease;
-  white-space:nowrap;
-}
-.dropdown-link i{ width:16px; text-align:center; color:var(--stamp); font-size:0.85rem; }
-.dropdown-link:hover{ background:rgba(37,99,235,0.08); color:var(--ink); }
-.dropdown-link.view-all{
-  margin-top:4px; padding-top:12px; border-top:1px solid var(--line);
-  border-radius:10px; font-weight:600; color:var(--stamp);
-}
+/* DROPDOWN */
+.nav-item{position:relative;}
+.dropdown-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:250px;background:var(--paper-raised);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:10px;display:none;flex-direction:column;gap:4px;z-index:999;}
+.nav-item.open .dropdown-menu{display:flex;}
+.dropdown-category{font-size:0.68rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px 4px;}
+.dropdown-link{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-size:0.88rem;font-weight:500;color:var(--ink-soft);transition:background .15s ease,color .15s ease;white-space:nowrap;}
+.dropdown-link i{width:16px;text-align:center;color:var(--stamp);font-size:0.85rem;}
+.dropdown-link:hover{background:rgba(37,99,235,0.08);color:var(--ink);}
+.dropdown-link.view-all{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--stamp);}
 .dropdown-link.view-all i{color:var(--stamp);}
-
 @media (max-width:920px){
   .nav-item{width:100%;}
-  .dropdown-menu{
-    position:static; transform:none; min-width:0; width:100%;
-    box-shadow:none; border:none; background:rgba(37,99,235,0.04);
-    margin-top:10px; padding:6px;
-  }
+  .dropdown-menu{position:static;transform:none;min-width:0;width:100%;box-shadow:none;border:none;background:rgba(37,99,235,0.04);margin-top:10px;padding:6px;}
 }
 
-/* ============ BREADCRUMB ============ */
-.breadcrumb-bar{ background:var(--paper-raised); border-bottom:1px solid var(--line); }
-.breadcrumb-inner{
-  max-width:1180px; margin:auto; padding:12px 24px;
-  display:flex; align-items:center; gap:10px;
-  font-size:0.85rem; color:var(--ink-soft);
-}
-.breadcrumb-inner a{
-  display:flex; align-items:center; gap:6px;
-  color:var(--ink-soft); transition:color .2s ease;
-}
+/* BREADCRUMB */
+.breadcrumb-bar{background:var(--paper-raised);border-bottom:1px solid var(--line);}
+.breadcrumb-inner{max-width:1180px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--ink-soft);}
+.breadcrumb-inner a{display:flex;align-items:center;gap:6px;color:var(--ink-soft);transition:color .2s ease;}
 .breadcrumb-inner a:hover{color:var(--stamp);}
-.breadcrumb-inner i.fa-chevron-right{ font-size:0.65rem; color:var(--line); }
-.breadcrumb-current{
-  display:flex; align-items:center; gap:6px;
-  color:var(--stamp-dark); font-weight:700;
-}
+.breadcrumb-inner i.fa-chevron-right{font-size:0.65rem;color:var(--line);}
+.breadcrumb-current{display:flex;align-items:center;gap:6px;color:var(--stamp-dark);font-weight:700;}
 
-/* ============ HERO ============ */
-.hero{
-  text-align:center;
-  padding:40px 20px 16px;
-}
-.hero-badge{
-  display:inline-flex; align-items:center; gap:8px;
-  background:rgba(37,99,235,0.08);
-  border:1px solid rgba(37,99,235,0.16);
-  color:var(--stamp-dark);
-  padding:7px 16px; border-radius:100px;
-  font-size:0.8rem; font-weight:600;
-  margin-bottom:16px;
-  animation: floatIn .6s ease both;
-}
-.hero-badge .dot{
-  width:7px; height:7px; border-radius:50%;
-  background:var(--success);
-  box-shadow:0 0 0 4px rgba(16,185,129,0.18);
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse{
-  0%,100%{ box-shadow:0 0 0 4px rgba(16,185,129,0.18); }
-  50%{ box-shadow:0 0 0 8px rgba(16,185,129,0.05); }
-}
-@keyframes floatIn{
-  from{ opacity:0; transform:translateY(14px); }
-  to{ opacity:1; transform:translateY(0); }
-}
+/* HERO */
+.hero{text-align:center;padding:40px 20px 16px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.16);color:var(--stamp-dark);padding:7px 16px;border-radius:100px;font-size:0.8rem;font-weight:600;margin-bottom:16px;animation:floatIn .6s ease both;}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,0.18);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(16,185,129,0.18);}50%{box-shadow:0 0 0 8px rgba(16,185,129,0.05);}}
+@keyframes floatIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.title{font-family:var(--serif);font-size:clamp(30px,5vw,46px);font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-0.02em;line-height:1.1;animation:floatIn .6s .1s ease both;}
+.title .accent{background:linear-gradient(135deg,var(--stamp),var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.subtitle{font-size:clamp(14px,2vw,17px);color:var(--ink-soft);max-width:600px;margin:0 auto;line-height:1.6;animation:floatIn .6s .2s ease both;}
 
-.title{
-  font-family:var(--serif);
-  font-size:clamp(30px, 5vw, 46px);
-  font-weight:700;
-  color:var(--ink);
-  margin-bottom:10px;
-  letter-spacing:-0.02em;
-  line-height:1.1;
-  animation: floatIn .6s .1s ease both;
-}
-.title .accent{
-  background:linear-gradient(135deg, var(--stamp), var(--teal));
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-.subtitle{
-  font-size:clamp(14px, 2vw, 17px);
-  color:var(--ink-soft);
-  max-width:600px;
-  margin:0 auto;
-  line-height:1.6;
-  animation: floatIn .6s .2s ease both;
-}
+/* TOOL CARD */
+.tool-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:28px;margin-top:28px;position:relative;overflow:hidden;animation:floatIn .6s .3s ease both;}
+.tool-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--stamp),var(--teal),var(--stamp));background-size:200% 100%;animation:shimmer 3s linear infinite;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
 
-/* ============ TOOL CARD ============ */
-.tool-card{
-  background:var(--paper-raised);
-  border:1px solid var(--line);
-  border-radius:var(--radius-lg);
-  box-shadow:var(--shadow-lg);
-  padding:28px;
-  margin-top:28px;
-  position:relative;
-  overflow:hidden;
-  animation: floatIn .6s .3s ease both;
-}
-.tool-card::before{
-  content:"";
-  position:absolute; top:0; left:0; right:0; height:4px;
-  background:linear-gradient(90deg, var(--stamp), var(--teal), var(--stamp));
-  background-size:200% 100%;
-  animation: shimmer 3s linear infinite;
-}
-@keyframes shimmer{
-  0%{ background-position:200% 0; }
-  100%{ background-position:-200% 0; }
-}
+/* UPLOAD */
+.upload-box{background:linear-gradient(135deg,rgba(37,99,235,0.03),rgba(8,145,178,0.03));border:2px dashed var(--stamp);border-radius:var(--radius);min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;transition:all .3s cubic-bezier(0.4,0,0.2,1);padding:28px 20px;position:relative;overflow:hidden;}
+.upload-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(37,99,235,0.10),transparent 70%);opacity:0;transition:opacity .3s ease;}
+.upload-box:hover::before,.upload-box.active::before{opacity:1;}
+.upload-box:hover,.upload-box.active{background:linear-gradient(135deg,rgba(37,99,235,0.08),rgba(8,145,178,0.08));border-color:var(--stamp-dark);transform:translateY(-2px);box-shadow:var(--shadow);}
+.upload-box.compact{min-height:120px;padding:20px;}
+.upload-box.compact .upload-icon{width:48px;margin-bottom:10px;}
+.upload-box.compact h2{font-size:18px;}
+.upload-box.compact .browse-btn{margin-top:10px;padding:9px 18px;font-size:0.85rem;}
+.upload-icon{width:80px;margin-bottom:14px;position:relative;z-index:1;transition:transform .3s ease;}
+.upload-box:hover .upload-icon{transform:scale(1.06) translateY(-4px);}
+.upload-icon svg{width:100%;height:auto;filter:drop-shadow(0 8px 20px rgba(37,99,235,0.30));}
+.upload-box h2{font-family:var(--serif);font-size:clamp(18px,3vw,24px);font-weight:600;color:var(--ink);margin-bottom:6px;position:relative;z-index:1;}
+.upload-box p{color:var(--ink-soft);font-size:0.9rem;position:relative;z-index:1;}
+.upload-box .browse-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--stamp);color:#fff;padding:11px 22px;border-radius:12px;font-weight:600;font-size:0.9rem;box-shadow:0 4px 0 var(--stamp-dark);transition:transform .15s ease,box-shadow .15s ease;position:relative;z-index:1;}
+.upload-box:hover .browse-btn{transform:translateY(-2px);box-shadow:0 6px 0 var(--stamp-dark);}
+input[type=file]{display:none;}
 
-/* ============ UPLOAD ZONE ============ */
-.upload-box{
-  background:linear-gradient(135deg, rgba(37,99,235,0.03), rgba(8,145,178,0.03));
-  border:2px dashed var(--stamp);
-  border-radius:var(--radius);
-  min-height:220px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  cursor:pointer;
-  transition:all .3s cubic-bezier(0.4, 0, 0.2, 1);
-  padding:28px 20px;
-  position:relative;
-  overflow:hidden;
-}
-.upload-box::before{
-  content:"";
-  position:absolute; inset:0;
-  background:radial-gradient(circle at center, rgba(37,99,235,0.10), transparent 70%);
-  opacity:0;
-  transition:opacity .3s ease;
-}
-.upload-box:hover::before,
-.upload-box.active::before{ opacity:1; }
-.upload-box:hover,
-.upload-box.active{
-  background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(8,145,178,0.08));
-  border-color:var(--stamp-dark);
-  transform:translateY(-2px);
-  box-shadow:var(--shadow);
-}
-.upload-box.compact{
-  min-height:120px;
-  padding:20px;
-}
-.upload-box.compact .upload-icon{ width:48px; margin-bottom:10px; }
-.upload-box.compact h2{ font-size:18px; }
-.upload-box.compact .browse-btn{ margin-top:10px; padding:9px 18px; font-size:0.85rem; }
+/* SETTINGS */
+.settings{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.card{background:var(--paper-raised);border:1px solid var(--line);padding:16px 18px;border-radius:var(--radius);box-shadow:var(--shadow-sm);transition:border-color .2s ease,box-shadow .2s ease;}
+.card:focus-within{border-color:var(--stamp);box-shadow:0 0 0 4px rgba(37,99,235,0.12),var(--shadow-sm);}
+.card label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600;color:var(--ink);font-size:0.85rem;}
+.card label i{color:var(--stamp);font-size:0.8rem;}
+.card small{display:block;margin-top:8px;color:var(--ink-soft);font-size:0.74rem;line-height:1.5;}
+.card input,.card select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:0.92rem;font-family:var(--sans);transition:border-color .2s ease,box-shadow .2s ease;appearance:none;-webkit-appearance:none;}
+.card select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a6182' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer;}
+.card input:focus,.card select:focus{outline:none;border-color:var(--stamp);box-shadow:0 0 0 3px rgba(37,99,235,0.15);}
 
-.upload-icon{
-  width:80px;
-  margin-bottom:14px;
-  position:relative; z-index:1;
-  transition:transform .3s ease;
-}
-.upload-box:hover .upload-icon{ transform:scale(1.06) translateY(-4px); }
-.upload-icon svg{
-  width:100%; height:auto;
-  filter:drop-shadow(0 8px 20px rgba(37,99,235,0.30));
-}
-.upload-box h2{
-  font-family:var(--serif);
-  font-size:clamp(18px, 3vw, 24px);
-  font-weight:600;
-  color:var(--ink);
-  margin-bottom:6px;
-  position:relative; z-index:1;
-}
-.upload-box p{
-  color:var(--ink-soft);
-  font-size:0.9rem;
-  position:relative; z-index:1;
-}
-.upload-box .browse-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-top:14px;
-  background:var(--stamp);
-  color:#fff;
-  padding:11px 22px;
-  border-radius:12px;
-  font-weight:600;
-  font-size:0.9rem;
-  box-shadow:0 4px 0 var(--stamp-dark);
-  transition:transform .15s ease, box-shadow .15s ease;
-  position:relative; z-index:1;
-}
-.upload-box:hover .browse-btn{
-  transform:translateY(-2px);
-  box-shadow:0 6px 0 var(--stamp-dark);
-}
-input[type=file]{ display:none; }
+/* FILES */
+.files{margin-top:20px;display:flex;flex-direction:column;gap:14px;}
+.files:empty{display:none;}
+.file-card{background:var(--paper-raised);border:1px solid var(--line);padding:18px;border-radius:var(--radius);display:flex;flex-wrap:wrap;gap:16px;align-items:center;box-shadow:var(--shadow-sm);transition:box-shadow .2s ease,border-color .2s ease;position:relative;animation:floatIn .35s ease both;}
+.file-card:hover{box-shadow:var(--shadow);border-color:rgba(37,99,235,0.25);}
+.file-card.processing{border-color:var(--stamp);box-shadow:0 0 0 3px rgba(37,99,235,0.12),var(--shadow);}
+.file-card.done{border-color:rgba(16,185,129,0.35);}
+.preview{width:70px;height:92px;background:linear-gradient(135deg,#f8fafc,#eef3fb);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;}
+.preview canvas{width:100%;height:100%;object-fit:contain;}
+.preview .pdf-badge{position:absolute;top:4px;left:4px;background:var(--stamp);color:#fff;font-size:0.55rem;font-weight:700;padding:1px 5px;border-radius:5px;letter-spacing:0.04em;}
+.file-info{flex:1;min-width:180px;}
+.file-name{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:6px;word-break:break-word;line-height:1.35;}
+.file-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-soft);margin-bottom:6px;}
+.file-meta span{display:inline-flex;align-items:center;gap:5px;}
+.file-meta i{font-size:0.7rem;color:var(--stamp);opacity:0.8;}
+.final-size{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;font-weight:500;}
+.final-size.good{color:var(--success-dark);font-weight:700;}
+.final-size.warn{color:var(--warn);font-weight:700;}
+.final-size.error{color:var(--error);font-weight:700;}
+.progress{width:100%;height:6px;background:var(--line);border-radius:20px;overflow:hidden;position:relative;}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--teal));transition:width .35s ease;border-radius:20px;position:relative;}
+.progress-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:progressShine 1.5s linear infinite;}
+@keyframes progressShine{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.rename{padding:10px 12px;width:180px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:0.85rem;font-family:var(--sans);transition:border-color .2s ease,box-shadow .2s ease;}
+.rename:focus{outline:none;border-color:var(--stamp);box-shadow:0 0 0 3px rgba(37,99,235,0.15);}
+.btn{padding:11px 18px;border:none;border-radius:12px;font-weight:600;font-size:0.85rem;cursor:pointer;font-family:var(--sans);transition:transform .18s ease,box-shadow .18s ease,background .18s ease;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
+.compress-btn{background:var(--stamp);color:#fff;box-shadow:0 4px 0 var(--stamp-dark);}
+.compress-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--stamp-dark);}
+.compress-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--stamp-dark);}
+.compress-btn:disabled{opacity:0.6;cursor:not-allowed;}
+.download-btn{background:var(--success);color:#fff;text-decoration:none;display:none;box-shadow:0 4px 0 var(--success-dark);}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--success-dark);}
+.download-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--success-dark);}
+.remove-btn{background:transparent;color:var(--ink-soft);padding:9px;border-radius:9px;box-shadow:none;font-size:0.85rem;}
+.remove-btn:hover{background:rgba(220,38,38,0.08);color:var(--error);}
 
-/* ============ SETTINGS ============ */
-.settings{
-  margin-top:22px;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:14px;
-}
-.card{
-  background:var(--paper-raised);
-  border:1px solid var(--line);
-  padding:16px 18px;
-  border-radius:var(--radius);
-  box-shadow:var(--shadow-sm);
-  transition:border-color .2s ease, box-shadow .2s ease;
-}
-.card:focus-within{
-  border-color:var(--stamp);
-  box-shadow:0 0 0 4px rgba(37,99,235,0.12), var(--shadow-sm);
-}
-.card label{
-  display:flex; align-items:center; gap:8px;
-  margin-bottom:8px;
-  font-weight:600;
-  color:var(--ink);
-  font-size:0.85rem;
-}
-.card label i{ color:var(--stamp); font-size:0.8rem; }
-.card small{
-  display:block; margin-top:8px;
-  color:var(--ink-soft); font-size:0.74rem; line-height:1.5;
-}
-.card input,
-.card select{
-  width:100%; padding:12px 13px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#fff; color:var(--ink);
-  font-size:0.92rem; font-family:var(--sans);
-  transition:border-color .2s ease, box-shadow .2s ease;
-  appearance:none; -webkit-appearance:none;
-}
-.card select{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a6182' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;
-  background-position:right 13px center;
-  padding-right:34px;
-  cursor:pointer;
-}
-.card input:focus,
-.card select:focus{
-  outline:none;
-  border-color:var(--stamp);
-  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
-}
+/* FULL-PAGE LOADER */
+.page-blur-overlay{position:fixed;inset:0;background:rgba(238,243,251,0.55);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;z-index:9999;animation:fadeIn .3s ease;padding:20px;}
+.page-blur-overlay.active{display:flex;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.spinner{width:80px;height:80px;position:relative;}
+.spinner svg{width:100%;height:100%;animation:rotate 1.4s linear infinite;}
+.spinner .track{fill:none;stroke:rgba(37,99,235,0.18);stroke-width:5;}
+.spinner .arc{fill:none;stroke:url(#spinnerGradient);stroke-width:5;stroke-linecap:round;stroke-dasharray:90 150;animation:dash 1.4s ease-in-out infinite;}
+@keyframes rotate{100%{transform:rotate(360deg);}}
+@keyframes dash{0%{stroke-dasharray:1 150;stroke-dashoffset:0;}50%{stroke-dasharray:90 150;stroke-dashoffset:-35;}100%{stroke-dasharray:90 150;stroke-dashoffset:-124;}}
+.loader-box{background:var(--paper-raised);border:1px solid var(--line);border-radius:22px;padding:28px 36px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;max-width:340px;animation:popIn .35s cubic-bezier(0.4,0,0.2,1);}
+@keyframes popIn{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:scale(1);}}
+.loader-text{font-size:1rem;font-weight:700;color:var(--ink);}
+.loader-subtext{font-size:0.82rem;color:var(--ink-soft);line-height:1.5;max-width:260px;}
+.loader-progress{width:100%;height:6px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:4px;}
+.loader-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--teal));transition:width .35s ease;border-radius:20px;}
 
-/* ============ FILES LIST — RIGHT BELOW UPLOAD ============ */
-.files{
-  margin-top:20px;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-.files:empty{ display:none; }
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:13px;font-size:0.88rem;font-weight:500;box-shadow:var(--shadow-lg);z-index:10000;display:flex;align-items:center;gap:10px;opacity:0;transition:transform .35s cubic-bezier(0.4,0,0.2,1),opacity .35s ease;max-width:90vw;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast i{color:var(--success);}
+.toast.error i{color:#f87171;}
 
-.file-card{
-  background:var(--paper-raised);
-  border:1px solid var(--line);
-  padding:18px;
-  border-radius:var(--radius);
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px;
-  align-items:center;
-  box-shadow:var(--shadow-sm);
-  transition:box-shadow .2s ease, border-color .2s ease;
-  position:relative;
-  animation: floatIn .35s ease both;
-}
-.file-card:hover{
-  box-shadow:var(--shadow);
-  border-color:rgba(37,99,235,0.25);
-}
-.file-card.processing{
-  border-color:var(--stamp);
-  box-shadow:0 0 0 3px rgba(37,99,235,0.12), var(--shadow);
-}
-.file-card.done{
-  border-color:rgba(16,185,129,0.35);
-}
-
-/* Preview thumbnail — compact */
-.preview{
-  width:70px;
-  height:92px;
-  background:linear-gradient(135deg, #f8fafc, #eef3fb);
-  border:1px solid var(--line);
-  border-radius:10px;
-  overflow:hidden;
-  flex-shrink:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-}
-.preview canvas{
-  width:100%; height:100%;
-  object-fit:contain;
-}
-.preview .pdf-badge{
-  position:absolute;
-  top:4px; left:4px;
-  background:var(--stamp);
-  color:#fff;
-  font-size:0.55rem;
-  font-weight:700;
-  padding:1px 5px;
-  border-radius:5px;
-  letter-spacing:0.04em;
-}
-
-/* File info */
-.file-info{
-  flex:1;
-  min-width:180px;
-}
-.file-name{
-  font-size:14.5px;
-  font-weight:600;
-  color:var(--ink);
-  margin-bottom:6px;
-  word-break:break-word;
-  line-height:1.35;
-}
-.file-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 14px;
-  font-size:12px;
-  color:var(--ink-soft);
-  margin-bottom:6px;
-}
-.file-meta span{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-}
-.file-meta i{
-  font-size:0.7rem;
-  color:var(--stamp);
-  opacity:0.8;
-}
-.final-size{
-  font-size:12.5px;
-  color:var(--ink-soft);
-  margin-bottom:8px;
-  font-weight:500;
-}
-.final-size.good{ color:var(--success-dark); font-weight:700; }
-.final-size.warn{ color:var(--warn); font-weight:700; }
-.final-size.error{ color:var(--error); font-weight:700; }
-
-/* Progress bar */
-.progress{
-  width:100%;
-  height:6px;
-  background:var(--line);
-  border-radius:20px;
-  overflow:hidden;
-  position:relative;
-}
-.progress-bar{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg, var(--stamp), var(--teal));
-  transition:width .35s ease;
-  border-radius:20px;
-  position:relative;
-}
-.progress-bar::after{
-  content:"";
-  position:absolute; inset:0;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  animation: progressShine 1.5s linear infinite;
-}
-@keyframes progressShine{
-  0%{ transform:translateX(-100%); }
-  100%{ transform:translateX(100%); }
-}
-
-/* Rename */
-.rename{
-  padding:10px 12px;
-  width:180px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#fff;
-  color:var(--ink);
-  font-size:0.85rem;
-  font-family:var(--sans);
-  transition:border-color .2s ease, box-shadow .2s ease;
-}
-.rename:focus{
-  outline:none;
-  border-color:var(--stamp);
-  box-shadow:0 0 0 3px rgba(37,99,235,0.15);
-}
-
-/* Buttons */
-.btn{
-  padding:11px 18px;
-  border:none;
-  border-radius:12px;
-  font-weight:600;
-  font-size:0.85rem;
-  cursor:pointer;
-  font-family:var(--sans);
-  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  white-space:nowrap;
-}
-.compress-btn{
-  background:var(--stamp);
-  color:white;
-  box-shadow:0 4px 0 var(--stamp-dark);
-}
-.compress-btn:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--stamp-dark); }
-.compress-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--stamp-dark); }
-.compress-btn:disabled{ opacity:0.6; cursor:not-allowed; }
-
-.download-btn{
-  background:var(--success);
-  color:white;
-  text-decoration:none;
-  display:none;
-  box-shadow:0 4px 0 var(--success-dark);
-}
-.download-btn:hover{ transform:translateY(-2px); box-shadow:0 6px 0 var(--success-dark); }
-.download-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--success-dark); }
-
-.remove-btn{
-  background:transparent;
-  color:var(--ink-soft);
-  padding:9px;
-  border-radius:9px;
-  box-shadow:none;
-  font-size:0.85rem;
-}
-.remove-btn:hover{
-  background:rgba(220,38,38,0.08);
-  color:var(--error);
-}
-
-/* ============ FULL-PAGE BLUR LOADER OVERLAY ============ */
-.page-blur-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(238,243,251,0.55);
-  backdrop-filter:blur(10px) saturate(1.2);
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:20px;
-  z-index:9999;
-  animation: fadeIn .3s ease;
-  padding:20px;
-}
-.page-blur-overlay.active{ display:flex; }
-@keyframes fadeIn{
-  from{ opacity:0; }
-  to{ opacity:1; }
-}
-
-/* Spinning circular loader — large */
-.spinner{
-  width:80px;
-  height:80px;
-  position:relative;
-}
-.spinner svg{
-  width:100%;
-  height:100%;
-  animation: rotate 1.4s linear infinite;
-}
-.spinner .track{
-  fill:none;
-  stroke:rgba(37,99,235,0.18);
-  stroke-width:5;
-}
-.spinner .arc{
-  fill:none;
-  stroke:url(#spinnerGradient);
-  stroke-width:5;
-  stroke-linecap:round;
-  stroke-dasharray:90 150;
-  animation: dash 1.4s ease-in-out infinite;
-}
-@keyframes rotate{
-  100%{ transform:rotate(360deg); }
-}
-@keyframes dash{
-  0%{ stroke-dasharray:1 150; stroke-dashoffset:0; }
-  50%{ stroke-dasharray:90 150; stroke-dashoffset:-35; }
-  100%{ stroke-dasharray:90 150; stroke-dashoffset:-124; }
-}
-
-.loader-box{
-  background:var(--paper-raised);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:28px 36px;
-  box-shadow:var(--shadow-lg);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:16px;
-  text-align:center;
-  max-width:340px;
-  animation: popIn .35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-@keyframes popIn{
-  from{ opacity:0; transform:scale(0.92); }
-  to{ opacity:1; transform:scale(1); }
-}
-.loader-text{
-  font-size:1rem;
-  font-weight:700;
-  color:var(--ink);
-}
-.loader-subtext{
-  font-size:0.82rem;
-  color:var(--ink-soft);
-  line-height:1.5;
-  max-width:260px;
-}
-.loader-progress{
-  width:100%;
-  height:6px;
-  background:var(--line);
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:4px;
-}
-.loader-progress-bar{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg, var(--stamp), var(--teal));
-  transition:width .35s ease;
-  border-radius:20px;
-}
-
-/* ============ TOAST ============ */
-.toast{
-  position:fixed;
-  bottom:24px;
-  left:50%;
-  transform:translateX(-50%) translateY(120px);
-  background:var(--ink);
-  color:#fff;
-  padding:13px 20px;
-  border-radius:13px;
-  font-size:0.88rem;
-  font-weight:500;
-  box-shadow:var(--shadow-lg);
-  z-index:10000;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  opacity:0;
-  transition:transform .35s cubic-bezier(0.4, 0, 0.2, 1), opacity .35s ease;
-  max-width:90vw;
-}
-.toast.show{
-  transform:translateX(-50%) translateY(0);
-  opacity:1;
-}
-.toast i{ color:var(--success); }
-.toast.error i{ color:#f87171; }
-
-/* ============ RESPONSIVE ============ */
+/* RESPONSIVE */
 @media(max-width:768px){
-  .tool-card{ padding:18px; }
-  .file-card{ flex-direction:column; align-items:stretch; }
-  .preview{ width:100%; height:140px; }
-  .rename{ width:100%; }
-  .file-card .btn{ justify-content:center; }
-  .settings{ grid-template-columns:1fr; }
-  .hero{ padding:28px 16px 10px; }
-  .loader-box{ padding:24px 28px; }
+  .tool-card{padding:18px;}
+  .file-card{flex-direction:column;align-items:stretch;}
+  .preview{width:100%;height:140px;}
+  .rename{width:100%;}
+  .file-card .btn{justify-content:center;}
+  .settings{grid-template-columns:1fr;}
+  .hero{padding:28px 16px 10px;}
+  .loader-box{padding:24px 28px;}
 }
 @media(max-width:480px){
-  .container{ padding:14px; }
-  .tool-card{ padding:14px; }
-  .upload-box{ padding:20px 14px; min-height:190px; }
-  .upload-icon{ width:60px; }
-  .spinner{ width:64px; height:64px; }
+  .container{padding:14px;}
+  .tool-card{padding:14px;}
+  .upload-box{padding:20px 14px;min-height:190px;}
+  .upload-icon{width:60px;}
+  .spinner{width:64px;height:64px;}
 }
 
-/* ============ FOOTER ============ */
-.footer{
-  background:var(--ink);
-  color:#dfe6f2;
-  margin-top:50px;
-  padding:36px 20px;
-}
-.footer-simple{
-  max-width:1180px; margin:auto; display:flex;
-  align-items:center; justify-content:space-between;
-  flex-wrap:wrap; gap:20px; padding-bottom:22px;
-  border-bottom:1px solid rgba(255,255,255,0.12);
-}
-.footer-brand{ display:flex; align-items:center; gap:12px; }
-.footer-brand img{
-  width:40px; height:40px; border-radius:10px;
-  object-fit:cover; flex-shrink:0;
-}
-.footer-title{
-  font-family:var(--serif); font-weight:700;
-  font-size:1.05rem; color:#fff;
-}
-.footer-subtitle{ font-size:0.76rem; color:#9fb0cc; }
-.footer-simple-links{
-  display:flex; align-items:center; gap:22px; flex-wrap:wrap;
-}
-.footer-simple-links a{
-  font-size:0.88rem; color:#c8d2e6; transition:color .2s ease;
-}
+/* FOOTER */
+.footer{background:var(--ink);color:#dfe6f2;margin-top:50px;padding:36px 20px;}
+.footer-simple{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.12);}
+.footer-brand{display:flex;align-items:center;gap:12px;}
+.footer-brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;}
+.footer-title{font-family:var(--serif);font-weight:700;font-size:1.05rem;color:#fff;}
+.footer-subtitle{font-size:0.76rem;color:#9fb0cc;}
+.footer-simple-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
+.footer-simple-links a{font-size:0.88rem;color:#c8d2e6;transition:color .2s ease;}
 .footer-simple-links a:hover{color:#fff;}
-.footer-social{ display:flex; gap:10px; }
-.footer-social a{
-  width:36px; height:36px; border-radius:50%;
-  border:1px solid rgba(255,255,255,0.18);
-  display:flex; align-items:center; justify-content:center;
-  color:#fff; transition:background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.footer-social a:hover{
-  background:var(--stamp); border-color:var(--stamp); transform:translateY(-3px);
-}
-.footer-bottom{
-  max-width:1180px; margin:18px auto 0; display:flex;
-  align-items:center; justify-content:space-between;
-  flex-wrap:wrap; gap:10px;
-}
-.copyright{ font-size:0.78rem; color:#8494b5; line-height:1.6; }
-
+.footer-social{display:flex;gap:10px;}
+.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+.footer-social a:hover{background:var(--stamp);border-color:var(--stamp);transform:translateY(-3px);}
+.footer-bottom{max-width:1180px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.copyright{font-size:0.78rem;color:#8494b5;line-height:1.6;}
 @media(max-width:600px){
-  .footer-simple{flex-direction:column; text-align:center; justify-content:center;}
-  .footer-bottom{flex-direction:column; text-align:center; justify-content:center;}
+  .footer-simple{flex-direction:column;text-align:center;justify-content:center;}
+  .footer-bottom{flex-direction:column;text-align:center;justify-content:center;}
 }
 </style>
 </head>
@@ -817,9 +243,7 @@ input[type=file]{ display:none; }
 <nav class="navbar">
   <div class="nav-container">
     <div class="logo-wrapper">
-      <div class="logo-box">
-        <img src="images/logo.png" class="logo-image">
-      </div>
+      <div class="logo-box"><img src="images/logo.png" class="logo-image" alt="PDFBoon logo"></div>
       <div>
         <h2 class="logo-title">PDFBoon</h2>
         <p class="logo-subtitle">Fast PDF Toolkit</p>
@@ -846,9 +270,7 @@ input[type=file]{ display:none; }
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
 
-    <button class="mobile-menu" id="mobileMenuBtn">
-      <i class="fa-solid fa-bars"></i>
-    </button>
+    <button class="mobile-menu" id="mobileMenuBtn" type="button" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
   </div>
 </nav>
 
@@ -865,21 +287,15 @@ input[type=file]{ display:none; }
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-badge">
-    <span class="dot"></span>
-    100% Browser Based · Your files never leave your device
-  </div>
+  <div class="hero-badge"><span class="dot"></span> 100% Browser Based · Your files never leave your device</div>
   <h1 class="title">Smart PDF <span class="accent">Compressor</span></h1>
-  <p class="subtitle">
-    Quality-safe compression — lossless cleanup first, then smart image optimization. Text, links &amp; fonts always stay intact.
-  </p>
+  <p class="subtitle">Quality-safe compression — lossless cleanup first, then smart image optimization. Text, links &amp; fonts stay intact.</p>
 </div>
 
 <!-- MAIN -->
 <div class="container">
   <div class="tool-card">
 
-    <!-- UPLOAD -->
     <label class="upload-box" id="uploadBox" for="pdfInput">
       <div class="upload-icon">
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -894,16 +310,12 @@ input[type=file]{ display:none; }
       </div>
       <h2>Drag &amp; Drop PDF Files</h2>
       <p>or click below to browse</p>
-      <span class="browse-btn">
-        <i class="fa-solid fa-folder-open"></i> Browse Files
-      </span>
-      <input type="file" id="pdfInput" multiple accept="application/pdf">
+      <span class="browse-btn"><i class="fa-solid fa-folder-open"></i> Browse Files</span>
+      <input type="file" id="pdfInput" multiple accept="application/pdf,.pdf">
     </label>
 
-    <!-- FILES — right below upload -->
     <div class="files" id="files"></div>
 
-    <!-- SETTINGS -->
     <div class="settings">
       <div class="card">
         <label><i class="fa-solid fa-bullseye"></i> Target Size</label>
@@ -920,10 +332,18 @@ input[type=file]{ display:none; }
         <label><i class="fa-solid fa-sliders"></i> Quality Mode</label>
         <select id="qualityMode">
           <option value="balanced">Balanced</option>
-          <option value="high">High Quality (Recommended)</option>
+          <option value="high" selected>High Quality (Recommended)</option>
           <option value="low">Low Quality</option>
         </select>
         <small>Lossless cleanup pehle hota hai, phir images compress hoti hain — text &amp; links safe rehte hain.</small>
+      </div>
+      <div class="card">
+        <label><i class="fa-solid fa-file-image"></i> Full-page mode</label>
+        <select id="allowRaster">
+          <option value="yes">Allow if needed</option>
+          <option value="no">Never (keep text)</option>
+        </select>
+        <small>Sirf tab chalta hai jab images compress karke bhi target na mile. Isme text selectable nahi rehta.</small>
       </div>
     </div>
 
@@ -933,7 +353,7 @@ input[type=file]{ display:none; }
 <footer class="footer">
   <div class="footer-simple">
     <div class="footer-brand">
-      <img src="images/logo.png">
+      <img src="images/logo.png" alt="PDFBoon">
       <div>
         <h2 class="footer-title">PDFBoon</h2>
         <p class="footer-subtitle">Fast PDF Toolkit</p>
@@ -946,9 +366,9 @@ input[type=file]{ display:none; }
       <a href="contact.html">Contact</a>
     </div>
     <div class="footer-social">
-      <a href="not.html"><i class="fab fa-facebook"></i></a>
-      <a href="not.html"><i class="fab fa-linkedin"></i></a>
-      <a href="not.html"><i class="fab fa-instagram"></i></a>
+      <a href="not.html" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="not.html" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="not.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -973,9 +393,7 @@ input[type=file]{ display:none; }
     </div>
     <div class="loader-text" id="globalLoaderText">Compressing...</div>
     <div class="loader-subtext" id="globalLoaderSub">Please wait, processing your PDF</div>
-    <div class="loader-progress">
-      <div class="loader-progress-bar" id="globalLoaderProgress"></div>
-    </div>
+    <div class="loader-progress"><div class="loader-progress-bar" id="globalLoaderProgress"></div></div>
   </div>
 </div>
 
@@ -987,18 +405,21 @@ input[type=file]{ display:none; }
 
 <script>
 /* ============================================================
-   NAVBAR
+   PDFBoon — Compress PDF engine (v2)
+   Pipeline: lossless cleanup -> real image recompression (JPEG + Flate)
+             -> optional full-page fallback (only if target still missed)
    ============================================================ */
-document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-  document.getElementById('navLinks').classList.toggle('active');
-});
+(() => {
+'use strict';
 
-const toolsDropdown = document.getElementById('toolsDropdown');
-const toolsToggle = document.getElementById('toolsToggle');
+const $ = (id) => document.getElementById(id);
+const tick = () => new Promise((r) => setTimeout(r, 0));
 
-toolsToggle.addEventListener('click', (e) => {
-  e.preventDefault();
-  e.stopPropagation();
+/* ---------- NAVBAR ---------- */
+$('mobileMenuBtn').addEventListener('click', () => $('navLinks').classList.toggle('active'));
+const toolsDropdown = $('toolsDropdown');
+$('toolsToggle').addEventListener('click', (e) => {
+  e.preventDefault(); e.stopPropagation();
   toolsDropdown.classList.toggle('open');
 });
 document.addEventListener('click', (e) => {
@@ -1008,488 +429,501 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') toolsDropdown.classList.remove('open');
 });
 
-/* ============================================================
-   PDF.JS WORKER
-   ============================================================ */
+/* ---------- LIBS ---------- */
 pdfjsLib.GlobalWorkerOptions.workerSrc =
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const { PDFDocument, PDFName, PDFNumber, PDFArray, PDFDict, PDFRawStream } = PDFLib;
+const N = (s) => PDFName.of(s);
+const HAS_DS = typeof DecompressionStream !== 'undefined';
+const SAVE_OPTS = { useObjectStreams: true, addDefaultPage: false, objectsPerTick: 300 };
 
-/* ============================================================
-   GLOBALS
-   ============================================================ */
-const pdfInput = document.getElementById('pdfInput');
-const filesBox = document.getElementById('files');
-const uploadBox = document.getElementById('uploadBox');
-const pageOverlay = document.getElementById('pageOverlay');
+/* ---------- STATE ---------- */
+const filesBox = $('files');
+const uploadBox = $('uploadBox');
+const pdfInput = $('pdfInput');
+const overlay = $('pageOverlay');
+let items = [];
+let nextId = 1;
+let busy = false;
 
-let uploadedFiles = [];
-let isProcessing = false;
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
+/* ---------- HELPERS ---------- */
 function getTargetBytes() {
-  const size = parseFloat(document.getElementById('targetSize').value) || 0;
-  const unit = document.getElementById('sizeUnit').value;
-  return unit === 'mb' ? size * 1024 * 1024 : size * 1024;
+  const size = parseFloat($('targetSize').value) || 0;
+  return $('sizeUnit').value === 'mb' ? size * 1048576 : size * 1024;
 }
-
-function formatSize(bytes) {
-  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-  return (bytes / 1024).toFixed(2) + ' KB';
+function formatSize(b) {
+  return b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : (b / 1024).toFixed(2) + ' KB';
 }
-
-function getQualityFromMode() {
-  const mode = document.getElementById('qualityMode').value;
-  if (mode === 'high') return 0.90;
-  if (mode === 'low') return 0.60;
-  return 0.78;
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, (m) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[m]));
-}
-
-function showToast(message, isError = false) {
-  const toast = document.getElementById('toast');
-  const toastText = document.getElementById('toastText');
-  toastText.textContent = message;
-  toast.classList.toggle('error', isError);
-  toast.querySelector('i').className = isError
-    ? 'fa-solid fa-circle-exclamation'
-    : 'fa-solid fa-circle-check';
-  toast.classList.add('show');
+function showToast(msg, isError = false) {
+  const t = $('toast');
+  $('toastText').textContent = msg;
+  t.classList.toggle('error', isError);
+  t.querySelector('i').className = isError ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
+  t.classList.add('show');
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
 }
-
 function updateTargetLabels() {
-  const targetStr = formatSize(getTargetBytes());
-  document.querySelectorAll('.target-value').forEach(el => el.textContent = targetStr);
+  const s = formatSize(getTargetBytes());
+  document.querySelectorAll('.target-value').forEach((el) => (el.textContent = s));
 }
-
-/* ============================================================
-   GLOBAL LOADER
-   ============================================================ */
-function showGlobalLoader(text, subtext, progress) {
-  document.getElementById('globalLoaderText').textContent = text || 'Compressing...';
-  document.getElementById('globalLoaderSub').textContent = subtext || 'Please wait...';
-  if (typeof progress === 'number') {
-    document.getElementById('globalLoaderProgress').style.width = progress + '%';
-  }
-  pageOverlay.classList.add('active');
+function showLoader(text, sub, pct) {
+  $('globalLoaderText').textContent = text;
+  $('globalLoaderSub').textContent = sub;
+  if (typeof pct === 'number') $('globalLoaderProgress').style.width = pct + '%';
+  overlay.classList.add('active');
   document.body.style.overflow = 'hidden';
 }
-
-function hideGlobalLoader() {
-  pageOverlay.classList.remove('active');
+function hideLoader() {
+  overlay.classList.remove('active');
   document.body.style.overflow = '';
-  document.getElementById('globalLoaderProgress').style.width = '0%';
+  $('globalLoaderProgress').style.width = '0%';
+}
+async function progress(item, pct, sub) {
+  item.bar.style.width = pct + '%';
+  showLoader('Compressing...', sub, pct);
+  await tick(); // let the browser paint
+}
+function setStatus(item, text, cls) {
+  item.status.textContent = text;
+  item.status.className = 'final-size' + (cls ? ' ' + cls : '');
 }
 
 /* ============================================================
-   FILE INPUT
+   FILE LIST (incremental — done/download states are never wiped)
    ============================================================ */
-pdfInput.addEventListener('change', (e) => {
-  const newFiles = [...e.target.files].filter(f => f.type === 'application/pdf');
-  if (newFiles.length === 0) {
-    showToast('Sirf PDF files allowed hain', true);
-    return;
-  }
-  uploadedFiles = uploadedFiles.concat(newFiles);
-  renderFiles();
-  pdfInput.value = '';
-  // Hide compact upload box if files exist
-  uploadBox.classList.toggle('compact', uploadedFiles.length > 0);
-});
-
-/* ============================================================
-   RENDER FILES
-   ============================================================ */
-function renderFiles() {
-  filesBox.innerHTML = '';
-
-  uploadedFiles.forEach((file, index) => {
-    const card = document.createElement('div');
-    card.className = 'file-card';
-    card.id = `card-${index}`;
-
-    card.innerHTML = `
-      <div class="preview">
-        <span class="pdf-badge">PDF</span>
-        <canvas id="preview-${index}"></canvas>
-      </div>
-
-      <div class="file-info">
-        <div class="file-name">${escapeHtml(file.name)}</div>
-        <div class="file-meta">
-          <span><i class="fa-solid fa-file"></i> Original: ${formatSize(file.size)}</span>
-          <span><i class="fa-solid fa-bullseye"></i> Target: <span class="target-value">${formatSize(getTargetBytes())}</span></span>
-        </div>
-        <div class="final-size" id="final-${index}">Ready to compress</div>
-        <div class="progress"><div class="progress-bar" id="progress-${index}"></div></div>
-      </div>
-
-      <input type="text" class="rename" id="rename-${index}"
-             value="${escapeHtml(file.name.replace(/\.pdf$/i, ''))}-compressed">
-
-      <button class="btn compress-btn" data-index="${index}">
-        <i class="fa-solid fa-bolt"></i> Compress
-      </button>
-
-      <a class="btn download-btn" id="download-${index}">
-        <i class="fa-solid fa-download"></i> Download
-      </a>
-
-      <button class="btn remove-btn" data-remove="${index}" title="Remove">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    `;
-
-    filesBox.appendChild(card);
-    generatePreview(file, index);
-  });
-
-  // Compact upload box when files exist
-  uploadBox.classList.toggle('compact', uploadedFiles.length > 0);
+function addFiles(list) {
+  const pdfs = [...list].filter((f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+  if (!pdfs.length) { showToast('Sirf PDF files allowed hain', true); return; }
+  pdfs.forEach(addItem);
+  uploadBox.classList.add('compact');
 }
 
-/* Event delegation */
+function addItem(file) {
+  const id = nextId++;
+  const card = document.createElement('div');
+  card.className = 'file-card';
+  card.dataset.id = id;
+  card.innerHTML = `
+    <div class="preview"><span class="pdf-badge">PDF</span><canvas></canvas></div>
+    <div class="file-info">
+      <div class="file-name">${escapeHtml(file.name)}</div>
+      <div class="file-meta">
+        <span><i class="fa-solid fa-file"></i> Original: ${formatSize(file.size)}</span>
+        <span><i class="fa-solid fa-bullseye"></i> Target: <span class="target-value">${formatSize(getTargetBytes())}</span></span>
+      </div>
+      <div class="final-size">Ready to compress</div>
+      <div class="progress"><div class="progress-bar"></div></div>
+    </div>
+    <input type="text" class="rename" value="${escapeHtml(file.name.replace(/\.pdf$/i, ''))}-compressed">
+    <button class="btn compress-btn"><i class="fa-solid fa-bolt"></i> <span>Compress</span></button>
+    <a class="btn download-btn"><i class="fa-solid fa-download"></i> Download</a>
+    <button class="btn remove-btn" title="Remove"><i class="fa-solid fa-xmark"></i></button>`;
+  const item = {
+    id, file, card, url: null, done: false,
+    bar: card.querySelector('.progress-bar'),
+    status: card.querySelector('.final-size'),
+    rename: card.querySelector('.rename'),
+    btn: card.querySelector('.compress-btn'),
+    dl: card.querySelector('.download-btn'),
+  };
+  items.push(item);
+  filesBox.appendChild(card);
+  generatePreview(file, card.querySelector('canvas'));
+}
+
+const itemFromEvent = (e) => {
+  const card = e.target.closest('.file-card');
+  return card ? items.find((i) => i.id === +card.dataset.id) : null;
+};
+
 filesBox.addEventListener('click', (e) => {
-  const compressBtn = e.target.closest('.compress-btn');
-  if (compressBtn) {
-    compressPDF(parseInt(compressBtn.dataset.index, 10));
-    return;
-  }
-  const removeBtn = e.target.closest('.remove-btn');
-  if (removeBtn) {
-    const idx = parseInt(removeBtn.dataset.remove, 10);
-    uploadedFiles.splice(idx, 1);
-    renderFiles();
+  const item = itemFromEvent(e);
+  if (!item) return;
+  if (e.target.closest('.compress-btn')) return compress(item);
+  if (e.target.closest('.remove-btn')) {
+    if (busy) return;
+    if (item.url) URL.revokeObjectURL(item.url);
+    item.card.remove();
+    items = items.filter((i) => i !== item);
+    if (!items.length) uploadBox.classList.remove('compact');
   }
 });
+filesBox.addEventListener('input', (e) => {
+  if (!e.target.classList.contains('rename')) return;
+  const item = itemFromEvent(e);
+  if (item && item.done) item.dl.download = safeName(item.rename.value);
+});
 
-/* ============================================================
-   PREVIEW
-   ============================================================ */
-async function generatePreview(file, index) {
+const safeName = (n) => ((n || 'compressed').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'compressed') + '.pdf';
+
+async function generatePreview(file, canvas) {
   let pdf;
   try {
-    const data = await file.arrayBuffer();
+    const data = new Uint8Array(await file.arrayBuffer());
     pdf = await pdfjsLib.getDocument({ data }).promise;
     const page = await pdf.getPage(1);
-    const viewport = page.getViewport({ scale: 0.45 });
-    const canvas = document.getElementById(`preview-${index}`);
-    if (!canvas) return;
+    const vp = page.getViewport({ scale: 0.45 });
+    canvas.width = vp.width; canvas.height = vp.height;
     const ctx = canvas.getContext('2d');
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    await page.render({ canvasContext: ctx, viewport }).promise;
-  } catch (err) {
-    console.warn('Preview failed:', err);
-  } finally {
-    if (pdf) await pdf.destroy();
-  }
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, vp.width, vp.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  } catch (err) { console.warn('Preview failed:', err); }
+  finally { if (pdf) pdf.destroy(); }
 }
 
 /* ============================================================
-   COMPRESSION — RELIABLE APPROACH
+   IMAGE ENGINE
    ============================================================ */
+// [jpeg quality, max image side in px (0 = keep size)]
+const LADDERS = {
+  high:     [[.88, 0], [.80, 2600], [.70, 2000], [.60, 1500], [.50, 1100], [.42, 800], [.35, 600]],
+  balanced: [[.78, 0], [.70, 2200], [.60, 1600], [.50, 1200], [.42, 900], [.35, 650], [.30, 480]],
+  low:      [[.60, 0], [.50, 1600], [.42, 1200], [.35, 900], [.30, 650], [.25, 480], [.20, 350]],
+};
+// [render scale, jpeg quality] for the full-page fallback
+const RASTER = [[1.5, .60], [1.25, .50], [1.0, .45], [.8, .40], [.65, .35]];
+const SNAP_KEYS = ['Filter', 'DecodeParms', 'ColorSpace', 'Width', 'Height', 'BitsPerComponent'];
 
-/* Step 1: Lossless cleanup */
-async function losslessCleanup(arrayBuffer) {
-  const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer, {
-    ignoreEncryption: true,
-    updateMetadata: false
-  });
-  pdfDoc.setTitle('');
-  pdfDoc.setAuthor('');
-  pdfDoc.setSubject('');
-  pdfDoc.setKeywords([]);
-  pdfDoc.setProducer('PDFBoon');
-  pdfDoc.setCreator('PDFBoon');
-  return await pdfDoc.save({ useObjectStreams: true, addDefaultPage: false });
+let rawCacheBytes = 0;
+
+const unwrap = (v) => (v instanceof PDFArray && v.size() === 1 ? v.lookup(0) : v);
+
+function colorComps(cs) {
+  if (cs === N('DeviceRGB')) return 3;
+  if (cs === N('DeviceGray')) return 1;
+  if (cs instanceof PDFArray && cs.size() >= 2 && cs.lookup(0) === N('ICCBased')) {
+    const n = cs.lookup(1)?.dict?.lookup(N('N'))?.asNumber?.();
+    return n === 1 || n === 3 ? n : 0;
+  }
+  return 0; // CMYK / Indexed / Lab etc. -> leave untouched
 }
 
-/* Step 2: Re-encode embedded images.
-   Uses img.ref.setImage() — works for JPEG/PNG embedded images.
-   Falls back gracefully if a particular image type fails. */
-async function reencodeImages(arrayBuffer, quality, maxWidth) {
-  const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer, {
-    ignoreEncryption: true,
-    updateMetadata: false
-  });
+function collectImages(doc) {
+  const out = [];
+  for (const [, obj] of doc.context.enumerateIndirectObjects()) {
+    if (!(obj instanceof PDFRawStream)) continue;
+    const d = obj.dict;
+    if (d.lookup(N('Subtype')) !== N('Image')) continue;
+    if (String(d.lookup(N('ImageMask'))) === 'true') continue;
+    if (d.has(N('Decode')) || d.has(N('Mask'))) continue;
+    if (obj.contents.length < 12 * 1024) continue;
+    const n = colorComps(d.lookup(N('ColorSpace')));
+    if (!n) continue;
+    if (d.lookup(N('BitsPerComponent'))?.asNumber?.() !== 8) continue;
+    const W = d.lookup(N('Width'))?.asNumber?.();
+    const H = d.lookup(N('Height'))?.asNumber?.();
+    if (!W || !H) continue;
 
-  let images = [];
-  try { images = pdfDoc.getImages(); }
-  catch (e) {
-    console.warn('getImages failed:', e);
-    return await pdfDoc.save({ useObjectStreams: true, addDefaultPage: false });
-  }
-
-  let changed = 0;
-
-  for (const img of images) {
-    try {
-      const imgBytes = img.bytes;
-      if (imgBytes.length < 10 * 1024) continue; // skip tiny images
-
-      const blob = new Blob([imgBytes]);
-      const bitmap = await createImageBitmap(blob);
-
-      let w = bitmap.width;
-      let h = bitmap.height;
-      if (maxWidth && w > maxWidth) {
-        const ratio = maxWidth / w;
-        w = Math.max(1, Math.floor(w * ratio));
-        h = Math.max(1, Math.floor(h * ratio));
+    const f = unwrap(d.lookup(N('Filter')));
+    let kind, pred = 1;
+    if (f === N('DCTDecode')) kind = 'jpg';
+    else if (f === N('FlateDecode') && HAS_DS) {
+      const dp = unwrap(d.lookup(N('DecodeParms')));
+      if (dp instanceof PDFDict) {
+        pred = dp.lookup(N('Predictor'))?.asNumber?.() || 1;
+        const cols = dp.lookup(N('Columns'))?.asNumber?.();
+        const bp = dp.lookup(N('BitsPerComponent'))?.asNumber?.();
+        if (pred > 1 && cols && cols !== W) continue;
+        if (bp && bp !== 8) continue;
       }
+      if (pred !== 1 && pred < 10) continue; // TIFF predictor not supported
+      kind = 'flate';
+    } else continue;
 
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(bitmap, 0, 0, w, h);
-
-      const newBlob = await new Promise(resolve =>
-        canvas.toBlob(resolve, 'image/jpeg', quality)
-      );
-
-      if (newBlob && newBlob.size < imgBytes.length) {
-        const newBytes = new Uint8Array(await newBlob.arrayBuffer());
-        img.ref.setImage(newBytes, PDFLib.ImageFormat.JPEG);
-        changed++;
-      }
-
-      canvas.width = 0;
-      canvas.height = 0;
-      bitmap.close && bitmap.close();
-    } catch (e) {
-      console.warn('Image skipped:', e);
-    }
-  }
-
-  console.log(`Re-encoded ${changed}/${images.length} images`);
-  return await pdfDoc.save({ useObjectStreams: true, addDefaultPage: false });
-}
-
-/* Step 3: Rasterize — fallback when image re-encoding isn't enough */
-async function fullRasterize(arrayBuffer, quality, onProgress) {
-  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-  const newPdf = await PDFLib.PDFDocument.create();
-  const scale = 1.6;
-
-  try {
-    for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const viewport = page.getViewport({ scale });
-      const canvas = document.createElement('canvas');
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      await page.render({ canvasContext: ctx, viewport }).promise;
-
-      const blob = await new Promise(resolve =>
-        canvas.toBlob(resolve, 'image/jpeg', quality)
-      );
-      const jpgBytes = new Uint8Array(await blob.arrayBuffer());
-      const jpg = await newPdf.embedJpg(jpgBytes);
-      const pdfPage = newPdf.addPage([viewport.width, viewport.height]);
-      pdfPage.drawImage(jpg, {
-        x: 0, y: 0,
-        width: viewport.width,
-        height: viewport.height
-      });
-
-      canvas.width = 0;
-      canvas.height = 0;
-      if (onProgress) onProgress(i, pdf.numPages);
-    }
-
-    return await newPdf.save({ useObjectStreams: true });
-  } finally {
-    await pdf.destroy();
-  }
-}
-
-/* ============================================================
-   MAIN COMPRESS
-   ============================================================ */
-async function compressPDF(index) {
-  if (isProcessing) return;
-  const file = uploadedFiles[index];
-  if (!file) return;
-
-  const progress = document.getElementById(`progress-${index}`);
-  const button = document.querySelector(`.compress-btn[data-index="${index}"]`);
-  const downloadBtn = document.getElementById(`download-${index}`);
-  const finalText = document.getElementById(`final-${index}`);
-  const renameInput = document.getElementById(`rename-${index}`);
-  const rename = (renameInput.value || 'compressed').trim() || 'compressed';
-  const targetBytes = getTargetBytes();
-
-  if (targetBytes <= 0) {
-    finalText.textContent = '⚠️ Valid target size daalo.';
-    finalText.className = 'final-size error';
-    return;
-  }
-
-  if (file.size <= targetBytes) {
-    finalText.textContent = '⚠️ Target original se bada hai — chhota target set karo.';
-    finalText.className = 'final-size error';
-    return;
-  }
-
-  isProcessing = true;
-  button.style.display = 'none';
-  downloadBtn.style.display = 'none';
-  progress.style.width = '0%';
-  finalText.textContent = 'Compressing...';
-  finalText.className = 'final-size';
-
-  // Show full-page blur loader
-  showGlobalLoader('Compressing...', 'Step 1/4 · Lossless cleanup', 10);
-
-  const quality = getQualityFromMode();
-  let bestBytes = null;
-
-  try {
-    let currentBytes = await file.arrayBuffer();
-
-    /* ---------- STEP 1: Lossless ---------- */
-    showGlobalLoader('Compressing...', 'Step 1/4 · Metadata & object streams', 15);
-    progress.style.width = '15%';
-    currentBytes = await losslessCleanup(currentBytes);
-    bestBytes = currentBytes;
-
-    if (currentBytes.length <= targetBytes) {
-      finalText.textContent = `✅ Compressed: ${formatSize(currentBytes.length)} (lossless — 0 quality loss)`;
-      finalText.className = 'final-size good';
-      showToast('Lossless compression complete! Zero quality loss.');
-      return finishCompression(currentBytes, downloadBtn, index, rename, progress);
-    }
-
-    /* ---------- STEP 2: Image re-encode (high quality) ---------- */
-    showGlobalLoader('Compressing...', 'Step 2/4 · Optimizing images (preserving quality)', 35);
-    progress.style.width = '35%';
-    currentBytes = await reencodeImages(currentBytes, quality, null);
-    if (currentBytes.length < bestBytes.length) bestBytes = currentBytes;
-
-    if (currentBytes.length <= targetBytes) {
-      finalText.textContent = `✅ Compressed: ${formatSize(currentBytes.length)} (text & links safe)`;
-      finalText.className = 'final-size good';
-      showToast('Compression complete! Text & links safe.');
-      return finishCompression(currentBytes, downloadBtn, index, rename, progress);
-    }
-
-    /* ---------- STEP 3: Image re-encode with resolution limit ---------- */
-    const widthSteps = [2000, 1600, 1200, 900, 700, 500, 350];
-    for (let i = 0; i < widthSteps.length; i++) {
-      showGlobalLoader(
-        'Compressing...',
-        `Step 3/4 · Image width ${widthSteps[i]}px (${i + 1}/${widthSteps.length})`,
-        45 + i * 4
-      );
-      progress.style.width = (45 + i * 4) + '%';
-      currentBytes = await reencodeImages(currentBytes, quality, widthSteps[i]);
-      if (currentBytes.length < bestBytes.length) bestBytes = currentBytes;
-
-      if (currentBytes.length <= targetBytes) {
-        finalText.textContent = `✅ Compressed: ${formatSize(currentBytes.length)} (text & links safe)`;
-        finalText.className = 'final-size good';
-        showToast('Compression complete!');
-        return finishCompression(currentBytes, downloadBtn, index, rename, progress);
-      }
-    }
-
-    /* ---------- STEP 4: Full rasterize (last resort) ---------- */
-    showGlobalLoader('Compressing...', 'Step 4/4 · Full page compression', 70);
-    progress.style.width = '70%';
-    const rasterBytes = await fullRasterize(bestBytes, 0.65, (current, total) => {
-      const p = 70 + Math.round((current / total) * 25);
-      showGlobalLoader('Compressing...', `Step 4/4 · Rendering page ${current}/${total}`, p);
-      progress.style.width = p + '%';
+    out.push({
+      obj, d, kind, n, W, H, pred,
+      orig: obj.contents,
+      snap: SNAP_KEYS.map((k) => [k, d.get(N(k))]),
+      cur: obj.contents.length,
+      raw: null,
     });
-    if (rasterBytes.length < bestBytes.length) bestBytes = rasterBytes;
+  }
+  return out;
+}
 
-    if (bestBytes.length <= targetBytes) {
-      finalText.textContent = `⚠️ Compressed: ${formatSize(bestBytes.length)} (full page — text selectable nahi rahega)`;
-      finalText.className = 'final-size warn';
-      showToast('Target achieved with full page compression', true);
+async function inflate(bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function unPng(data, rowBytes, bpp, H) {
+  if (data.length < H * (rowBytes + 1)) throw new Error('short data');
+  const out = new Uint8Array(rowBytes * H);
+  for (let y = 0; y < H; y++) {
+    const ft = data[y * (rowBytes + 1)];
+    const si = y * (rowBytes + 1) + 1;
+    const o = y * rowBytes;
+    for (let x = 0; x < rowBytes; x++) {
+      const a = x >= bpp ? out[o + x - bpp] : 0;
+      const b = y > 0 ? out[o - rowBytes + x] : 0;
+      const c = x >= bpp && y > 0 ? out[o - rowBytes + x - bpp] : 0;
+      let v = data[si + x];
+      if (ft === 1) v += a;
+      else if (ft === 2) v += b;
+      else if (ft === 3) v += (a + b) >> 1;
+      else if (ft === 4) {
+        const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+        v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      }
+      out[o + x] = v & 255;
+    }
+  }
+  return out;
+}
+
+async function getRaw(c) {
+  if (c.raw) return c.raw;
+  let data = await inflate(c.orig);
+  if (c.pred >= 10) data = unPng(data, c.W * c.n, c.n, c.H);
+  if (data.length < c.W * c.H * c.n) throw new Error('short data');
+  if (data.length <= 16e6 && rawCacheBytes + data.length <= 120e6) {
+    c.raw = data; rawCacheBytes += data.length;
+  }
+  return data;
+}
+
+async function encodeImage(c, q, maxSide) {
+  const s = maxSide ? Math.min(1, maxSide / Math.max(c.W, c.H)) : 1;
+  const w = Math.max(1, Math.round(c.W * s));
+  const h = Math.max(1, Math.round(c.H * s));
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  ctx.imageSmoothingQuality = 'high';
+
+  if (c.kind === 'jpg') {
+    const opts = { imageOrientation: 'none' };
+    if (s < 1) Object.assign(opts, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' });
+    const bmp = await createImageBitmap(new Blob([c.orig], { type: 'image/jpeg' }), opts);
+    ctx.drawImage(bmp, 0, 0, w, h);
+    bmp.close && bmp.close();
+  } else {
+    const raw = await getRaw(c);
+    const src = document.createElement('canvas');
+    src.width = c.W; src.height = c.H;
+    const sctx = src.getContext('2d');
+    const img = sctx.createImageData(c.W, c.H);
+    const p = img.data, px = c.W * c.H;
+    if (c.n === 3) {
+      for (let i = 0, j = 0, k = 0; i < px; i++) { p[j++] = raw[k++]; p[j++] = raw[k++]; p[j++] = raw[k++]; p[j++] = 255; }
     } else {
-      finalText.textContent = `⚠️ Target achieve nahi hua. Best: ${formatSize(bestBytes.length)}`;
-      finalText.className = 'final-size warn';
-      showToast('Target size achieve nahi hua', true);
+      for (let i = 0, j = 0; i < px; i++) { const v = raw[i]; p[j++] = v; p[j++] = v; p[j++] = v; p[j++] = 255; }
+    }
+    sctx.putImageData(img, 0, 0);
+    ctx.drawImage(src, 0, 0, w, h);
+    src.width = 0;
+  }
+  const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', q));
+  canvas.width = 0;
+  if (!blob) return null;
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), w, h };
+}
+
+function restoreImage(c) {
+  c.obj.contents = c.orig;
+  for (const [k, v] of c.snap) { if (v) c.d.set(N(k), v); else c.d.delete(N(k)); }
+  c.cur = c.orig.length;
+}
+
+async function applyLevel(c, q, maxSide) {
+  let r = null;
+  try { r = await encodeImage(c, q, maxSide); } catch (e) { console.warn('Image skipped:', e); }
+  if (r && r.bytes.length < c.orig.length * 0.95) {
+    c.obj.contents = r.bytes;
+    c.d.set(N('Width'), PDFNumber.of(r.w));
+    c.d.set(N('Height'), PDFNumber.of(r.h));
+    c.d.set(N('Filter'), N('DCTDecode'));
+    c.d.set(N('ColorSpace'), N('DeviceRGB'));
+    c.d.set(N('BitsPerComponent'), PDFNumber.of(8));
+    c.d.set(N('Length'), PDFNumber.of(r.bytes.length));
+    c.d.delete(N('DecodeParms'));
+    c.cur = r.bytes.length;
+  } else restoreImage(c);
+}
+
+async function runLevel(cands, q, maxSide, onStep) {
+  let i = 0, done = 0;
+  const worker = async () => {
+    while (i < cands.length) {
+      const c = cands[i++];
+      await applyLevel(c, q, maxSide);
+      onStep(++done, cands.length);
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+}
+
+/* ============================================================
+   FULL-PAGE FALLBACK (aborts early when an attempt can't reach target)
+   ============================================================ */
+async function rasterize(pdf, scale, q, target, isLast, onPage) {
+  const out = await PDFDocument.create();
+  const n = pdf.numPages;
+  let total = 0;
+  for (let i = 1; i <= n; i++) {
+    const page = await pdf.getPage(i);
+    const base = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.floor(vp.width));
+    canvas.height = Math.max(1, Math.floor(vp.height));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', q));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    canvas.width = 0; page.cleanup();
+    total += bytes.length;
+    const img = await out.embedJpg(bytes);
+    out.addPage([base.width, base.height]).drawImage(img, { x: 0, y: 0, width: base.width, height: base.height });
+    await onPage(i, n);
+    if (!isLast && i >= 2 && i < n && (total / i) * n > target * 1.5) return null; // hopeless, skip
+  }
+  return out.save({ useObjectStreams: true });
+}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+async function compress(item) {
+  if (busy) return;
+  const target = getTargetBytes();
+  if (target <= 0) { setStatus(item, '⚠️ Valid target size daalo.', 'error'); return; }
+  if (item.file.size <= target) { setStatus(item, '⚠️ Target original se bada hai — chhota target set karo.', 'error'); return; }
+
+  busy = true;
+  item.btn.style.display = 'none';
+  item.dl.style.display = 'none';
+  item.card.classList.add('processing');
+  item.card.classList.remove('done');
+  setStatus(item, 'Compressing...', '');
+  rawCacheBytes = 0;
+
+  const mode = $('qualityMode').value;
+  const ladder = LADDERS[mode] || LADDERS.balanced;
+  const allowRaster = ($('allowRaster') ? $('allowRaster').value : 'yes') !== 'no';
+
+  let orig, best, bestKind = 'orig', pdfjsDoc = null;
+  const consider = (bytes, kind) => { if (bytes.length < best.length) { best = bytes; bestKind = kind; } };
+
+  try {
+    await progress(item, 5, 'Step 1/3 · Lossless cleanup');
+    orig = new Uint8Array(await item.file.arrayBuffer());
+    best = orig;
+
+    /* ---- Step 1: lossless ---- */
+    const doc = await PDFDocument.load(orig, { ignoreEncryption: true, updateMetadata: false });
+    if (doc.isEncrypted) throw new Error('PDF password-protected hai — pehle unlock karo');
+    doc.setTitle(''); doc.setAuthor(''); doc.setSubject(''); doc.setKeywords([]);
+    doc.setProducer('PDFBoon'); doc.setCreator('PDFBoon');
+    const base = await doc.save(SAVE_OPTS);
+    consider(base, 'lossless');
+    await progress(item, 18, 'Step 1/3 · Lossless cleanup done');
+
+    /* ---- Step 2: image recompression (single load, size is estimated per level) ---- */
+    if (best.length > target) {
+      const cands = collectImages(doc);
+      if (cands.length) {
+        const origImgTotal = cands.reduce((s, c) => s + c.orig.length, 0);
+        for (let li = 0; li < ladder.length; li++) {
+          const [q, maxSide] = ladder[li];
+          const lo = 20 + (li / ladder.length) * 50, span = 50 / ladder.length;
+          await runLevel(cands, q, maxSide, (d, t) =>
+            progress(item, Math.round(lo + (d / t) * span),
+              `Step 2/3 · Optimizing images (level ${li + 1}/${ladder.length}, ${d}/${t})`));
+          const cur = cands.reduce((s, c) => s + c.cur, 0);
+          if (li >= 1 && cur >= origImgTotal * 0.999) break; // nothing is shrinking
+          const est = base.length - origImgTotal + cur;
+          const last = li === ladder.length - 1;
+          if (est <= target * 1.05 || last) {
+            consider(await doc.save(SAVE_OPTS), 'images');
+            if (best.length <= target) break;
+          }
+        }
+      }
     }
 
-    return finishCompression(bestBytes, downloadBtn, index, rename, progress);
+    /* ---- Step 3: full page fallback ---- */
+    let rasterTried = false;
+    if (best.length > target && allowRaster) {
+      rasterTried = true;
+      pdfjsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(orig) }).promise;
+      for (let ri = 0; ri < RASTER.length; ri++) {
+        const [scale, q] = RASTER[ri];
+        const lo = 72 + (ri / RASTER.length) * 25;
+        const out = await rasterize(pdfjsDoc, scale, q, target, ri === RASTER.length - 1, (i, n) =>
+          progress(item, Math.round(lo + (i / n) * (25 / RASTER.length)),
+            `Step 3/3 · Full page mode (${ri + 1}/${RASTER.length}) · page ${i}/${n}`));
+        if (out && out.length <= target) { best = out; bestKind = 'raster'; break; }
+      }
+    }
 
+    /* ---- Result ---- */
+    const ok = best.length <= target;
+    if (bestKind === 'orig') {
+      setStatus(item, '⚠️ Is PDF ko aur compress nahi kiya ja sakta (already optimized).', 'warn');
+      showToast('Is PDF mein aur compression possible nahi', true);
+      item.bar.style.width = '0%';
+    } else {
+      const note = { lossless: 'lossless — 0 quality loss', images: 'text & links safe', raster: 'full page — text selectable nahi rahega' }[bestKind];
+      if (ok) {
+        setStatus(item, `${bestKind === 'raster' ? '⚠️' : '✅'} Compressed: ${formatSize(best.length)} (${note})`, bestKind === 'raster' ? 'warn' : 'good');
+        showToast(bestKind === 'raster' ? 'Target achieved with full page compression' : 'Compression complete!', bestKind === 'raster');
+      } else {
+        const hint = allowRaster ? '' : ' — Full-page mode ON karo to aur chhota ho sakta hai';
+        setStatus(item, `⚠️ Target achieve nahi hua. Best: ${formatSize(best.length)} (${note})${hint}`, 'warn');
+        showToast('Target size achieve nahi hua', true);
+      }
+      finish(item, best);
+    }
   } catch (err) {
     console.error(err);
-    finalText.textContent = '❌ Error: ' + (err.message || 'Unknown error');
-    finalText.className = 'final-size error';
-    button.style.display = 'inline-flex';
-    progress.style.width = '0%';
+    setStatus(item, '❌ Error: ' + (err.message || 'Unknown error'), 'error');
+    item.bar.style.width = '0%';
     showToast('Compression failed: ' + (err.message || 'error'), true);
-    hideGlobalLoader();
-    isProcessing = false;
+  } finally {
+    if (pdfjsDoc) pdfjsDoc.destroy();
+    item.btn.style.display = 'inline-flex';
+    item.card.classList.remove('processing');
+    hideLoader();
+    busy = false;
   }
 }
 
-function finishCompression(bytes, downloadBtn, index, rename, progress) {
-  const blob = new Blob([bytes], { type: 'application/pdf' });
-  const url = URL.createObjectURL(blob);
-
-  progress.style.width = '100%';
-  downloadBtn.style.display = 'inline-flex';
-  downloadBtn.href = url;
-  downloadBtn.download = rename + '.pdf';
-
-  const card = document.getElementById(`card-${index}`);
-  if (card) card.classList.add('done');
-
-  // Hide overlay after short delay so user sees 100%
-  setTimeout(() => {
-    hideGlobalLoader();
-    isProcessing = false;
-  }, 400);
-
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+function finish(item, bytes) {
+  if (item.url) URL.revokeObjectURL(item.url);
+  item.url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  item.done = true;
+  item.bar.style.width = '100%';
+  item.dl.href = item.url;
+  item.dl.download = safeName(item.rename.value);
+  item.dl.style.display = 'inline-flex';
+  item.btn.querySelector('span').textContent = 'Re-compress';
+  item.card.classList.add('done');
 }
 
 /* ============================================================
-   DRAG & DROP
+   INPUT / DRAG & DROP / SETTINGS
    ============================================================ */
-uploadBox.addEventListener('dragover', (e) => {
-  e.preventDefault();
-  uploadBox.classList.add('active');
-});
-uploadBox.addEventListener('dragleave', () => {
-  uploadBox.classList.remove('active');
-});
+pdfInput.addEventListener('change', (e) => { addFiles(e.target.files); pdfInput.value = ''; });
+uploadBox.addEventListener('dragover', (e) => { e.preventDefault(); uploadBox.classList.add('active'); });
+uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('active'));
 uploadBox.addEventListener('drop', (e) => {
   e.preventDefault();
   uploadBox.classList.remove('active');
-  const dropped = [...e.dataTransfer.files].filter(f => f.type === 'application/pdf');
-  if (dropped.length === 0) {
-    showToast('Sirf PDF files drop karo', true);
-    return;
-  }
-  uploadedFiles = uploadedFiles.concat(dropped);
-  renderFiles();
+  addFiles(e.dataTransfer.files);
 });
+// stop the browser from opening a PDF dropped outside the box
+['dragover', 'drop'].forEach((ev) => window.addEventListener(ev, (e) => { if (!uploadBox.contains(e.target)) e.preventDefault(); }));
 
-/* ============================================================
-   SETTINGS
-   ============================================================ */
-document.getElementById('targetSize').addEventListener('input', updateTargetLabels);
-document.getElementById('sizeUnit').addEventListener('change', updateTargetLabels);
+$('targetSize').addEventListener('input', updateTargetLabels);
+$('sizeUnit').addEventListener('change', updateTargetLabels);
+})();
 
 </script>
 </body>
