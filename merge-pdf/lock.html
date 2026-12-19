@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Protect PDF with Password — Free AES Encryption | PDFBoon</title>
-<meta name="description" content="Password protect your PDF with AES encryption. Owner password + full permission control — 100% in your browser, no upload.">
-<meta name="keywords" content="protect pdf, lock pdf, encrypt pdf, pdf password, owner password, pdf security, pdfboon">
+<title>Protect PDF with Password — Dual PDF + Watermark | PDFBoon</title>
+<meta name="description" content="Password protect your PDF with AES encryption. Owner password + permissions + automatic print watermark. Works on every platform.">
+<meta name="keywords" content="protect pdf, lock pdf, encrypt pdf, pdf password, owner password, print watermark, pdfboon">
 <meta name="author" content="Vikshant Kralta">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://pdfboon.com/lock.html">
@@ -15,26 +15,12 @@
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="manifest" href="/manifest.json">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="PDFBoon">
-<meta property="og:title" content="Protect PDF with Password — PDFBoon">
-<meta property="og:description" content="Lock your PDF with AES encryption. Owner password + full permission control.">
-<meta property="og:url" content="https://pdfboon.com/lock.html">
-<meta property="og:image" content="https://pdfboon.com/images/logo.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Protect PDF with Password — PDFBoon">
-<meta name="twitter:description" content="Add a password to your PDF privately in your browser.">
-<meta name="twitter:image" content="https://pdfboon.com/images/logo.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"PDFBoon Protect PDF","url":"https://pdfboon.com/lock.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Password protect PDF files with AES encryption and full owner permission control directly in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PDFBoon","url":"https://pdfboon.com/"}}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pdfboon.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://pdfboon.com/tools.html"},{"@type":"ListItem","position":3,"name":"Protect PDF","item":"https://pdfboon.com/lock.html"}]}
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDFBoon Protect PDF","url":"https://pdfboon.com/lock.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Password protect PDF files with AES encryption, owner permissions and automatic print watermark.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PDFBoon","url":"https://pdfboon.com/"}}
 </script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -58,7 +44,6 @@ button{font-family:inherit;border:none;background:none;cursor:pointer;color:inhe
 .container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
 
@@ -144,14 +129,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .setting input,.setting select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem;appearance:none;-webkit-appearance:none}
 .setting small{display:block;margin-top:7px;font-size:.72rem;color:var(--ink-soft);line-height:1.5}
 
-/* PASSWORD FIELD */
 .password-field{position:relative}
 .password-field input{padding-right:42px}
 .toggle-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);transition:background .15s,color .15s}
 .toggle-eye:hover{background:rgba(15,42,74,.06);color:var(--brand)}
 .toggle-eye svg{width:18px;height:18px}
 
-/* STRENGTH METER */
 .strength-bar{width:100%;height:6px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:10px}
 .strength-fill{height:100%;width:0%;border-radius:20px;transition:.3s;background:var(--error)}
 .strength-label{font-size:.78rem;font-weight:600;margin-top:6px;color:var(--ink-soft)}
@@ -160,13 +143,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .match-msg.ok{color:var(--success);display:block}
 .match-msg.bad{color:var(--error);display:block}
 
-/* PASSWORD GENERATOR ROW */
 .gen-row{display:flex;gap:8px;margin-top:8px}
 .gen-btn{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink-soft);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .gen-btn:hover{border-color:var(--accent);color:var(--accent-dark);background:rgba(217,119,6,.05)}
 .gen-btn svg{width:14px;height:14px}
 
-/* ===== OWNER SYSTEM ===== */
+/* OWNER SYSTEM */
 .owner-section{margin-top:24px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .25s,background .25s}
 .owner-section.active{border-color:rgba(5,150,105,.4);background:rgba(5,150,105,.04)}
 .owner-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -199,7 +181,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .owner-note.info{background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.3)}
 .owner-note.info svg{color:var(--accent)}
 
-/* PERMISSIONS */
 .permissions-heading{font-size:.9rem;color:var(--ink);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .permissions-heading .badge{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:100px;background:rgba(5,150,105,.15);color:var(--success);text-transform:uppercase;letter-spacing:.04em}
 .permissions-heading .badge.off{background:rgba(74,94,120,.12);color:var(--ink-soft)}
@@ -211,7 +192,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .permission-item .label{font-size:.88rem;font-weight:600;color:var(--ink)}
 .permission-item .desc{font-size:.76rem;color:var(--ink-soft);margin-top:2px}
 
-/* PRINT QUALITY SUB-OPTION */
 .sub-option{margin-top:10px;padding:12px 14px;background:var(--card);border:1px dashed var(--line);border-radius:12px;display:none}
 .sub-option.show{display:block}
 .sub-option .sub-label{font-size:.82rem;font-weight:600;margin-bottom:8px;color:var(--ink)}
@@ -236,6 +216,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .live-summary li.warn svg{color:var(--accent)}
 .live-summary li.warn{color:var(--accent-dark)}
 
+/* HARDENED MODE */
+.hardened-section{margin-top:24px;padding:18px 20px;background:linear-gradient(135deg,rgba(220,38,38,.04),rgba(217,119,6,.04));border:2px solid rgba(220,38,38,.25);border-radius:var(--radius)}
+.hardened-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hardened-header-left{display:flex;align-items:center;gap:12px;flex:1;min-width:200px}
+.hardened-icon{width:40px;height:40px;border-radius:10px;background:rgba(220,38,38,.12);color:var(--error);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hardened-icon svg{width:20px;height:20px}
+.hardened-title{font-family:var(--serif);font-size:1rem;margin-bottom:2px;display:flex;align-items:center;gap:8px}
+.hardened-title .tag{font-family:var(--sans);font-size:.62rem;font-weight:700;padding:2px 7px;border-radius:100px;background:var(--error);color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.hardened-subtitle{font-size:.76rem;color:var(--ink-soft)}
+
+.hardened-body{margin-top:14px;display:none}
+.hardened-body.show{display:block}
+.hardened-body p{font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-bottom:10px}
+.hardened-body ul{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.hardened-body li{display:flex;align-items:flex-start;gap:8px;font-size:.8rem;color:var(--ink-soft)}
+.hardened-body li svg{width:14px;height:14px;flex-shrink:0;margin-top:3px;color:var(--error)}
+.hardened-body li strong{color:var(--ink)}
+
 .auto-hint{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(5,150,105,.08);color:#047857;font-size:.82rem;font-weight:500;display:flex;align-items:flex-start;gap:8px}
 .auto-hint svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
 
@@ -249,21 +247,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .error-msg{margin-top:16px;padding:12px 16px;border-radius:12px;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);color:var(--error);font-size:.86rem;font-weight:600;display:none;text-align:center}
 .error-msg.show{display:block}
 
-/* DOWNLOAD RESULT BOX */
-.download-box{display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;padding:18px 20px;background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.3);border-radius:var(--radius);animation:rise .35s var(--ease-out) both}
-.download-box.active{display:flex}
-.download-info{display:flex;align-items:center;gap:12px;min-width:0}
-.download-info .icon{width:36px;height:36px;border-radius:10px;background:rgba(5,150,105,.15);color:var(--success);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.download-info .icon svg{width:20px;height:20px}
-.download-info h4{font-family:var(--serif);font-size:1rem;margin-bottom:2px}
-.download-info p{font-size:.8rem;color:var(--ink-soft)}
-.download-actions{display:flex;gap:10px;flex-wrap:wrap}
-.download-btn{display:inline-flex;align-items:center;gap:8px;background:var(--success);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:.9rem;box-shadow:0 3px 0 #047857;transition:transform .15s,box-shadow .15s}
-.download-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #047857}
-.download-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #047857}
-.download-btn svg{width:16px;height:16px}
-.recreate-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);padding:12px 20px;border-radius:12px;font-weight:600;font-size:.88rem;border:1px solid var(--line);transition:border-color .15s,color .15s}
-.recreate-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+/* DOWNLOAD RESULT BOX (DUAL) */
+.download-box{display:none;margin-top:20px;padding:20px;background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.3);border-radius:var(--radius);animation:rise .35s var(--ease-out) both}
+.download-box.active{display:block}
+.download-box h4{font-family:var(--serif);font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.download-box h4 svg{width:20px;height:20px;color:var(--success)}
+.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.download-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.download-item.owner{border-color:rgba(217,119,6,.35);background:rgba(217,119,6,.04)}
+.download-item.user{border-color:rgba(5,150,105,.35);background:rgba(5,150,105,.04)}
+.download-item-head{display:flex;align-items:center;gap:10px}
+.download-item-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.download-item.owner .download-item-icon{background:rgba(217,119,6,.15);color:var(--accent-dark)}
+.download-item.user .download-item-icon{background:rgba(5,150,105,.15);color:var(--success)}
+.download-item-icon svg{width:20px;height:20px}
+.download-item h5{font-family:var(--serif);font-size:.95rem;margin-bottom:2px}
+.download-item .meta{font-size:.74rem;color:var(--ink-soft);line-height:1.5}
+.download-item .badge{display:inline-block;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:100px;text-transform:uppercase;letter-spacing:.04em;margin-left:6px}
+.download-item.owner .badge{background:rgba(217,119,6,.15);color:var(--accent-dark)}
+.download-item.user .badge{background:rgba(5,150,105,.15);color:var(--success)}
+.download-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:700;font-size:.85rem;transition:transform .15s,box-shadow .15s;text-decoration:none}
+.download-item.owner .download-btn{background:var(--accent);color:#fff;box-shadow:0 3px 0 var(--accent-dark)}
+.download-item.owner .download-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--accent-dark)}
+.download-item.user .download-btn{background:var(--success);color:#fff;box-shadow:0 3px 0 #047857}
+.download-item.user .download-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #047857}
+.download-btn svg{width:15px;height:15px}
+
+@media(max-width:640px){.download-grid{grid-template-columns:1fr}}
 
 /* SECTIONS */
 .section{padding:52px 0}
@@ -322,9 +332,6 @@ a.box:hover .go{color:var(--accent)}
 
 @media(max-width:768px){
   .tool-card{padding:16px}
-  .download-box{flex-direction:column;align-items:stretch}
-  .download-actions{width:100%}
-  .download-actions .download-btn,.download-actions .recreate-btn{flex:1;justify-content:center}
   .file-card{flex-direction:column;align-items:stretch}
   .preview{width:100%;height:130px}
 }
@@ -366,7 +373,7 @@ a.box:hover .go{color:var(--accent)}
   <div class="container">
     <div class="hero-badge"><span class="dot"></span> 100% Browser-based · Files never leave your device</div>
     <h1>Protect PDF with <span>Password</span></h1>
-    <p>Add a password to your PDF with AES encryption. Owner password + full permission control — private, right in your browser.</p>
+    <p>Add a password with AES encryption. Owner password + permissions + automatic print watermark — works on every platform.</p>
 
     <div class="tool-card" style="text-align:left">
       <noscript><p style="padding:12px;color:var(--error)">JavaScript is required to protect PDFs in your browser.</p></noscript>
@@ -431,11 +438,11 @@ a.box:hover .go{color:var(--accent)}
           <div class="setting">
             <label for="renameInput">Output file name</label>
             <input type="text" id="renameInput" placeholder="file-name">
-            <small>Saved as “&lt;name&gt; locked PDFBoon.pdf”</small>
+            <small>Saved as “&lt;name&gt; owner PDFBoon.pdf” and “&lt;name&gt; user PDFBoon.pdf”</small>
           </div>
         </div>
 
-        <!-- ===== OWNER SYSTEM (ALWAYS VISIBLE) ===== -->
+        <!-- OWNER SYSTEM -->
         <div class="owner-section" id="ownerSection">
           <div class="owner-header">
             <div class="owner-header-left">
@@ -509,7 +516,6 @@ a.box:hover .go{color:var(--accent)}
               </div>
             </div>
 
-            <!-- PRINT QUALITY SUB-OPTION -->
             <div class="sub-option show" id="printQualityPanel">
               <div class="sub-label">Print quality</div>
               <div class="radio-row">
@@ -519,14 +525,42 @@ a.box:hover .go{color:var(--accent)}
               <small style="display:block;margin-top:8px;font-size:.72rem;color:var(--ink-soft)">Low quality reduces print size but may look pixelated. High quality prints the original resolution.</small>
             </div>
 
-            <!-- LIVE SUMMARY -->
             <div class="live-summary" id="liveSummary"></div>
+          </div>
+        </div>
+
+        <!-- HARDENED MODE -->
+        <div class="hardened-section">
+          <div class="hardened-header">
+            <div class="hardened-header-left">
+              <div class="hardened-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+              </div>
+              <div>
+                <div class="hardened-title">Hardened mode <span class="tag">All platforms</span></div>
+                <div class="hardened-subtitle">Convert pages to images — text copy blocked everywhere</div>
+              </div>
+            </div>
+            <label class="owner-switch" aria-label="Enable hardened mode">
+              <input type="checkbox" id="hardenedToggle" checked>
+              <span class="os-slider"></span>
+            </label>
+          </div>
+          <div class="hardened-body show" id="hardenedBody">
+            <p><strong>Hardened mode</strong> converts every page of the <strong>user PDF</strong> to a JPEG image. This makes text impossible to copy on <strong>every platform</strong> — Chrome, Drive, Adobe, mobile.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><strong>Text copy:</strong> 100% blocked (text is gone, it's an image)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><strong>Editing:</strong> impossible (image can't be edited)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><strong>Printing:</strong> watermark + low quality if printing OFF</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg><strong>Screenshot:</strong> cannot be blocked (OS-level) — but watermark makes it traceable</li>
+            </ul>
+            <p><strong>Owner PDF</strong> is always the original (no hardening, no watermark) — owner gets full quality.</p>
           </div>
         </div>
 
         <p class="auto-hint">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Your file is encrypted in your browser with AES-256. Nothing is uploaded to any server.
+          Two PDFs will be generated: <strong>Owner PDF</strong> (original, full access) and <strong>User PDF</strong> (hardened + watermark, restricted). Everything is encrypted in your browser with AES-256.
         </p>
 
         <div class="action-bar">
@@ -538,23 +572,43 @@ a.box:hover .go{color:var(--accent)}
 
         <div class="error-msg" id="errorMsg"></div>
 
-        <!-- DOWNLOAD RESULT BOX -->
+        <!-- DUAL DOWNLOAD BOX -->
         <div class="download-box" id="downloadBox" role="status" aria-live="polite">
-          <div class="download-info">
-            <div class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Your PDFs are ready!
+          </h4>
+          <div class="download-grid">
+            <div class="download-item owner">
+              <div class="download-item-head">
+                <div class="download-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <h5>Owner PDF <span class="badge">Full access</span></h5>
+                  <div class="meta" id="ownerMeta">—</div>
+                </div>
+              </div>
+              <a class="download-btn" id="ownerDownload" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                Download Owner PDF
+              </a>
             </div>
-            <div>
-              <h4>Your PDF is protected!</h4>
-              <p id="downloadMeta">—</p>
+            <div class="download-item user">
+              <div class="download-item-head">
+                <div class="download-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <div>
+                  <h5>User PDF <span class="badge">Restricted</span></h5>
+                  <div class="meta" id="userMeta">—</div>
+                </div>
+              </div>
+              <a class="download-btn" id="userDownload" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                Download User PDF
+              </a>
             </div>
-          </div>
-          <div class="download-actions">
-            <a class="download-btn" id="downloadLink" download>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-              Download PDF
-            </a>
-            <button type="button" class="recreate-btn" id="recreateBtn">Re-lock</button>
           </div>
         </div>
       </div>
@@ -567,8 +621,8 @@ a.box:hover .go{color:var(--accent)}
     <div class="section-head reveal"><div class="eyebrow">How It Works</div><h2>Three Simple Steps</h2></div>
     <div class="grid">
       <div class="box reveal"><div class="num">1</div><h3>Add your PDF</h3><p>Drop a PDF file. Nothing is uploaded — everything runs in your browser.</p></div>
-      <div class="box reveal"><div class="num">2</div><h3>Set a password</h3><p>Choose a user password. Optionally enable the owner password to enforce permissions.</p></div>
-      <div class="box reveal"><div class="num">3</div><h3>Download</h3><p>Get your AES-encrypted PDF and save it safely.</p></div>
+      <div class="box reveal"><div class="num">2</div><h3>Set passwords</h3><p>User password + optional owner password with permissions.</p></div>
+      <div class="box reveal"><div class="num">3</div><h3>Download both</h3><p>Owner PDF (full access) and User PDF (hardened + watermark).</p></div>
     </div>
   </div>
 </section>
@@ -619,15 +673,9 @@ a.box:hover .go{color:var(--accent)}
 <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.7.4/dist/pdf-lib.min.js"></script>
 <script>
 /* ============================================================
-   PDFBoon — Protect PDF engine (v4)
-   Owner system works properly:
-   - Owner toggle ON/OFF (clearly visible)
-   - Owner password MUST be different from user password
-   - If owner ON: permissions enforced for user password
-   - If owner OFF: user password = owner (full access, no restriction)
-   - contentAccessibility toggle (not hardcoded)
-   - Print quality high/low
-   - Live summary of what will happen
+   PDFBoon — Protect PDF engine (v5)
+   Dual PDF: Owner PDF (original, full access) +
+   User PDF (hardened + auto print watermark if printing OFF)
    ============================================================ */
 (() => {
 'use strict';
@@ -672,21 +720,34 @@ let currentFile = null;
 let currentPdfBytes = null;
 let busy = false;
 let cancelled = false;
-let currentBlobUrl = null;
+let ownerBlobUrl = null;
+let userBlobUrl = null;
 let printQuality = 'highResolution';
 
 /* ---------- DOWNLOAD BOX ---------- */
 function hideDownloadBox() {
   $('downloadBox').classList.remove('active');
-  if (currentBlobUrl) { URL.revokeObjectURL(currentBlobUrl); currentBlobUrl = null; }
+  if (ownerBlobUrl) { URL.revokeObjectURL(ownerBlobUrl); ownerBlobUrl = null; }
+  if (userBlobUrl) { URL.revokeObjectURL(userBlobUrl); userBlobUrl = null; }
 }
-function showDownloadBox(blob, filename, pageCount) {
-  if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
-  currentBlobUrl = URL.createObjectURL(blob);
-  const link = $('downloadLink');
-  link.href = currentBlobUrl;
-  link.download = filename;
-  $('downloadMeta').textContent = `${filename} · ${formatSize(blob.size)} · ${pageCount} page${pageCount > 1 ? 's' : ''} · AES-256`;
+function showDownloadBox(ownerBlob, userBlob, baseName, pageCount) {
+  if (ownerBlobUrl) URL.revokeObjectURL(ownerBlobUrl);
+  if (userBlobUrl) URL.revokeObjectURL(userBlobUrl);
+  ownerBlobUrl = URL.createObjectURL(ownerBlob);
+  userBlobUrl = URL.createObjectURL(userBlob);
+
+  const od = $('ownerDownload');
+  od.href = ownerBlobUrl;
+  od.download = `${baseName} owner PDFBoon.pdf`;
+  $('ownerMeta').textContent = `${formatSize(ownerBlob.size)} · ${pageCount} page${pageCount > 1 ? 's' : ''} · original quality · no watermark`;
+
+  const ud = $('userDownload');
+  ud.href = userBlobUrl;
+  ud.download = `${baseName} user PDFBoon.pdf`;
+  const wm = !$('permPrinting').checked ? 'watermark' : 'clean';
+  const hard = $('hardenedToggle').checked ? 'image-based' : 'original';
+  $('userMeta').textContent = `${formatSize(userBlob.size)} · ${pageCount} page${pageCount > 1 ? 's' : ''} · ${hard} · ${wm}`;
+
   $('downloadBox').classList.add('active');
   $('downloadBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -895,9 +956,16 @@ document.querySelectorAll('.radio-opt[data-print]').forEach((opt) => {
   });
 });
 
-/* ---------- PERMISSION TOGGLES → UPDATE SUMMARY ---------- */
+/* ---------- PERMISSION TOGGLES ---------- */
 ['permCopying','permModifying','permAnnotating','permForms','permAssembly','permAccessibility'].forEach((id) => {
   $(id).addEventListener('change', () => { updateLiveSummary(); hideDownloadBox(); });
+});
+
+/* ---------- HARDENED TOGGLE ---------- */
+$('hardenedToggle').addEventListener('change', () => {
+  $('hardenedBody').classList.toggle('show', $('hardenedToggle').checked);
+  updateLiveSummary();
+  hideDownloadBox();
 });
 
 /* ---------- LIVE SUMMARY ---------- */
@@ -906,14 +974,16 @@ function updateLiveSummary() {
   const userPwd = $('userPassword').value;
   const ownerPwd = $('ownerPassword').value;
   const ownerValid = ownerOn && ownerPwd && ownerPwd !== userPwd;
+  const hardened = $('hardenedToggle').checked;
+  const printingOff = !$('permPrinting').checked;
   const summary = $('liveSummary');
 
   if (!ownerValid) {
     summary.innerHTML = `
       <h5>What will happen</h5>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Anyone with the user password can open the PDF and gets <strong>full access</strong> — print, copy, edit, annotate, fill forms, assemble pages.</li>
-        <li class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Permission toggles above are <strong>ignored</strong> because the user password is also the owner password.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Owner password is OFF — user password = owner. Both PDFs will be identical (full access).</li>
+        <li class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Turn on owner password to enforce permissions and create a restricted user PDF.</li>
       </ul>`;
     return;
   }
@@ -928,15 +998,14 @@ function updateLiveSummary() {
 
   const line = (ok, label) => `<li class="${ok ? '' : 'warn'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ok ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>' : '<path d="M18 6L6 18M6 6l12 12"/>'}</svg>${label}</li>`;
 
-  const printLabel = printing ? `Printing allowed (${printQuality === 'highResolution' ? 'high quality' : 'low quality'})` : 'Printing blocked';
-  const printIcon = printing;
+  const printLabel = printing ? `Printing allowed (${printQuality === 'highResolution' ? 'high quality' : 'low quality'})` : 'Printing blocked — <strong>automatic watermark added to user PDF</strong>';
 
   summary.innerHTML = `
     <h5>What will happen</h5>
     <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><strong>Owner password</strong> → full unrestricted access (all features enabled).</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><strong>User password</strong> → restricted by these permissions:</li>
-      ${line(printIcon, printLabel)}
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><strong>Owner PDF</strong> → original, no watermark, full access (owner password).</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><strong>User PDF</strong> → ${hardened ? 'image-based (text copy blocked everywhere)' : 'original (permissions apply in Adobe/Foxit)'}${printingOff ? ' + <strong>watermark</strong>' : ''}, restricted by these permissions:</li>
+      ${line(printing, printLabel)}
       ${line(copying, copying ? 'Copying text allowed' : 'Copying text blocked')}
       ${line(modifying, modifying ? 'Editing allowed' : 'Editing blocked')}
       ${line(annotating, annotating ? 'Annotations allowed' : 'Annotations blocked')}
@@ -953,26 +1022,16 @@ function updateLockBtnState() {
   const ownerOn = $('ownerToggle').checked;
   const ownerPwd = $('ownerPassword').value;
 
-  // Base requirement: PDF loaded + user password valid + match
   let ok = !!(currentPdfBytes && userPwd && userPwd === confirm && userPwd.length >= 6);
-
-  // If owner toggle ON: owner password must be set AND different from user password
   if (ok && ownerOn) {
     if (!ownerPwd) ok = false;
     else if (ownerPwd === userPwd) ok = false;
   }
-
   $('lockBtn').disabled = !ok || busy;
 }
 
-/* ---------- BUILD PERMISSIONS OBJECT ---------- */
-function buildPermissions() {
-  const ownerOn = $('ownerToggle').checked;
-  const ownerPwd = $('ownerPassword').value;
-  const enforce = ownerOn && ownerPwd && ownerPwd !== $('userPassword').value;
-
-  // When not enforced (owner OFF or invalid): pass all-true so PDF is full access
-  // (which is what happens anyway when user = owner, but this keeps it explicit)
+/* ---------- BUILD PERMISSIONS ---------- */
+function buildPermissions(enforce) {
   if (!enforce) {
     return {
       printing: 'highResolution',
@@ -984,12 +1043,9 @@ function buildPermissions() {
       contentAccessibility: true,
     };
   }
-
   const printingOn = $('permPrinting').checked;
   let printing = false;
-  if (printingOn) {
-    printing = printQuality === 'highResolution' ? 'highResolution' : 'lowResolution';
-  }
+  if (printingOn) printing = printQuality === 'highResolution' ? 'highResolution' : 'lowResolution';
 
   return {
     printing,
@@ -1002,7 +1058,95 @@ function buildPermissions() {
   };
 }
 
-/* ---------- MAIN: PROTECT PDF ---------- */
+/* ---------- ADD WATERMARK TO PDF (print block) ---------- */
+function addPrintWatermark(doc) {
+  const { rgb, degrees } = PDFLib;
+  const pages = doc.getPages();
+  const font = doc.embedStandardFont ? null : null; // use built-in Helvetica
+  pages.forEach((page) => {
+    const { width, height } = page.getSize();
+    // Big diagonal watermark
+    page.drawText('DO NOT PRINT', {
+      x: width * 0.5 - width * 0.35,
+      y: height * 0.5,
+      size: Math.min(width, height) * 0.18,
+      color: rgb(0.85, 0.1, 0.1),
+      opacity: 0.35,
+      rotate: degrees(35),
+    });
+    page.drawText('PROTECTED — PDFBoon', {
+      x: width * 0.5 - width * 0.32,
+      y: height * 0.5 - height * 0.12,
+      size: Math.min(width, height) * 0.09,
+      color: rgb(0.85, 0.1, 0.1),
+      opacity: 0.30,
+      rotate: degrees(35),
+    });
+  });
+}
+
+/* ---------- HARDEN PDF (image-based) ---------- */
+async function hardenPdf(originalBytes, watermark) {
+  const pdfjsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(originalBytes) }).promise;
+  const out = await PDFLib.PDFDocument.create();
+  const n = pdfjsDoc.numPages;
+
+  for (let i = 1; i <= n; i++) {
+    if (cancelled) throw new Error('Cancelled');
+    showLoader('Hardening user PDF...', `Page ${i} / ${n}`, 20 + Math.round((i / n) * 60));
+    await tick();
+
+    const page = await pdfjsDoc.getPage(i);
+    const base = page.getViewport({ scale: 1 });
+    const scale = 1.3;
+    const vp = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.floor(vp.width));
+    canvas.height = Math.max(1, Math.floor(vp.height));
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+    // If watermark needed, draw on canvas (so it's baked into image)
+    if (watermark) {
+      const w = canvas.width, h = canvas.height;
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-Math.PI / 5);
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.30)';
+      ctx.font = `bold ${Math.floor(Math.min(w, h) * 0.16)}px Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('DO NOT PRINT', 0, 0);
+      ctx.font = `bold ${Math.floor(Math.min(w, h) * 0.08)}px Arial, sans-serif`;
+      ctx.fillText('PROTECTED — PDFBoon', 0, Math.min(w, h) * 0.15);
+      ctx.restore();
+    }
+
+    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.75));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    canvas.width = 0;
+    page.cleanup();
+
+    const img = await out.embedJpg(bytes);
+    out.addPage([base.width, base.height]).drawImage(img, { x: 0, y: 0, width: base.width, height: base.height });
+  }
+  return await out.save();
+}
+
+/* ---------- ENCRYPT PDF ---------- */
+async function encryptPdf(bytes, userPwd, ownerPwd, perms) {
+  const doc = await PDFLib.PDFDocument.load(bytes);
+  doc.encrypt({
+    userPassword: userPwd,
+    ownerPassword: ownerPwd,
+    permissions: perms,
+  });
+  return await doc.save();
+}
+
+/* ---------- MAIN: PROTECT PDF (DUAL) ---------- */
 $('lockBtn').addEventListener('click', async () => {
   hideError();
   if (busy) return;
@@ -1010,6 +1154,8 @@ $('lockBtn').addEventListener('click', async () => {
   const confirmPwd = $('confirmPassword').value;
   const ownerOn = $('ownerToggle').checked;
   const ownerPwd = $('ownerPassword').value;
+  const hardened = $('hardenedToggle').checked;
+  const printingOff = !$('permPrinting').checked;
 
   if (!currentPdfBytes) { showError('Please upload a PDF file first.'); return; }
   if (!userPwd || userPwd.length < 6) { showError('User password must be at least 6 characters.'); return; }
@@ -1022,43 +1168,52 @@ $('lockBtn').addEventListener('click', async () => {
   busy = true; cancelled = false;
   $('lockBtn').disabled = true;
   hideDownloadBox();
-  showLoader('Protecting PDF...', 'Applying AES-256 encryption', 30);
+  showLoader('Protecting PDF...', 'Preparing', 10);
   await tick();
 
   try {
-    const srcDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
-    const perms = buildPermissions();
+    const enforce = ownerOn && ownerPwd && ownerPwd !== userPwd;
+    const ownerEffective = enforce ? ownerPwd : userPwd;
 
-    // CRITICAL: ownerPassword must be different from userPassword when owner is ON.
-    // When owner is OFF, pass userPassword as owner (which means full access — no restrictions).
-    const effectiveOwner = ownerOn && ownerPwd ? ownerPwd : userPwd;
+    // --- OWNER PDF: original, no watermark, full access ---
+    showLoader('Protecting PDF...', 'Building owner PDF (original, full access)', 15);
+    await tick();
+    const ownerPerms = buildPermissions(false); // full access
+    const ownerBytes = await encryptPdf(currentPdfBytes, ownerPwd || userPwd, ownerEffective, ownerPerms);
 
-    srcDoc.encrypt({
-      userPassword: userPwd,
-      ownerPassword: effectiveOwner,
-      permissions: perms,
-    });
-
-    showLoader('Protecting PDF...', 'Encrypting file', 70);
+    // --- USER PDF: hardened + watermark + restricted ---
+    showLoader('Protecting PDF...', 'Building user PDF (restricted)', 25);
     await tick();
 
-    const encryptedBytes = await srcDoc.save();
-    if (cancelled) throw new Error('Cancelled');
+    let userSourceBytes = currentPdfBytes;
+    if (hardened) {
+      userSourceBytes = await hardenPdf(currentPdfBytes, printingOff);
+    } else if (printingOff) {
+      // Not hardened, but printing OFF → add visible watermark layer
+      const tmpDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
+      addPrintWatermark(tmpDoc);
+      userSourceBytes = await tmpDoc.save();
+    }
 
-    showLoader('Protecting PDF...', 'Finalizing', 100);
+    const userPerms = buildPermissions(enforce);
+    const userBytes = await encryptPdf(userSourceBytes, userPwd, ownerEffective, userPerms);
+
+    showLoader('Protecting PDF...', 'Finalizing', 95);
     await tick();
 
-    const blob = new Blob([encryptedBytes], { type: 'application/pdf' });
+    const ownerBlob = new Blob([ownerBytes], { type: 'application/pdf' });
+    const userBlob = new Blob([userBytes], { type: 'application/pdf' });
+
     const baseName = ($('renameInput').value.trim() || currentFile.name.replace(/\.pdf$/i, '')).replace(/[\\/:*?"<>|]+/g, '_');
-    const finalName = `${baseName} locked PDFBoon.pdf`;
+    const pageCount = (await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise).numPages;
 
-    showDownloadBox(blob, finalName, srcDoc.getPageCount());
-    showToast(`PDF protected · ${formatSize(blob.size)} · click Download`);
+    showDownloadBox(ownerBlob, userBlob, baseName, pageCount);
+    showToast(`Both PDFs ready · Owner ${formatSize(ownerBlob.size)} · User ${formatSize(userBlob.size)}`);
   } catch (err) {
     if (err && err.message === 'Cancelled') showToast('Cancelled', true);
     else {
       console.error(err);
-      showError('Oops! Something went wrong while encrypting: ' + (err.message || 'unknown error'));
+      showError('Oops! Something went wrong: ' + (err.message || 'unknown error'));
       showToast('Failed to protect PDF', true);
     }
   } finally {
@@ -1068,7 +1223,6 @@ $('lockBtn').addEventListener('click', async () => {
   }
 });
 
-$('recreateBtn').addEventListener('click', () => { hideDownloadBox(); $('lockBtn').click(); });
 $('cancelBtn').addEventListener('click', () => { cancelled = true; $('cancelBtn').textContent = 'Cancelling…'; });
 window.addEventListener('beforeunload', (e) => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
 
