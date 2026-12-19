@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Protect PDF with Password — Free AES Encryption | PDFBoon</title>
-<meta name="description" content="Password protect your PDF files with real AES encryption. Free, secure, 100% in your browser — no upload, no sign-up.">
-<meta name="keywords" content="protect pdf, lock pdf, encrypt pdf, pdf password, pdf security, pdfboon">
+<meta name="description" content="Password protect your PDF with AES encryption. Owner password + full permission control — 100% in your browser, no upload.">
+<meta name="keywords" content="protect pdf, lock pdf, encrypt pdf, pdf password, owner password, pdf security, pdfboon">
 <meta name="author" content="Vikshant Kralta">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://pdfboon.com/lock.html">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PDFBoon">
 <meta property="og:title" content="Protect PDF with Password — PDFBoon">
-<meta property="og:description" content="Lock your PDF with AES encryption in your browser. Files never leave your device.">
+<meta property="og:description" content="Lock your PDF with AES encryption. Owner password + full permission control.">
 <meta property="og:url" content="https://pdfboon.com/lock.html">
 <meta property="og:image" content="https://pdfboon.com/images/logo.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"PDFBoon Protect PDF","url":"https://pdfboon.com/lock.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Password protect PDF files with AES encryption directly in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PDFBoon","url":"https://pdfboon.com/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDFBoon Protect PDF","url":"https://pdfboon.com/lock.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Password protect PDF files with AES encryption and full owner permission control directly in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PDFBoon","url":"https://pdfboon.com/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pdfboon.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://pdfboon.com/tools.html"},{"@type":"ListItem","position":3,"name":"Protect PDF","item":"https://pdfboon.com/lock.html"}]}
@@ -166,34 +166,53 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .gen-btn:hover{border-color:var(--accent);color:var(--accent-dark);background:rgba(217,119,6,.05)}
 .gen-btn svg{width:14px;height:14px}
 
-/* ADVANCED TOGGLE */
-.advanced-toggle{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--brand-2);font-weight:600;font-size:.88rem;cursor:pointer;user-select:none;padding:10px;border-radius:10px;transition:background .15s}
-.advanced-toggle:hover{background:rgba(27,75,138,.06)}
-.advanced-toggle svg{width:16px;height:16px;transition:transform .2s}
-.advanced-toggle.open svg{transform:rotate(180deg)}
-.advanced-panel{display:none;margin-top:16px}
-.advanced-panel.open{display:block}
+/* ===== OWNER SYSTEM ===== */
+.owner-section{margin-top:24px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .25s,background .25s}
+.owner-section.active{border-color:rgba(5,150,105,.4);background:rgba(5,150,105,.04)}
+.owner-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.owner-header-left{display:flex;align-items:center;gap:12px;flex:1;min-width:200px}
+.owner-icon{width:40px;height:40px;border-radius:10px;background:rgba(27,75,138,.1);color:var(--brand-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s,color .25s}
+.owner-icon svg{width:20px;height:20px}
+.owner-section.active .owner-icon{background:rgba(5,150,105,.15);color:var(--success)}
+.owner-title{font-family:var(--serif);font-size:1rem;margin-bottom:2px}
+.owner-subtitle{font-size:.76rem;color:var(--ink-soft)}
 
-.owner-note{display:flex;align-items:flex-start;gap:12px;background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.3);padding:14px 16px;border-radius:14px;margin-bottom:16px;font-size:.82rem;color:var(--ink-soft);line-height:1.55}
-.owner-note svg{color:var(--accent);width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.owner-switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.owner-switch input{opacity:0;width:0;height:0;position:absolute}
+.owner-switch .os-slider{position:absolute;cursor:pointer;inset:0;background:var(--line);border-radius:28px;transition:.25s}
+.owner-switch .os-slider::before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.25s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.owner-switch input:checked + .os-slider{background:var(--accent)}
+.owner-switch input:checked + .os-slider::before{transform:translateX(24px)}
+
+.owner-body{margin-top:16px;display:none}
+.owner-body.show{display:block}
+
+.owner-fields{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+
+.owner-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;font-size:.8rem;color:var(--ink-soft);line-height:1.55;margin-bottom:14px}
+.owner-note svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
 .owner-note strong{color:var(--ink)}
-.owner-note.same-warning{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.3)}
+.owner-note.same-warning{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3)}
 .owner-note.same-warning svg{color:var(--error)}
-.owner-note.ok{background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.3)}
+.owner-note.ok{background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.3)}
 .owner-note.ok svg{color:var(--success)}
+.owner-note.info{background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.3)}
+.owner-note.info svg{color:var(--accent)}
 
-.permissions-heading{margin:18px 0 12px;font-size:.95rem;color:var(--ink);font-weight:600}
-.permissions-heading span{font-weight:400;color:var(--ink-soft);font-size:.82rem}
+/* PERMISSIONS */
+.permissions-heading{font-size:.9rem;color:var(--ink);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.permissions-heading .badge{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:100px;background:rgba(5,150,105,.15);color:var(--success);text-transform:uppercase;letter-spacing:.04em}
+.permissions-heading .badge.off{background:rgba(74,94,120,.12);color:var(--ink-soft)}
+.permissions-heading span{font-weight:400;color:var(--ink-soft);font-size:.78rem}
 
 .permissions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .permission-item{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:14px;gap:12px;transition:border-color .15s,background .15s}
 .permission-item:hover{border-color:var(--brand-2)}
 .permission-item .label{font-size:.88rem;font-weight:600;color:var(--ink)}
 .permission-item .desc{font-size:.76rem;color:var(--ink-soft);margin-top:2px}
-.permission-item.disabled{opacity:.45;pointer-events:none;background:var(--paper)}
 
 /* PRINT QUALITY SUB-OPTION */
-.sub-option{margin-top:8px;padding:12px 14px;background:var(--card);border:1px dashed var(--line);border-radius:12px;display:none}
+.sub-option{margin-top:10px;padding:12px 14px;background:var(--card);border:1px dashed var(--line);border-radius:12px;display:none}
 .sub-option.show{display:block}
 .sub-option .sub-label{font-size:.82rem;font-weight:600;margin-bottom:8px;color:var(--ink)}
 .sub-option .radio-row{display:flex;gap:8px}
@@ -207,7 +226,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .switch .slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .switch input:checked + .slider{background:var(--accent)}
 .switch input:checked + .slider::before{transform:translateX(20px)}
-.switch input:disabled + .slider{opacity:.5;cursor:not-allowed}
+
+/* LIVE SUMMARY */
+.live-summary{margin-top:16px;padding:14px 16px;background:rgba(27,75,138,.06);border:1px solid rgba(27,75,138,.2);border-radius:12px;font-size:.82rem;line-height:1.6}
+.live-summary h5{font-family:var(--serif);font-size:.9rem;margin-bottom:6px;color:var(--brand)}
+.live-summary ul{display:flex;flex-direction:column;gap:4px}
+.live-summary li{display:flex;align-items:flex-start;gap:8px;color:var(--ink-soft)}
+.live-summary li svg{width:14px;height:14px;flex-shrink:0;margin-top:3px;color:var(--success)}
+.live-summary li.warn svg{color:var(--accent)}
+.live-summary li.warn{color:var(--accent-dark)}
 
 .auto-hint{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(5,150,105,.08);color:#047857;font-size:.82rem;font-weight:500;display:flex;align-items:flex-start;gap:8px}
 .auto-hint svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
@@ -339,7 +366,7 @@ a.box:hover .go{color:var(--accent)}
   <div class="container">
     <div class="hero-badge"><span class="dot"></span> 100% Browser-based · Files never leave your device</div>
     <h1>Protect PDF with <span>Password</span></h1>
-    <p>Add a password to your PDF with AES encryption — free, private, right in your browser. No uploads, no accounts.</p>
+    <p>Add a password to your PDF with AES encryption. Owner password + full permission control — private, right in your browser.</p>
 
     <div class="tool-card" style="text-align:left">
       <noscript><p style="padding:12px;color:var(--error)">JavaScript is required to protect PDFs in your browser.</p></noscript>
@@ -367,10 +394,10 @@ a.box:hover .go{color:var(--accent)}
       </div>
 
       <div id="settingsWrap" hidden>
-        <h3 class="step-title">Set password <span>(required to open the PDF)</span></h3>
+        <h3 class="step-title">Set user password <span>(required to open the PDF)</span></h3>
         <div class="settings">
           <div class="setting">
-            <label for="userPassword">Password</label>
+            <label for="userPassword">User password</label>
             <div class="password-field">
               <input type="password" id="userPassword" placeholder="Enter a strong password" autocomplete="new-password">
               <button type="button" class="toggle-eye" data-target="userPassword" aria-label="Show password">
@@ -391,7 +418,7 @@ a.box:hover .go{color:var(--accent)}
             </div>
           </div>
           <div class="setting">
-            <label for="confirmPassword">Confirm password</label>
+            <label for="confirmPassword">Confirm user password</label>
             <div class="password-field">
               <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
               <button type="button" class="toggle-eye" data-target="confirmPassword" aria-label="Show password">
@@ -408,92 +435,93 @@ a.box:hover .go{color:var(--accent)}
           </div>
         </div>
 
-        <div class="advanced-toggle" id="advancedToggle">
-          <span>Advanced: owner password &amp; permissions</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-        </div>
-
-        <div class="advanced-panel" id="advancedPanel">
-          <div class="settings">
-            <div class="setting">
-              <label for="ownerPassword">Owner password (optional)</label>
-              <div class="password-field">
-                <input type="password" id="ownerPassword" placeholder="Leave blank to reuse the document password" autocomplete="new-password">
-                <button type="button" class="toggle-eye" data-target="ownerPassword" aria-label="Show password">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
+        <!-- ===== OWNER SYSTEM (ALWAYS VISIBLE) ===== -->
+        <div class="owner-section" id="ownerSection">
+          <div class="owner-header">
+            <div class="owner-header-left">
+              <div class="owner-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
               </div>
-              <small>The owner password unlocks full access — printing, editing and every permission below, no restrictions.</small>
+              <div>
+                <div class="owner-title">Owner password &amp; permissions</div>
+                <div class="owner-subtitle" id="ownerSubtitle">OFF — user password = owner (full access, no restrictions)</div>
+              </div>
             </div>
+            <label class="owner-switch" aria-label="Enable owner password">
+              <input type="checkbox" id="ownerToggle">
+              <span class="os-slider"></span>
+            </label>
           </div>
 
-          <div class="owner-note" id="ownerNote">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            <div><strong>Why set an owner password?</strong> If you leave it blank, the document password doubles as the owner password — so anyone who opens the file automatically gets full permissions, and the toggles below won't really restrict anything. Set a separate owner password to make the permission limits below actually stick.</div>
+          <div class="owner-body" id="ownerBody">
+            <div class="owner-fields">
+              <div class="setting">
+                <label for="ownerPassword">Owner password</label>
+                <div class="password-field">
+                  <input type="password" id="ownerPassword" placeholder="Enter a different owner password" autocomplete="new-password">
+                  <button type="button" class="toggle-eye" data-target="ownerPassword" aria-label="Show password">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <small>Must be different from the user password. The owner password unlocks full access — printing, editing, copying and every permission below.</small>
+              </div>
+            </div>
+
+            <div class="owner-note info" id="ownerNote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <div><strong>How it works:</strong> When someone opens the PDF with the <strong>user password</strong>, the permission toggles below are enforced. When someone opens it with the <strong>owner password</strong>, they get full unrestricted access.</div>
+            </div>
+
+            <h4 class="permissions-heading">
+              Permissions
+              <span class="badge" id="permBadge">Enforced</span>
+              <span>(applied when opened with user password)</span>
+            </h4>
+
+            <div class="permissions-grid">
+              <div class="permission-item">
+                <div><div class="label">Printing</div><div class="desc">Allow the document to be printed</div></div>
+                <label class="switch"><input type="checkbox" id="permPrinting" checked><span class="slider"></span></label>
+              </div>
+              <div class="permission-item">
+                <div><div class="label">Copying text</div><div class="desc">Allow copying text &amp; graphics</div></div>
+                <label class="switch"><input type="checkbox" id="permCopying" checked><span class="slider"></span></label>
+              </div>
+              <div class="permission-item">
+                <div><div class="label">Editing</div><div class="desc">Allow content to be modified</div></div>
+                <label class="switch"><input type="checkbox" id="permModifying" checked><span class="slider"></span></label>
+              </div>
+              <div class="permission-item">
+                <div><div class="label">Annotations</div><div class="desc">Allow adding comments &amp; annotations</div></div>
+                <label class="switch"><input type="checkbox" id="permAnnotating" checked><span class="slider"></span></label>
+              </div>
+              <div class="permission-item">
+                <div><div class="label">Form filling</div><div class="desc">Allow filling in form fields</div></div>
+                <label class="switch"><input type="checkbox" id="permForms" checked><span class="slider"></span></label>
+              </div>
+              <div class="permission-item">
+                <div><div class="label">Document assembly</div><div class="desc">Allow inserting, deleting &amp; rotating pages</div></div>
+                <label class="switch"><input type="checkbox" id="permAssembly" checked><span class="slider"></span></label>
+              </div>
+              <div class="permission-item">
+                <div><div class="label">Content accessibility</div><div class="desc">Allow screen readers to access text</div></div>
+                <label class="switch"><input type="checkbox" id="permAccessibility" checked><span class="slider"></span></label>
+              </div>
+            </div>
+
+            <!-- PRINT QUALITY SUB-OPTION -->
+            <div class="sub-option show" id="printQualityPanel">
+              <div class="sub-label">Print quality</div>
+              <div class="radio-row">
+                <button type="button" class="radio-opt active" data-print="highResolution">High quality</button>
+                <button type="button" class="radio-opt" data-print="lowResolution">Low quality</button>
+              </div>
+              <small style="display:block;margin-top:8px;font-size:.72rem;color:var(--ink-soft)">Low quality reduces print size but may look pixelated. High quality prints the original resolution.</small>
+            </div>
+
+            <!-- LIVE SUMMARY -->
+            <div class="live-summary" id="liveSummary"></div>
           </div>
-
-          <h4 class="permissions-heading">Permissions <span>(applied when the PDF is opened with the document password)</span></h4>
-          <div class="permissions-grid">
-
-            <!-- PRINTING + HIGH QUALITY PRINTING -->
-            <div class="permission-item" id="printPermItem">
-              <div><div class="label">Printing</div><div class="desc">Allow the document to be printed</div></div>
-              <label class="switch"><input type="checkbox" id="permPrinting" checked><span class="slider"></span></label>
-            </div>
-
-            <!-- COPYING -->
-            <div class="permission-item">
-              <div><div class="label">Copying text</div><div class="desc">Allow copying text &amp; graphics</div></div>
-              <label class="switch"><input type="checkbox" id="permCopying" checked><span class="slider"></span></label>
-            </div>
-
-            <!-- MODIFYING -->
-            <div class="permission-item">
-              <div><div class="label">Editing</div><div class="desc">Allow content to be modified</div></div>
-              <label class="switch"><input type="checkbox" id="permModifying" checked><span class="slider"></span></label>
-            </div>
-
-            <!-- ANNOTATIONS -->
-            <div class="permission-item">
-              <div><div class="label">Annotations</div><div class="desc">Allow adding comments &amp; annotations</div></div>
-              <label class="switch"><input type="checkbox" id="permAnnotating" checked><span class="slider"></span></label>
-            </div>
-
-            <!-- FORM FILLING -->
-            <div class="permission-item">
-              <div><div class="label">Form filling</div><div class="desc">Allow filling in form fields</div></div>
-              <label class="switch"><input type="checkbox" id="permForms" checked><span class="slider"></span></label>
-            </div>
-
-            <!-- DOCUMENT ASSEMBLY -->
-            <div class="permission-item">
-              <div><div class="label">Document assembly</div><div class="desc">Allow inserting, deleting &amp; rotating pages</div></div>
-              <label class="switch"><input type="checkbox" id="permAssembly" checked><span class="slider"></span></label>
-            </div>
-
-            <!-- CONTENT ACCESSIBILITY -->
-            <div class="permission-item">
-              <div><div class="label">Content accessibility</div><div class="desc">Allow screen readers to access text</div></div>
-              <label class="switch"><input type="checkbox" id="permAccessibility" checked><span class="slider"></span></label>
-            </div>
-
-          </div>
-
-          <!-- PRINT QUALITY SUB-OPTION -->
-          <div class="sub-option" id="printQualityPanel">
-            <div class="sub-label">Print quality</div>
-            <div class="radio-row">
-              <button type="button" class="radio-opt active" data-print="highResolution">High quality</button>
-              <button type="button" class="radio-opt" data-print="lowResolution">Low quality</button>
-            </div>
-            <small style="display:block;margin-top:8px;font-size:.72rem;color:var(--ink-soft)">Low quality reduces print size but may look pixelated. High quality prints the original resolution.</small>
-          </div>
-
-          <div class="owner-note" id="ownerEffectiveNote" style="margin-top:16px;background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.3);display:none">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success)"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            <div><strong>Owner access is always full.</strong> Anyone who enters the owner password can print, edit, copy and use all features — regardless of the toggles above. The toggles only apply when the document is opened with the user password.</div>
-          </div>
-
         </div>
 
         <p class="auto-hint">
@@ -539,7 +567,7 @@ a.box:hover .go{color:var(--accent)}
     <div class="section-head reveal"><div class="eyebrow">How It Works</div><h2>Three Simple Steps</h2></div>
     <div class="grid">
       <div class="box reveal"><div class="num">1</div><h3>Add your PDF</h3><p>Drop a PDF file. Nothing is uploaded — everything runs in your browser.</p></div>
-      <div class="box reveal"><div class="num">2</div><h3>Set a password</h3><p>Choose a password (and optionally an owner password + permissions).</p></div>
+      <div class="box reveal"><div class="num">2</div><h3>Set a password</h3><p>Choose a user password. Optionally enable the owner password to enforce permissions.</p></div>
       <div class="box reveal"><div class="num">3</div><h3>Download</h3><p>Get your AES-encrypted PDF and save it safely.</p></div>
     </div>
   </div>
@@ -591,11 +619,15 @@ a.box:hover .go{color:var(--accent)}
 <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.7.4/dist/pdf-lib.min.js"></script>
 <script>
 /* ============================================================
-   PDFBoon — Protect PDF engine (v3)
-   AES-256, full owner permissions (printing quality, copying,
-   editing, annotations, forms, assembly, accessibility),
-   owner password = full access, user password = restricted,
-   password generator, strength meter, no auto-download
+   PDFBoon — Protect PDF engine (v4)
+   Owner system works properly:
+   - Owner toggle ON/OFF (clearly visible)
+   - Owner password MUST be different from user password
+   - If owner ON: permissions enforced for user password
+   - If owner OFF: user password = owner (full access, no restriction)
+   - contentAccessibility toggle (not hardcoded)
+   - Print quality high/low
+   - Live summary of what will happen
    ============================================================ */
 (() => {
 'use strict';
@@ -641,7 +673,7 @@ let currentPdfBytes = null;
 let busy = false;
 let cancelled = false;
 let currentBlobUrl = null;
-let printQuality = 'highResolution'; // 'highResolution' | 'lowResolution'
+let printQuality = 'highResolution';
 
 /* ---------- DOWNLOAD BOX ---------- */
 function hideDownloadBox() {
@@ -654,7 +686,7 @@ function showDownloadBox(blob, filename, pageCount) {
   const link = $('downloadLink');
   link.href = currentBlobUrl;
   link.download = filename;
-  $('downloadMeta').textContent = `${filename} · ${formatSize(blob.size)} · ${pageCount} page${pageCount > 1 ? 's' : ''} · AES-256 encrypted`;
+  $('downloadMeta').textContent = `${filename} · ${formatSize(blob.size)} · ${pageCount} page${pageCount > 1 ? 's' : ''} · AES-256`;
   $('downloadBox').classList.add('active');
   $('downloadBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
@@ -719,6 +751,7 @@ async function loadFile(file) {
     $('renameInput').value = file.name.replace(/\.pdf$/i, '');
   }
   updateLockBtnState();
+  updateLiveSummary();
 }
 
 /* ---------- PASSWORD SHOW/HIDE ---------- */
@@ -768,9 +801,8 @@ function checkMatch() {
   if (pwd === confirm) { el.className = 'match-msg ok'; el.textContent = '✓ Passwords match'; }
   else { el.className = 'match-msg bad'; el.textContent = '✕ Passwords do not match'; }
 }
-$('userPassword').addEventListener('input', () => { updateStrength(); checkMatch(); updateOwnerNote(); updateLockBtnState(); hideDownloadBox(); });
+$('userPassword').addEventListener('input', () => { updateStrength(); checkMatch(); updateLockBtnState(); updateLiveSummary(); hideDownloadBox(); });
 $('confirmPassword').addEventListener('input', () => { checkMatch(); updateLockBtnState(); hideDownloadBox(); });
-$('ownerPassword').addEventListener('input', () => { updateOwnerNote(); updatePermissionsDisabledState(); hideDownloadBox(); });
 
 /* ---------- PASSWORD GENERATOR ---------- */
 $('genBtn').addEventListener('click', () => {
@@ -785,75 +817,70 @@ $('genBtn').addEventListener('click', () => {
   $('userPassword').type = 'text';
   $('confirmPassword').type = 'text';
   $('copyBtn').hidden = false;
-  updateStrength(); checkMatch(); updateLockBtnState(); hideDownloadBox();
+  updateStrength(); checkMatch(); updateLockBtnState(); updateLiveSummary(); hideDownloadBox();
   showToast('Strong password generated — copy it before closing!');
 });
 $('copyBtn').addEventListener('click', async () => {
   const pwd = $('userPassword').value;
   if (!pwd) return;
-  try {
-    await navigator.clipboard.writeText(pwd);
-    showToast('Password copied to clipboard');
-  } catch (e) { showToast('Could not copy — select and copy manually', true); }
+  try { await navigator.clipboard.writeText(pwd); showToast('Password copied to clipboard'); }
+  catch (e) { showToast('Could not copy — select and copy manually', true); }
 });
 
-/* ---------- OWNER NOTE + PERMISSIONS STATE ---------- */
-function hasOwnerPassword() {
-  const ownerPwd = $('ownerPassword').value;
-  const userPwd = $('userPassword').value;
-  return !!ownerPwd && ownerPwd !== userPwd;
-}
+/* ---------- OWNER TOGGLE ---------- */
+$('ownerToggle').addEventListener('change', () => {
+  const on = $('ownerToggle').checked;
+  $('ownerSection').classList.toggle('active', on);
+  $('ownerBody').classList.toggle('show', on);
+  if (on) {
+    $('ownerSubtitle').textContent = 'ON — set a different owner password to enforce permissions';
+    $('permBadge').textContent = 'Enforced';
+    $('permBadge').classList.remove('off');
+    showToast('Owner password enabled — set a different password to enforce permissions');
+  } else {
+    $('ownerSubtitle').textContent = 'OFF — user password = owner (full access, no restrictions)';
+    $('permBadge').textContent = 'Not enforced';
+    $('permBadge').classList.add('off');
+    $('ownerPassword').value = '';
+    showToast('Owner password disabled — user password = owner (full access)');
+  }
+  updateOwnerNote();
+  updateLiveSummary();
+  updateLockBtnState();
+  hideDownloadBox();
+});
 
+/* ---------- OWNER NOTE ---------- */
 function updateOwnerNote() {
+  const ownerOn = $('ownerToggle').checked;
   const userPwd = $('userPassword').value;
   const ownerPwd = $('ownerPassword').value;
   const note = $('ownerNote');
-  if (ownerPwd && ownerPwd === userPwd) {
-    note.className = 'owner-note same-warning';
-    note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><strong>Owner password matches the document password.</strong> Anyone who opens the file gets full permissions automatically — the toggles below won't restrict anything. Use a different owner password to enforce limits.</div>`;
-  } else if (!ownerPwd) {
-    note.className = 'owner-note';
-    note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Why set an owner password?</strong> If you leave it blank, the document password doubles as the owner password — anyone who opens the file automatically gets full permissions, and the toggles below won't restrict anything. Set a separate owner password to make the limits stick.</div>`;
-  } else {
-    note.className = 'owner-note ok';
-    note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Good — a separate owner password is set.</strong> Anyone opening with the document password will be limited by the permissions below; the owner password grants full, unrestricted access.</div>`;
+  if (!ownerOn) {
+    note.className = 'owner-note info';
+    note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Owner password is OFF.</strong> The user password will also be the owner password — anyone who opens the PDF gets full access and the permission toggles are ignored. Turn this on to enforce permissions.</div>`;
+    return;
   }
+  if (!ownerPwd) {
+    note.className = 'owner-note info';
+    note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Enter an owner password.</strong> It must be different from the user password. The owner password grants full access; the user password is restricted by the permissions below.</div>`;
+    return;
+  }
+  if (ownerPwd === userPwd) {
+    note.className = 'owner-note same-warning';
+    note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><strong>Owner password matches the user password.</strong> They must be different — otherwise the PDF is treated as fully owned by the user and permissions are not enforced. Change one of them.</div>`;
+    return;
+  }
+  note.className = 'owner-note ok';
+  note.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><div><strong>Owner password is set and different.</strong> Anyone opening with the user password is restricted by the permissions below. The owner password grants full unrestricted access.</div>`;
 }
+$('ownerPassword').addEventListener('input', () => { updateOwnerNote(); updateLiveSummary(); updateLockBtnState(); hideDownloadBox(); });
 
-function updatePermissionsDisabledState() {
-  // If no separate owner password (or owner == user), the toggles have no effect
-  // because the user password IS the owner password → full access.
-  const enforce = hasOwnerPassword();
-  const items = document.querySelectorAll('.permission-item');
-  items.forEach((item) => {
-    const cb = item.querySelector('input[type=checkbox]');
-    if (!cb) return;
-    cb.disabled = !enforce;
-    item.classList.toggle('disabled', !enforce);
-  });
-  // Print quality panel: disable if printing is off OR no enforcement
-  const printingOn = $('permPrinting').checked;
-  const pqPanel = $('printQualityPanel');
-  pqPanel.classList.toggle('show', printingOn);
-  pqPanel.style.opacity = enforce ? '1' : '.45';
-  pqPanel.style.pointerEvents = enforce ? 'auto' : 'none';
-  // Owner effective note
-  $('ownerEffectiveNote').style.display = enforce ? 'flex' : 'none';
-}
-
-/* ---------- PRINTING TOGGLE → SHOW/HIDE PRINT QUALITY ---------- */
+/* ---------- PRINTING TOGGLE ---------- */
 $('permPrinting').addEventListener('change', () => {
   const on = $('permPrinting').checked;
   $('printQualityPanel').classList.toggle('show', on);
-  // When printing is off, sub-option has no effect
-  if (!on) {
-    document.querySelectorAll('.radio-opt[data-print]').forEach((o) => o.classList.remove('active'));
-  } else {
-    // Restore previous selection (default high)
-    document.querySelectorAll('.radio-opt[data-print]').forEach((o) => {
-      o.classList.toggle('active', o.dataset.print === printQuality);
-    });
-  }
+  updateLiveSummary();
   hideDownloadBox();
 });
 
@@ -863,44 +890,115 @@ document.querySelectorAll('.radio-opt[data-print]').forEach((opt) => {
     document.querySelectorAll('.radio-opt[data-print]').forEach((o) => o.classList.remove('active'));
     opt.classList.add('active');
     printQuality = opt.dataset.print;
+    updateLiveSummary();
     hideDownloadBox();
   });
 });
 
-/* ---------- ADVANCED TOGGLE ---------- */
-$('advancedToggle').addEventListener('click', () => {
-  $('advancedToggle').classList.toggle('open');
-  $('advancedPanel').classList.toggle('open');
-  updatePermissionsDisabledState();
+/* ---------- PERMISSION TOGGLES → UPDATE SUMMARY ---------- */
+['permCopying','permModifying','permAnnotating','permForms','permAssembly','permAccessibility'].forEach((id) => {
+  $(id).addEventListener('change', () => { updateLiveSummary(); hideDownloadBox(); });
 });
+
+/* ---------- LIVE SUMMARY ---------- */
+function updateLiveSummary() {
+  const ownerOn = $('ownerToggle').checked;
+  const userPwd = $('userPassword').value;
+  const ownerPwd = $('ownerPassword').value;
+  const ownerValid = ownerOn && ownerPwd && ownerPwd !== userPwd;
+  const summary = $('liveSummary');
+
+  if (!ownerValid) {
+    summary.innerHTML = `
+      <h5>What will happen</h5>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Anyone with the user password can open the PDF and gets <strong>full access</strong> — print, copy, edit, annotate, fill forms, assemble pages.</li>
+        <li class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Permission toggles above are <strong>ignored</strong> because the user password is also the owner password.</li>
+      </ul>`;
+    return;
+  }
+
+  const printing = $('permPrinting').checked;
+  const copying = $('permCopying').checked;
+  const modifying = $('permModifying').checked;
+  const annotating = $('permAnnotating').checked;
+  const forms = $('permForms').checked;
+  const assembly = $('permAssembly').checked;
+  const accessibility = $('permAccessibility').checked;
+
+  const line = (ok, label) => `<li class="${ok ? '' : 'warn'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ok ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>' : '<path d="M18 6L6 18M6 6l12 12"/>'}</svg>${label}</li>`;
+
+  const printLabel = printing ? `Printing allowed (${printQuality === 'highResolution' ? 'high quality' : 'low quality'})` : 'Printing blocked';
+  const printIcon = printing;
+
+  summary.innerHTML = `
+    <h5>What will happen</h5>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><strong>Owner password</strong> → full unrestricted access (all features enabled).</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><strong>User password</strong> → restricted by these permissions:</li>
+      ${line(printIcon, printLabel)}
+      ${line(copying, copying ? 'Copying text allowed' : 'Copying text blocked')}
+      ${line(modifying, modifying ? 'Editing allowed' : 'Editing blocked')}
+      ${line(annotating, annotating ? 'Annotations allowed' : 'Annotations blocked')}
+      ${line(forms, forms ? 'Form filling allowed' : 'Form filling blocked')}
+      ${line(assembly, assembly ? 'Document assembly allowed' : 'Document assembly blocked')}
+      ${line(accessibility, accessibility ? 'Content accessibility allowed' : 'Content accessibility blocked')}
+    </ul>`;
+}
 
 /* ---------- LOCK BUTTON STATE ---------- */
 function updateLockBtnState() {
-  const pwd = $('userPassword').value;
+  const userPwd = $('userPassword').value;
   const confirm = $('confirmPassword').value;
-  $('lockBtn').disabled = !(currentPdfBytes && pwd && pwd === confirm && pwd.length >= 6) || busy;
+  const ownerOn = $('ownerToggle').checked;
+  const ownerPwd = $('ownerPassword').value;
+
+  // Base requirement: PDF loaded + user password valid + match
+  let ok = !!(currentPdfBytes && userPwd && userPwd === confirm && userPwd.length >= 6);
+
+  // If owner toggle ON: owner password must be set AND different from user password
+  if (ok && ownerOn) {
+    if (!ownerPwd) ok = false;
+    else if (ownerPwd === userPwd) ok = false;
+  }
+
+  $('lockBtn').disabled = !ok || busy;
 }
 
-/* ---------- BUILD PERMISSIONS OBJECT FOR pdf-lib ---------- */
+/* ---------- BUILD PERMISSIONS OBJECT ---------- */
 function buildPermissions() {
-  // If no separate owner password, permissions are effectively all allowed
-  // (because user password = owner password → full access).
-  // But we still pass them so the PDF structure is consistent.
-  const enforce = hasOwnerPassword();
-  const printingOn = $('permPrinting').checked;
+  const ownerOn = $('ownerToggle').checked;
+  const ownerPwd = $('ownerPassword').value;
+  const enforce = ownerOn && ownerPwd && ownerPwd !== $('userPassword').value;
 
-  let printing;
-  if (!printingOn) printing = false;
-  else printing = printQuality === 'highResolution' ? 'highResolution' : 'lowResolution';
+  // When not enforced (owner OFF or invalid): pass all-true so PDF is full access
+  // (which is what happens anyway when user = owner, but this keeps it explicit)
+  if (!enforce) {
+    return {
+      printing: 'highResolution',
+      modifying: true,
+      copying: true,
+      annotating: true,
+      fillingForms: true,
+      documentAssembly: true,
+      contentAccessibility: true,
+    };
+  }
+
+  const printingOn = $('permPrinting').checked;
+  let printing = false;
+  if (printingOn) {
+    printing = printQuality === 'highResolution' ? 'highResolution' : 'lowResolution';
+  }
 
   return {
     printing,
-    modifying: enforce ? $('permModifying').checked : true,
-    copying: enforce ? $('permCopying').checked : true,
-    annotating: enforce ? $('permAnnotating').checked : true,
-    fillingForms: enforce ? $('permForms').checked : true,
-    documentAssembly: enforce ? $('permAssembly').checked : true,
-    contentAccessibility: enforce ? $('permAccessibility').checked : true,
+    modifying: $('permModifying').checked,
+    copying: $('permCopying').checked,
+    annotating: $('permAnnotating').checked,
+    fillingForms: $('permForms').checked,
+    documentAssembly: $('permAssembly').checked,
+    contentAccessibility: $('permAccessibility').checked,
   };
 }
 
@@ -910,17 +1008,15 @@ $('lockBtn').addEventListener('click', async () => {
   if (busy) return;
   const userPwd = $('userPassword').value;
   const confirmPwd = $('confirmPassword').value;
-  const ownerPwd = $('ownerPassword').value.trim();
+  const ownerOn = $('ownerToggle').checked;
+  const ownerPwd = $('ownerPassword').value;
 
   if (!currentPdfBytes) { showError('Please upload a PDF file first.'); return; }
-  if (!userPwd || userPwd.length < 6) { showError('Password must be at least 6 characters.'); return; }
+  if (!userPwd || userPwd.length < 6) { showError('User password must be at least 6 characters.'); return; }
   if (userPwd !== confirmPwd) { showError('Passwords do not match. Please check and try again.'); return; }
-
-  // Warn if owner = user (permissions will not be enforced)
-  const enforce = hasOwnerPassword();
-  if (!enforce && !$('permPrinting').checked) {
-    // User disabled printing but no owner password → will be ignored
-    showToast('Note: without a separate owner password, permission toggles are ignored', true);
+  if (ownerOn) {
+    if (!ownerPwd) { showError('Owner password is required when the owner toggle is ON.'); return; }
+    if (ownerPwd === userPwd) { showError('Owner password must be different from the user password.'); return; }
   }
 
   busy = true; cancelled = false;
@@ -931,12 +1027,15 @@ $('lockBtn').addEventListener('click', async () => {
 
   try {
     const srcDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
-
     const perms = buildPermissions();
+
+    // CRITICAL: ownerPassword must be different from userPassword when owner is ON.
+    // When owner is OFF, pass userPassword as owner (which means full access — no restrictions).
+    const effectiveOwner = ownerOn && ownerPwd ? ownerPwd : userPwd;
 
     srcDoc.encrypt({
       userPassword: userPwd,
-      ownerPassword: ownerPwd || userPwd,
+      ownerPassword: effectiveOwner,
       permissions: perms,
     });
 
@@ -959,7 +1058,7 @@ $('lockBtn').addEventListener('click', async () => {
     if (err && err.message === 'Cancelled') showToast('Cancelled', true);
     else {
       console.error(err);
-      showError('Oops! Something went wrong while encrypting this file: ' + (err.message || 'unknown error'));
+      showError('Oops! Something went wrong while encrypting: ' + (err.message || 'unknown error'));
       showToast('Failed to protect PDF', true);
     }
   } finally {
@@ -988,7 +1087,6 @@ else {
 }
 
 /* ---------- INIT ---------- */
-updatePermissionsDisabledState();
 updateLockBtnState();
 })();
 </script>
