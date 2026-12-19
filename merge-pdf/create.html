@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Image to PDF Converter — Free, Private, Browser-Based | PDFBoon</title>
-<meta name="description" content="Convert JPG, PNG, WEBP images to PDF online for free. Custom page size, margins, watermark, page numbers, rotation — 100% in your browser, no upload.">
+<meta name="description" content="Convert JPG, PNG, WEBP images to PDF online for free. Custom page size, margins, page numbers, rotation — 100% in your browser, no upload.">
 <meta name="keywords" content="image to pdf, jpg to pdf, png to pdf, webp to pdf, img to pdf, create pdf, pdfboon">
 <meta name="author" content="Vikshant Kralta">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -139,12 +139,74 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .setting select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5e78' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
 .setting small{display:block;margin-top:7px;font-size:.72rem;color:var(--ink-soft);line-height:1.5}
 
+/* ===== CUSTOM RANGE SLIDER (FIXED) ===== */
+.setting input[type=range],
+.panel input[type=range]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:6px;
+  background:linear-gradient(90deg,var(--accent) 0%,var(--accent) var(--val,90%),var(--line) var(--val,90%),var(--line) 100%);
+  border-radius:20px;
+  outline:none;
+  padding:0;
+  margin:8px 0;
+  cursor:pointer;
+  border:none;
+}
+.setting input[type=range]::-webkit-slider-thumb,
+.panel input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid #fff;
+  box-shadow:0 2px 6px rgba(217,119,6,.4);
+  cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  margin-top:-6px;
+}
+.setting input[type=range]::-webkit-slider-thumb:hover,
+.panel input[type=range]::-webkit-slider-thumb:hover{
+  transform:scale(1.15);
+  box-shadow:0 3px 10px rgba(217,119,6,.55);
+}
+.setting input[type=range]::-moz-range-thumb,
+.panel input[type=range]::-moz-range-thumb{
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid #fff;
+  box-shadow:0 2px 6px rgba(217,119,6,.4);
+  cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+}
+.setting input[type=range]::-moz-range-thumb:hover,
+.panel input[type=range]::-moz-range-thumb:hover{
+  transform:scale(1.15);
+  box-shadow:0 3px 10px rgba(217,119,6,.55);
+}
+.setting input[type=range]::-moz-range-track,
+.panel input[type=range]::-moz-range-track{
+  height:6px;
+  background:var(--line);
+  border-radius:20px;
+}
+.setting input[type=range]::-moz-range-progress,
+.panel input[type=range]::-moz-range-progress{
+  height:6px;
+  background:var(--accent);
+  border-radius:20px;
+}
+
 .panel{margin-top:12px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
 .panel label{display:flex;justify-content:space-between;font-weight:600;font-size:.84rem;margin-bottom:8px}
 .panel .row{display:flex;gap:10px}
 .panel input[type=number],.panel select{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem}
 .panel input[type=number]:focus,.panel select:focus{border-color:var(--accent)}
-.panel input[type=range]{width:100%;accent-color:var(--accent)}
 .panel small{display:block;margin-top:8px;font-size:.72rem;color:var(--ink-soft)}
 
 .auto-hint{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(5,150,105,.08);color:#047857;font-size:.82rem;font-weight:500}
@@ -153,6 +215,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--accent-dark)}
 .btn-main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-dark)}
 .btn-main:disabled{opacity:.5;cursor:not-allowed}
+
+/* DOWNLOAD RESULT BOX */
+.download-box{display:none;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;padding:18px 20px;background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.3);border-radius:var(--radius);animation:rise .35s var(--ease-out) both}
+.download-box.active{display:flex}
+.download-info{display:flex;align-items:center;gap:12px;min-width:0}
+.download-info svg{width:26px;height:26px;color:var(--success);flex-shrink:0}
+.download-info h4{font-family:var(--serif);font-size:1rem;margin-bottom:2px}
+.download-info p{font-size:.8rem;color:var(--ink-soft);font-family:var(--sans)}
+.download-actions{display:flex;gap:10px;flex-wrap:wrap}
+.download-btn{display:inline-flex;align-items:center;gap:8px;background:var(--success);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:.9rem;box-shadow:0 3px 0 #047857;transition:transform .15s,box-shadow .15s}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #047857}
+.download-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #047857}
+.download-btn svg{width:16px;height:16px}
+.recreate-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);padding:12px 20px;border-radius:12px;font-weight:600;font-size:.88rem;border:1px solid var(--line);transition:border-color .15s,color .15s}
+.recreate-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
 
 /* IMAGE PREVIEW GRID */
 .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
@@ -233,6 +310,9 @@ a.box:hover .go{color:var(--accent)}
   .tool-card{padding:16px}
   .img-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
   .upload-box.compact{flex-direction:column;gap:8px}
+  .download-box{flex-direction:column;align-items:stretch}
+  .download-actions{width:100%}
+  .download-actions .download-btn,.download-actions .recreate-btn{flex:1;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -277,7 +357,6 @@ a.box:hover .go{color:var(--accent)}
     <div class="tool-card" style="text-align:left">
       <noscript><p style="padding:12px;color:var(--error)">JavaScript is required to create PDFs in your browser.</p></noscript>
 
-      <!-- UPLOAD BOX (always visible, compact after files added) -->
       <label class="upload-box" id="uploadBox" for="imgInput">
         <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
         <div>
@@ -288,7 +367,6 @@ a.box:hover .go{color:var(--accent)}
         <input class="sr-only" type="file" id="imgInput" multiple accept="image/*">
       </label>
 
-      <!-- TOOLBAR (count + clear) -->
       <div class="toolbar" id="toolbar" hidden>
         <div class="toolbar-info" id="toolbarInfo">0 images</div>
         <div class="toolbar-actions">
@@ -296,11 +374,9 @@ a.box:hover .go{color:var(--accent)}
         </div>
       </div>
 
-      <!-- PREVIEW GRID -->
       <div class="img-grid" id="imgGrid"></div>
       <div class="empty-hint" id="emptyState">No images yet. Drop or browse to get started.</div>
 
-      <!-- SETTINGS -->
       <div id="settingsWrap" hidden>
         <h3 class="step-title">Page setup <span>(customize the output PDF)</span></h3>
         <div class="settings">
@@ -395,6 +471,24 @@ a.box:hover .go{color:var(--accent)}
         <p class="auto-hint" id="autoHint">Tip: drag the image cards to reorder. Each page automatically gets a small “PDFBoon” watermark in the bottom-right corner. Everything is processed on your device.</p>
 
         <div class="action-bar"><button class="btn-main" id="createBtn" type="button">Create PDF</button></div>
+
+        <!-- DOWNLOAD RESULT BOX (appears after PDF is generated) -->
+        <div class="download-box" id="downloadBox" role="status" aria-live="polite">
+          <div class="download-info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            <div>
+              <h4>Your PDF is ready!</h4>
+              <p id="downloadMeta">—</p>
+            </div>
+          </div>
+          <div class="download-actions">
+            <a class="download-btn" id="downloadLink" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download PDF
+            </a>
+            <button type="button" class="recreate-btn" id="recreateBtn">Re-create</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -456,12 +550,11 @@ a.box:hover .go{color:var(--accent)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* ============================================================
-   PDFBoon — Image to PDF engine (v3)
-   - Multi-image with "Add more" always available
-   - Serial numbers + drag-to-reorder preview
-   - Automatic PDFBoon watermark (bottom-right, text + tiny logo)
-   - Optional user watermark (diagonal)
-   - Page size, orientation, fit, margin, quality, background, page numbers
+   PDFBoon — Image to PDF engine (v4)
+   - No auto-download: shows Download button box after creation
+   - Custom range slider with accent fill
+   - Multi-image + Add more, serial numbers + drag reorder
+   - Auto PDFBoon brand watermark (bottom-right)
    ============================================================ */
 (() => {
 'use strict';
@@ -511,6 +604,14 @@ let nextId = 1;
 let busy = false;
 let cancelled = false;
 let dragSrcId = null;
+let currentBlobUrl = null;
+
+/* ---------- SLIDER FILL HELPER ---------- */
+function updateSliderFill(el) {
+  const min = +el.min || 0, max = +el.max || 100, val = +el.value;
+  const pct = ((val - min) / (max - min)) * 100;
+  el.style.setProperty('--val', pct + '%');
+}
 
 /* ---------- FILE HANDLING ---------- */
 function readFileAsImage(file) {
@@ -544,6 +645,8 @@ async function addFiles(list) {
       });
     } catch (err) { console.warn('Skipped:', file.name, err); }
   }
+  // New images added → hide old download box until user re-creates
+  hideDownloadBox();
   render();
 }
 
@@ -552,15 +655,38 @@ function rotateItem(id) {
   const item = items.find((i) => i.id === id);
   if (!item) return;
   item.rotation = (item.rotation + 90) % 360;
+  hideDownloadBox();
   render();
 }
 function removeItem(id) {
   items = items.filter((i) => i.id !== id);
+  hideDownloadBox();
   render();
 }
 function clearAll() {
   items = [];
+  hideDownloadBox();
   render();
+}
+
+/* ---------- DOWNLOAD BOX ---------- */
+function hideDownloadBox() {
+  $('downloadBox').classList.remove('active');
+  if (currentBlobUrl) {
+    URL.revokeObjectURL(currentBlobUrl);
+    currentBlobUrl = null;
+  }
+}
+function showDownloadBox(blob, filename, pageCount) {
+  if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+  currentBlobUrl = URL.createObjectURL(blob);
+  const link = $('downloadLink');
+  link.href = currentBlobUrl;
+  link.download = filename;
+  $('downloadMeta').textContent = `${filename} · ${formatSize(blob.size)} · ${pageCount} page${pageCount > 1 ? 's' : ''}`;
+  $('downloadBox').classList.add('active');
+  // scroll into view smoothly
+  $('downloadBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 /* ---------- LAYOUT MATH ---------- */
@@ -645,7 +771,6 @@ function render() {
   $('settingsWrap').hidden = !has;
   $('createBtn').disabled = !has;
 
-  // Update upload box text when compact
   if (has) {
     $('uploadTitle').textContent = 'Add more images';
     $('browseLabel').textContent = '+ Add more';
@@ -707,6 +832,7 @@ function render() {
       const [moved] = items.splice(srcIdx, 1);
       items.splice(tgtIdx, 0, moved);
       dragSrcId = null;
+      hideDownloadBox();
       render();
     });
 
@@ -714,7 +840,7 @@ function render() {
   });
 }
 
-/* ---------- IMAGE ENCODE (JPEG re-encode with rotation + bg) ---------- */
+/* ---------- IMAGE ENCODE ---------- */
 function encodeImage(item, quality, bgColor) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -737,7 +863,7 @@ function encodeImage(item, quality, bgColor) {
   });
 }
 
-/* ---------- AUTOMATIC PDFBOON WATERMARK (bottom-right, text + tiny logo) ---------- */
+/* ---------- BRAND WATERMARK (bottom-right, logo + PDFBoon) ---------- */
 let logoDataURL = null;
 function loadLogoDataURL() {
   return new Promise((resolve) => {
@@ -745,7 +871,6 @@ function loadLogoDataURL() {
     img.crossOrigin = 'anonymous';
     img.onload = () => {
       try {
-        // Scale logo to a small size (e.g. 48px tall) for the watermark
         const h = 48;
         const w = Math.round(img.naturalWidth * (h / img.naturalHeight));
         const c = document.createElement('canvas');
@@ -761,11 +886,10 @@ function loadLogoDataURL() {
 }
 
 function drawBrandWatermark(doc, pageW, pageH) {
-  // Small brand mark in bottom-right corner: [logo] PDFBoon
-  const margin = 5; // mm from edges
-  const textSize = 7; // pt (small)
-  const logoH = 4.2; // mm
-  const gap = 1.2; // mm between logo and text
+  const margin = 5;
+  const textSize = 7;
+  const logoH = 4.2;
+  const gap = 1.2;
 
   doc.setFontSize(textSize);
   doc.setTextColor(150, 150, 150);
@@ -779,24 +903,10 @@ function drawBrandWatermark(doc, pageW, pageH) {
   let cursorX = x0;
   if (logoDataURL) {
     const logoW = logoH * logoDataURL.aspect;
-    // Place logo slightly above baseline
     doc.addImage(logoDataURL.dataURL, 'PNG', cursorX, y0 - logoH + 0.6, logoW, logoH, undefined, 'FAST');
     cursorX += logoW + gap;
   }
   doc.text(text, cursorX, y0 - 0.6);
-}
-
-/* ---------- USER WATERMARK (optional diagonal) ---------- */
-function drawUserWatermark(doc, pageW, pageH) {
-  const text = $('watermark') && $('watermark').value ? $('watermark').value.trim() : '';
-  if (!text) return;
-  const opacity = 0.25;
-  doc.saveGraphicsState();
-  doc.setGState(new doc.GState({ opacity }));
-  doc.setFontSize(Math.max(20, Math.min(pageW, pageH) * 0.16));
-  doc.setTextColor(120, 120, 120);
-  doc.text(text, pageW / 2, pageH / 2, { align: 'center', angle: 45 });
-  doc.restoreGraphicsState();
 }
 
 /* ---------- PAGE NUMBERS ---------- */
@@ -813,7 +923,7 @@ function drawPageNumber(doc, pageW, pageH, num, total) {
   else if (pos === 'top-center') doc.text(label, pageW / 2, m + 4, { align: 'center' });
 }
 
-/* ---------- MAIN: CREATE PDF ---------- */
+/* ---------- MAIN: CREATE PDF (no auto-download) ---------- */
 async function createPDF() {
   if (busy || !items.length) return;
   busy = true; cancelled = false;
@@ -822,11 +932,11 @@ async function createPDF() {
   const bgColor = $('bgColor').value === 'custom' ? $('bgColorCustom').value : $('bgColor').value;
   const total = items.length;
 
+  hideDownloadBox();
   showLoader('Creating PDF...', `Page 1 / ${total}`, 0);
   $('createBtn').disabled = true;
 
   try {
-    // Load logo once for brand watermark
     if (!logoDataURL) logoDataURL = await loadLogoDataURL();
 
     let doc = null;
@@ -850,11 +960,9 @@ async function createPDF() {
         doc.addPage([page.width, page.height], page.width > page.height ? 'l' : 'p');
       }
 
-      // Background
       doc.setFillColor(bgColor);
       doc.rect(0, 0, page.width, page.height, 'F');
 
-      // Image (with crop clip if needed)
       if (draw.crop) {
         doc.saveGraphicsState();
         doc.rect(draw.clipX, draw.clipY, draw.clipW, draw.clipH);
@@ -865,11 +973,7 @@ async function createPDF() {
         doc.addImage(jpeg, 'JPEG', draw.x, draw.y, draw.w, draw.h, undefined, 'FAST');
       }
 
-      // Watermarks
-      drawUserWatermark(doc, page.width, page.height);
       drawBrandWatermark(doc, page.width, page.height);
-
-      // Page number
       drawPageNumber(doc, page.width, page.height, i + 1, total);
     }
 
@@ -877,19 +981,12 @@ async function createPDF() {
     await tick();
 
     const blob = doc.output('blob');
-    const url = URL.createObjectURL(blob);
     const rawName = ($('fileName').value.trim() || 'converted-document').replace(/[\\/:*?"<>|]+/g, '_');
     const finalName = rawName.toLowerCase().endsWith('.pdf') ? rawName : rawName + '.pdf';
 
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = finalName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-
-    showToast(`PDF created · ${formatSize(blob.size)} · ${total} page${total > 1 ? 's' : ''}`);
+    // Show download box instead of auto-download
+    showDownloadBox(blob, finalName, total);
+    showToast(`PDF ready · ${formatSize(blob.size)} · click Download`);
   } catch (err) {
     if (err && err.message === 'Cancelled') showToast('Cancelled', true);
     else { console.error(err); showToast('Failed: ' + (err.message || 'error'), true); }
@@ -902,13 +999,15 @@ async function createPDF() {
 
 /* ---------- UI WIRING ---------- */
 $('createBtn').addEventListener('click', createPDF);
+$('recreateBtn').addEventListener('click', () => {
+  hideDownloadBox();
+  createPDF();
+});
 $('cancelBtn').addEventListener('click', () => { cancelled = true; $('cancelBtn').textContent = 'Cancelling…'; });
 window.addEventListener('beforeunload', (e) => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
 
-// Upload: clicking the label/box opens file picker; "Add more" also opens it
 uploadBox.addEventListener('click', (e) => {
   if (e.target.tagName === 'INPUT') return;
-  // The label's `for` already triggers input, so just prevent duplicate
   e.preventDefault();
   imgInput.click();
 });
@@ -928,18 +1027,27 @@ $('clearAllBtn').addEventListener('click', () => {
   if (items.length && confirm('Remove all images?')) clearAll();
 });
 
-// Settings interactions
 $('pageSize').addEventListener('change', () => {
   $('customSizePanel').hidden = $('pageSize').value !== 'custom';
+  hideDownloadBox();
 });
 $('margin').addEventListener('change', () => {
   $('customMarginPanel').hidden = $('margin').value !== 'custom';
+  hideDownloadBox();
 });
 $('quality').addEventListener('input', () => {
   $('qualityValue').textContent = $('quality').value + '%';
+  updateSliderFill($('quality'));
+  hideDownloadBox();
 });
 $('bgColor').addEventListener('change', () => {
   $('bgColorCustom').style.display = $('bgColor').value === 'custom' ? 'block' : 'none';
+  hideDownloadBox();
+});
+// Any setting change invalidates the previous download
+['orientation','fitMode','pageNumbers','customW','customH','customMargin','bgColorCustom','fileName'].forEach((id) => {
+  const el = $(id);
+  if (el) el.addEventListener('change', hideDownloadBox);
 });
 
 /* ---------- SITE UI ---------- */
@@ -956,6 +1064,8 @@ else {
   revealEls.forEach((e) => io.observe(e));
 }
 
+/* ---------- INIT ---------- */
+updateSliderFill($('quality'));
 render();
 })();
 </script>
