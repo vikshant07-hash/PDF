@@ -2,407 +2,390 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="images/logo.png">
-<meta name="description" content="Professional online PDF tools website to compress and manage PDFs easily.">
-<meta name="keywords" content="Pdfboon, PDF Tools, Compress PDF, Vikshant, Vikshant Kralta, Online PDF Tools">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Compress PDF Online Free — Reduce PDF Size to a Target | PDFBoon</title>
+<meta name="description" content="Compress PDF files online for free. Set a target size in KB or MB and shrink your PDF in your browser — private, no upload, no sign-up.">
+<meta name="keywords" content="compress pdf, reduce pdf size, pdf compressor online, compress pdf to 500kb, shrink pdf, pdfboon">
 <meta name="author" content="Vikshant Kralta">
-<meta name="robots" content="index, follow">
-<title>Compress PDF - PDFBoon</title>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pdfboon.com/compress.html">
+<meta name="theme-color" content="#0f2a4a">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="manifest" href="/manifest.json">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFBoon">
+<meta property="og:title" content="Compress PDF Online Free — PDFBoon">
+<meta property="og:description" content="Shrink your PDF to the exact size you need. 100% in your browser — files never leave your device.">
+<meta property="og:url" content="https://pdfboon.com/compress.html">
+<meta property="og:image" content="https://pdfboon.com/images/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compress PDF Online Free — PDFBoon">
+<meta name="twitter:description" content="Set a target size and compress your PDF privately in your browser.">
+<meta name="twitter:image" content="https://pdfboon.com/images/logo.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDFBoon Compress PDF","url":"https://pdfboon.com/compress.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Compress PDF files to a target size directly in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PDFBoon","url":"https://pdfboon.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pdfboon.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://pdfboon.com/tools.html"},{"@type":"ListItem","position":3,"name":"Compress PDF","item":"https://pdfboon.com/compress.html"}]}
+</script>
 <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#0b1f3a; --ink-soft:#4a6182; --paper:#eef3fb; --paper-raised:#ffffff;
-  --stamp:#2563eb; --stamp-dark:#1d4ed8; --teal:#0891b2;
-  --success:#10b981; --success-dark:#0e9c6f; --warn:#d97706; --error:#dc2626; --line:#dbe4f0;
-  --shadow-sm:0 2px 8px rgba(11,31,58,0.06);
-  --shadow:0 10px 30px rgba(11,31,58,0.10);
-  --shadow-lg:0 20px 50px rgba(11,31,58,0.15);
-  --serif:'Fraunces',serif; --sans:'Inter',sans-serif;
-  --radius:18px; --radius-lg:26px;
+  --ink:#0b1f38;--ink-soft:#4a5e78;--paper:#faf8f5;--card:#fff;--line:#e8e2d9;
+  --brand:#0f2a4a;--brand-2:#1b4b8a;--accent:#d97706;--accent-dark:#b45309;--success:#059669;--error:#dc2626;
+  --radius:16px;
+  --shadow:0 1px 3px rgba(11,31,56,.06),0 8px 24px rgba(11,31,56,.06);
+  --shadow-hover:0 16px 40px rgba(11,31,56,.14);
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.22,1,.36,1);
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  font-family:var(--sans);
-  background:
-    radial-gradient(circle at 8% -5%, rgba(37,99,235,0.14), transparent 45%),
-    radial-gradient(circle at 92% 10%, rgba(8,145,178,0.10), transparent 45%),
-    radial-gradient(circle at 50% 100%, rgba(37,99,235,0.06), transparent 50%),
-    var(--paper);
-  color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
-}
-a{text-decoration:none;color:inherit;}
-.container{max-width:1100px;margin:auto;padding:20px;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+ul{list-style:none}
+a,a:hover{text-decoration:none;color:inherit}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+*{-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(217,119,6,.25)}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-/* NAVBAR */
-.navbar{position:sticky;top:0;z-index:100;background:rgba(238,243,251,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-.nav-container{max-width:1180px;margin-inline:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:nowrap;}
-.logo-wrapper{display:flex;align-items:center;gap:12px;min-width:0;}
-.logo-box{width:44px;height:44px;min-width:44px;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);flex-shrink:0;}
-.logo-image{width:100%;height:100%;object-fit:cover;}
-.logo-title{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--ink);line-height:1.2;white-space:nowrap;}
-.logo-subtitle{font-size:0.75rem;color:var(--ink-soft);white-space:nowrap;}
-.nav-links{display:flex;align-items:center;gap:26px;}
-.nav-link{position:relative;font-size:0.94rem;font-weight:500;color:var(--ink-soft);padding:6px 2px;transition:color .2s ease;white-space:nowrap;}
-.nav-link::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--stamp);transition:width .25s ease;border-radius:2px;}
-.nav-link:hover{color:var(--ink);}
-.nav-link:hover::after{width:100%;}
-.current-tool-pill{display:flex;align-items:center;gap:8px;background:rgba(37,99,235,0.10);color:var(--stamp-dark);padding:7px 14px;border-radius:100px;font-size:0.85rem;font-weight:700;white-space:nowrap;border:1px solid rgba(37,99,235,0.18);}
-.current-tool-pill i{font-size:0.75rem;}
-.nav-tools-btn{display:flex;align-items:center;gap:8px;background:var(--stamp);color:#fff !important;padding:10px 18px;border-radius:12px;font-size:0.9rem;font-weight:600;border:none;cursor:pointer;box-shadow:0 4px 0 var(--stamp-dark);transition:transform .15s ease,box-shadow .15s ease;white-space:nowrap;font-family:var(--sans);}
-.nav-tools-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--stamp-dark);}
-.nav-tools-btn:active{transform:translateY(1px);box-shadow:0 2px 0 var(--stamp-dark);}
-.nav-tools-btn .dropdown-arrow{font-size:0.68rem;transition:transform .2s ease;}
-.nav-item.open .nav-tools-btn .dropdown-arrow{transform:rotate(180deg);}
-.mobile-menu{display:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;color:var(--ink);font-size:1.1rem;flex-shrink:0;border:none;background:none;cursor:pointer;}
-.mobile-menu:hover{background:rgba(37,99,235,0.08);}
-@media (max-width:920px){
-  .nav-links{position:fixed;inset:70px 0 auto 0;flex-direction:column;align-items:flex-start;background:var(--paper-raised);padding:20px 24px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-130%);opacity:0;transition:transform .3s ease,opacity .3s ease;}
-  .nav-links.active{transform:translateY(0);opacity:1;}
-  .mobile-menu{display:flex;}
-  .logo-subtitle{display:none;}
-  .nav-tools-btn{width:100%;justify-content:space-between;}
-  .current-tool-pill{width:100%;justify-content:center;}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 4px 20px rgba(11,31,56,.08);background:rgba(250,248,245,.97)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1200px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-img{width:38px;height:38px;border-radius:10px;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 12px rgba(15,42,74,.15);transition:transform .3s var(--ease)}
+.logo-img:hover{transform:rotate(-6deg) scale(1.08)}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.1}
+.brand-sub{font-size:.65rem;color:var(--ink-soft)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--ink-soft);position:relative;transition:color .15s}
+.nav-links a:not(.nav-cta)::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width .25s var(--ease-out)}
+.nav-links a:not(.nav-cta):hover,.nav-links a[aria-current]{color:var(--brand)}
+.nav-links a:not(.nav-cta):hover::after,.nav-links a[aria-current]::after{width:100%}
+.nav-links a.nav-cta{background:var(--accent);color:#fff;padding:8px 18px;border-radius:10px;font-weight:600;box-shadow:0 2px 0 var(--accent-dark);transition:transform .15s,box-shadow .15s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--accent-dark)}
+.nav-burger{display:none;width:40px;height:40px;border-radius:8px;align-items:center;justify-content:center}
+.nav-burger:hover{background:rgba(15,42,74,.06)}
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--card);padding:12px 20px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .25s var(--ease-out),opacity .25s}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.nav-cta{text-align:center;margin-top:8px;border:none}
+  .nav-burger{display:flex}.brand-sub{display:none}
 }
 
-/* DROPDOWN */
-.nav-item{position:relative;}
-.dropdown-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:250px;background:var(--paper-raised);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:10px;display:none;flex-direction:column;gap:4px;z-index:999;}
-.nav-item.open .dropdown-menu{display:flex;}
-.dropdown-category{font-size:0.68rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px 4px;}
-.dropdown-link{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-size:0.88rem;font-weight:500;color:var(--ink-soft);transition:background .15s ease,color .15s ease;white-space:nowrap;}
-.dropdown-link i{width:16px;text-align:center;color:var(--stamp);font-size:0.85rem;}
-.dropdown-link:hover{background:rgba(37,99,235,0.08);color:var(--ink);}
-.dropdown-link.view-all{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--stamp);}
-.dropdown-link.view-all i{color:var(--stamp);}
-@media (max-width:920px){
-  .nav-item{width:100%;}
-  .dropdown-menu{position:static;transform:none;min-width:0;width:100%;box-shadow:none;border:none;background:rgba(37,99,235,0.04);margin-top:10px;padding:6px;}
-}
+/* BREADCRUMB + HERO */
+.crumbs{border-bottom:1px solid var(--line);background:var(--card)}
+.crumbs ol{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:11px 20px;font-size:.8rem;color:var(--ink-soft);list-style:none}
+.crumbs li+li::before{content:'/';margin-right:8px;color:var(--line)}
+.crumbs a:hover{color:var(--accent)}
+.crumbs [aria-current]{color:var(--brand);font-weight:600}
+.hero{padding:48px 0 8px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(15,42,74,.06),transparent 70%);pointer-events:none}
+.hero .container{position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:6px 16px;border-radius:100px;font-size:.75rem;font-weight:600;color:var(--brand);box-shadow:var(--shadow);margin-bottom:18px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(5,150,105,.15);animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{50%{box-shadow:0 0 0 6px rgba(5,150,105,.05)}}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;max-width:780px;margin:0 auto 14px;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:1.02rem;color:var(--ink-soft);max-width:620px;margin:0 auto}
 
-/* BREADCRUMB */
-.breadcrumb-bar{background:var(--paper-raised);border-bottom:1px solid var(--line);}
-.breadcrumb-inner{max-width:1180px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:10px;font-size:0.85rem;color:var(--ink-soft);}
-.breadcrumb-inner a{display:flex;align-items:center;gap:6px;color:var(--ink-soft);transition:color .2s ease;}
-.breadcrumb-inner a:hover{color:var(--stamp);}
-.breadcrumb-inner i.fa-chevron-right{font-size:0.65rem;color:var(--line);}
-.breadcrumb-current{display:flex;align-items:center;gap:6px;color:var(--stamp-dark);font-weight:700;}
+/* TOOL */
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-hover);padding:26px;margin:28px auto 0;max-width:960px}
+.upload-box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;padding:28px 20px;border:2px dashed #c9bfae;border-radius:var(--radius);background:linear-gradient(135deg,rgba(15,42,74,.02),rgba(217,119,6,.04));cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.upload-box:hover,.upload-box.active,.upload-box:focus-within{border-color:var(--accent);background:rgba(217,119,6,.06);transform:translateY(-2px)}
+.upload-box.compact{min-height:120px;padding:18px}
+.upload-icon{width:64px;margin-bottom:12px;color:var(--brand);transition:transform .3s var(--ease)}
+.upload-box:hover .upload-icon{transform:scale(1.08) translateY(-3px)}
+.upload-box.compact .upload-icon{width:40px;margin-bottom:8px}
+.upload-box h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:4px}
+.upload-box p{color:var(--ink-soft);font-size:.9rem}
+.browse-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--brand);color:#fff;padding:11px 24px;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 3px 0 #061a30;transition:transform .15s,box-shadow .15s}
+.upload-box:hover .browse-btn{transform:translateY(-2px);box-shadow:0 5px 0 #061a30}
+.upload-box.compact .browse-btn{margin-top:8px;padding:8px 18px}
 
-/* HERO */
-.hero{text-align:center;padding:40px 20px 16px;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.16);color:var(--stamp-dark);padding:7px 16px;border-radius:100px;font-size:0.8rem;font-weight:600;margin-bottom:16px;animation:floatIn .6s ease both;}
-.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 4px rgba(16,185,129,0.18);animation:pulse 2s ease-in-out infinite;}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(16,185,129,0.18);}50%{box-shadow:0 0 0 8px rgba(16,185,129,0.05);}}
-@keyframes floatIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
-.title{font-family:var(--serif);font-size:clamp(30px,5vw,46px);font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-0.02em;line-height:1.1;animation:floatIn .6s .1s ease both;}
-.title .accent{background:linear-gradient(135deg,var(--stamp),var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.subtitle{font-size:clamp(14px,2vw,17px);color:var(--ink-soft);max-width:600px;margin:0 auto;line-height:1.6;animation:floatIn .6s .2s ease both;}
+.toolbar{display:none;justify-content:flex-end;margin-top:14px}
+.toolbar:not([hidden]){display:flex}
+.files{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.files:empty{display:none}
+.file-card{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s;animation:rise .35s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.file-card:hover{border-color:var(--brand-2);box-shadow:var(--shadow-hover)}
+.file-card.processing{border-color:var(--accent);box-shadow:0 0 0 3px rgba(217,119,6,.15)}
+.file-card.done{border-color:rgba(5,150,105,.4)}
+.preview{position:relative;width:66px;height:88px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.preview canvas{width:100%;height:100%;object-fit:contain}
+.pdf-badge{position:absolute;top:4px;left:4px;background:var(--accent);color:#fff;font-size:.55rem;font-weight:700;padding:1px 5px;border-radius:5px}
+.file-info{flex:1;min-width:190px}
+.file-name{font-weight:600;font-size:.92rem;margin-bottom:5px;word-break:break-word}
+.file-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:var(--ink-soft);margin-bottom:5px}
+.file-meta i{font-style:normal}
+.final-size{font-size:.8rem;color:var(--ink-soft);font-weight:500;margin-bottom:8px;min-height:1.2em}
+.final-size.good{color:var(--success);font-weight:700}
+.final-size.warn{color:var(--accent-dark);font-weight:700}
+.final-size.error{color:var(--error);font-weight:700}
+.progress{height:6px;background:var(--line);border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--accent));border-radius:20px;transition:width .35s ease}
+.rename{width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:.85rem;color:var(--ink)}
+.rename:focus{border-color:var(--accent)}
+.file-card .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;font-weight:600;font-size:.85rem;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.compress-btn{background:var(--brand);color:#fff;box-shadow:0 3px 0 #061a30}
+.compress-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #061a30}
+.compress-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #061a30}
+.download-btn{background:var(--success);color:#fff;box-shadow:0 3px 0 #047857}
+.download-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #047857}
+.remove-btn{color:var(--ink-soft);padding:9px;box-shadow:none}
+.remove-btn:hover{background:rgba(220,38,38,.08);color:var(--error)}
+.btn-all{background:var(--accent);color:#fff;padding:10px 20px;border-radius:11px;font-weight:600;font-size:.85rem;box-shadow:0 3px 0 var(--accent-dark)}
+.btn-all:hover{transform:translateY(-2px)}
 
-/* TOOL CARD */
-.tool-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:28px;margin-top:28px;position:relative;overflow:hidden;animation:floatIn .6s .3s ease both;}
-.tool-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--stamp),var(--teal),var(--stamp));background-size:200% 100%;animation:shimmer 3s linear infinite;}
-@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.settings{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.setting{padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;transition:border-color .2s}
+.setting:focus-within{border-color:var(--accent)}
+.setting label{display:block;font-weight:600;font-size:.82rem;margin-bottom:7px}
+.setting input,.setting select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem;appearance:none;-webkit-appearance:none}
+.setting select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5e78' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
+.setting small{display:block;margin-top:7px;font-size:.72rem;color:var(--ink-soft);line-height:1.5}
 
-/* UPLOAD */
-.upload-box{background:linear-gradient(135deg,rgba(37,99,235,0.03),rgba(8,145,178,0.03));border:2px dashed var(--stamp);border-radius:var(--radius);min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;transition:all .3s cubic-bezier(0.4,0,0.2,1);padding:28px 20px;position:relative;overflow:hidden;}
-.upload-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(37,99,235,0.10),transparent 70%);opacity:0;transition:opacity .3s ease;}
-.upload-box:hover::before,.upload-box.active::before{opacity:1;}
-.upload-box:hover,.upload-box.active{background:linear-gradient(135deg,rgba(37,99,235,0.08),rgba(8,145,178,0.08));border-color:var(--stamp-dark);transform:translateY(-2px);box-shadow:var(--shadow);}
-.upload-box.compact{min-height:120px;padding:20px;}
-.upload-box.compact .upload-icon{width:48px;margin-bottom:10px;}
-.upload-box.compact h2{font-size:18px;}
-.upload-box.compact .browse-btn{margin-top:10px;padding:9px 18px;font-size:0.85rem;}
-.upload-icon{width:80px;margin-bottom:14px;position:relative;z-index:1;transition:transform .3s ease;}
-.upload-box:hover .upload-icon{transform:scale(1.06) translateY(-4px);}
-.upload-icon svg{width:100%;height:auto;filter:drop-shadow(0 8px 20px rgba(37,99,235,0.30));}
-.upload-box h2{font-family:var(--serif);font-size:clamp(18px,3vw,24px);font-weight:600;color:var(--ink);margin-bottom:6px;position:relative;z-index:1;}
-.upload-box p{color:var(--ink-soft);font-size:0.9rem;position:relative;z-index:1;}
-.upload-box .browse-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--stamp);color:#fff;padding:11px 22px;border-radius:12px;font-weight:600;font-size:0.9rem;box-shadow:0 4px 0 var(--stamp-dark);transition:transform .15s ease,box-shadow .15s ease;position:relative;z-index:1;}
-.upload-box:hover .browse-btn{transform:translateY(-2px);box-shadow:0 6px 0 var(--stamp-dark);}
-input[type=file]{display:none;}
+[hidden]{display:none!important}
+#settingsWrap{margin-top:22px}
+.step-title{font-family:var(--serif);font-size:1.05rem;margin-bottom:12px}
+.step-title span{font-family:var(--sans);font-size:.75rem;font-weight:500;color:var(--ink-soft)}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px 16px;background:var(--paper);border:2px solid var(--line);border-radius:14px;transition:border-color .2s,background .2s,transform .2s}
+.mode strong{font-size:.92rem}
+.mode span{font-size:.78rem;color:var(--ink-soft);font-weight:400}
+.mode:hover{border-color:var(--brand-2);transform:translateY(-2px)}
+.mode.on{border-color:var(--accent);background:rgba(217,119,6,.07)}
+.panel{margin-top:12px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.panel label{display:flex;justify-content:space-between;font-weight:600;font-size:.84rem;margin-bottom:8px}
+.panel .row{display:flex;gap:10px}
+.panel input[type=number],.panel select{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem}
+.panel input[type=number]:focus,.panel select:focus{border-color:var(--accent)}
+.panel select{flex:0 0 90px;cursor:pointer}
+.panel input[type=range]{width:100%;accent-color:var(--accent)}
+.range-scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--ink-soft)}
+.panel small{display:block;margin-top:8px;font-size:.72rem;color:var(--ink-soft)}
+.auto-hint{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(5,150,105,.08);color:#047857;font-size:.82rem;font-weight:500}
+.action-bar{display:flex;justify-content:center;margin-top:20px}
+.btn-main{background:var(--accent);color:#fff;padding:14px 38px;border-radius:13px;font-weight:700;font-size:1rem;box-shadow:0 4px 0 var(--accent-dark);transition:transform .15s,box-shadow .15s}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--accent-dark)}
+.btn-main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-dark)}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.recompress-btn{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.recompress-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+@media(max-width:768px){.result-actions{width:100%}.result-actions .btn{flex:1}}
 
-/* SETTINGS */
-.settings{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
-.card{background:var(--paper-raised);border:1px solid var(--line);padding:16px 18px;border-radius:var(--radius);box-shadow:var(--shadow-sm);transition:border-color .2s ease,box-shadow .2s ease;}
-.card:focus-within{border-color:var(--stamp);box-shadow:0 0 0 4px rgba(37,99,235,0.12),var(--shadow-sm);}
-.card label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600;color:var(--ink);font-size:0.85rem;}
-.card label i{color:var(--stamp);font-size:0.8rem;}
-.card small{display:block;margin-top:8px;color:var(--ink-soft);font-size:0.74rem;line-height:1.5;}
-.card input,.card select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:0.92rem;font-family:var(--sans);transition:border-color .2s ease,box-shadow .2s ease;appearance:none;-webkit-appearance:none;}
-.card select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a6182' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer;}
-.card input:focus,.card select:focus{outline:none;border-color:var(--stamp);box-shadow:0 0 0 3px rgba(37,99,235,0.15);}
+/* SECTIONS */
+.section{padding:52px 0}
+.section-head{text-align:center;max-width:620px;margin:0 auto 32px}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.section-head h2{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;letter-spacing:-.01em}
+.section-head p{color:var(--ink-soft);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.box:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand-2)}
+.num{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px;transition:background .3s}
+.box:hover .num{background:var(--accent)}
+.box h3{font-family:var(--serif);font-size:1.02rem;margin-bottom:6px}
+.box p{font-size:.85rem;color:var(--ink-soft)}
+a.box .go{display:inline-block;margin-top:10px;font-size:.82rem;font-weight:600;color:var(--brand-2)}
+a.box:hover .go{color:var(--accent)}
 
-/* FILES */
-.files{margin-top:20px;display:flex;flex-direction:column;gap:14px;}
-.files:empty{display:none;}
-.file-card{background:var(--paper-raised);border:1px solid var(--line);padding:18px;border-radius:var(--radius);display:flex;flex-wrap:wrap;gap:16px;align-items:center;box-shadow:var(--shadow-sm);transition:box-shadow .2s ease,border-color .2s ease;position:relative;animation:floatIn .35s ease both;}
-.file-card:hover{box-shadow:var(--shadow);border-color:rgba(37,99,235,0.25);}
-.file-card.processing{border-color:var(--stamp);box-shadow:0 0 0 3px rgba(37,99,235,0.12),var(--shadow);}
-.file-card.done{border-color:rgba(16,185,129,0.35);}
-.preview{width:70px;height:92px;background:linear-gradient(135deg,#f8fafc,#eef3fb);border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;}
-.preview canvas{width:100%;height:100%;object-fit:contain;}
-.preview .pdf-badge{position:absolute;top:4px;left:4px;background:var(--stamp);color:#fff;font-size:0.55rem;font-weight:700;padding:1px 5px;border-radius:5px;letter-spacing:0.04em;}
-.file-info{flex:1;min-width:180px;}
-.file-name{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:6px;word-break:break-word;line-height:1.35;}
-.file-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-soft);margin-bottom:6px;}
-.file-meta span{display:inline-flex;align-items:center;gap:5px;}
-.file-meta i{font-size:0.7rem;color:var(--stamp);opacity:0.8;}
-.final-size{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;font-weight:500;}
-.final-size.good{color:var(--success-dark);font-weight:700;}
-.final-size.warn{color:var(--warn);font-weight:700;}
-.final-size.error{color:var(--error);font-weight:700;}
-.progress{width:100%;height:6px;background:var(--line);border-radius:20px;overflow:hidden;position:relative;}
-.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--teal));transition:width .35s ease;border-radius:20px;position:relative;}
-.progress-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:progressShine 1.5s linear infinite;}
-@keyframes progressShine{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
-.rename{padding:10px 12px;width:180px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:0.85rem;font-family:var(--sans);transition:border-color .2s ease,box-shadow .2s ease;}
-.rename:focus{outline:none;border-color:var(--stamp);box-shadow:0 0 0 3px rgba(37,99,235,0.15);}
-.btn{padding:11px 18px;border:none;border-radius:12px;font-weight:600;font-size:0.85rem;cursor:pointer;font-family:var(--sans);transition:transform .18s ease,box-shadow .18s ease,background .18s ease;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
-.compress-btn{background:var(--stamp);color:#fff;box-shadow:0 4px 0 var(--stamp-dark);}
-.compress-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--stamp-dark);}
-.compress-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--stamp-dark);}
-.compress-btn:disabled{opacity:0.6;cursor:not-allowed;}
-.download-btn{background:var(--success);color:#fff;text-decoration:none;display:none;box-shadow:0 4px 0 var(--success-dark);}
-.download-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--success-dark);}
-.download-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--success-dark);}
-.remove-btn{background:transparent;color:var(--ink-soft);padding:9px;border-radius:9px;box-shadow:none;font-size:0.85rem;}
-.remove-btn:hover{background:rgba(220,38,38,0.08);color:var(--error);}
 
-/* FULL-PAGE LOADER */
-.page-blur-overlay{position:fixed;inset:0;background:rgba(238,243,251,0.55);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;z-index:9999;animation:fadeIn .3s ease;padding:20px;}
-.page-blur-overlay.active{display:flex;}
-@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
-.spinner{width:80px;height:80px;position:relative;}
-.spinner svg{width:100%;height:100%;animation:rotate 1.4s linear infinite;}
-.spinner .track{fill:none;stroke:rgba(37,99,235,0.18);stroke-width:5;}
-.spinner .arc{fill:none;stroke:url(#spinnerGradient);stroke-width:5;stroke-linecap:round;stroke-dasharray:90 150;animation:dash 1.4s ease-in-out infinite;}
-@keyframes rotate{100%{transform:rotate(360deg);}}
-@keyframes dash{0%{stroke-dasharray:1 150;stroke-dashoffset:0;}50%{stroke-dasharray:90 150;stroke-dashoffset:-35;}100%{stroke-dasharray:90 150;stroke-dashoffset:-124;}}
-.loader-box{background:var(--paper-raised);border:1px solid var(--line);border-radius:22px;padding:28px 36px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;max-width:340px;animation:popIn .35s cubic-bezier(0.4,0,0.2,1);}
-@keyframes popIn{from{opacity:0;transform:scale(0.92);}to{opacity:1;transform:scale(1);}}
-.loader-text{font-size:1rem;font-weight:700;color:var(--ink);}
-.loader-subtext{font-size:0.82rem;color:var(--ink-soft);line-height:1.5;max-width:260px;}
-.loader-progress{width:100%;height:6px;background:var(--line);border-radius:20px;overflow:hidden;margin-top:4px;}
-.loader-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--stamp),var(--teal));transition:width .35s ease;border-radius:20px;}
-
-/* TOAST */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:13px;font-size:0.88rem;font-weight:500;box-shadow:var(--shadow-lg);z-index:10000;display:flex;align-items:center;gap:10px;opacity:0;transition:transform .35s cubic-bezier(0.4,0,0.2,1),opacity .35s ease;max-width:90vw;}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
-.toast i{color:var(--success);}
-.toast.error i{color:#f87171;}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-  .tool-card{padding:18px;}
-  .file-card{flex-direction:column;align-items:stretch;}
-  .preview{width:100%;height:140px;}
-  .rename{width:100%;}
-  .file-card .btn{justify-content:center;}
-  .settings{grid-template-columns:1fr;}
-  .hero{padding:28px 16px 10px;}
-  .loader-box{padding:24px 28px;}
-}
-@media(max-width:480px){
-  .container{padding:14px;}
-  .tool-card{padding:14px;}
-  .upload-box{padding:20px 14px;min-height:190px;}
-  .upload-icon{width:60px;}
-  .spinner{width:64px;height:64px;}
-}
+.cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:20px;padding:44px 24px;text-align:center;color:#fff}
+.cta h2{font-family:var(--serif);font-size:clamp(1.4rem,3.2vw,2rem);margin-bottom:8px}
+.cta p{opacity:.85;margin-bottom:18px}
+.cta a{display:inline-block;background:#fff;color:var(--brand);padding:12px 26px;border-radius:12px;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.15);transition:transform .15s}
+.cta a:hover{transform:translateY(-2px)}
 
 /* FOOTER */
-.footer{background:var(--ink);color:#dfe6f2;margin-top:50px;padding:36px 20px;}
-.footer-simple{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.12);}
-.footer-brand{display:flex;align-items:center;gap:12px;}
-.footer-brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;}
-.footer-title{font-family:var(--serif);font-weight:700;font-size:1.05rem;color:#fff;}
-.footer-subtitle{font-size:0.76rem;color:#9fb0cc;}
-.footer-simple-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-.footer-simple-links a{font-size:0.88rem;color:#c8d2e6;transition:color .2s ease;}
-.footer-simple-links a:hover{color:#fff;}
-.footer-social{display:flex;gap:10px;}
-.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
-.footer-social a:hover{background:var(--stamp);border-color:var(--stamp);transform:translateY(-3px);}
-.footer-bottom{max-width:1180px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-.copyright{font-size:0.78rem;color:#8494b5;line-height:1.6;}
-@media(max-width:600px){
-  .footer-simple{flex-direction:column;text-align:center;justify-content:center;}
-  .footer-bottom{flex-direction:column;text-align:center;justify-content:center;}
+.footer{background:linear-gradient(135deg,#0b1f38,#0f2a4a 50%,#1b3b6b);color:#c7d2e0;padding:44px 0 20px;margin-top:24px;border-top:3px solid var(--brand-2)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:24px}}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.footer-brand h3{font-family:var(--serif);font-size:1.05rem;color:#fff}
+.footer-brand p{font-size:.65rem;color:#8a9bb5}
+.footer-text{font-size:.84rem;color:#8a9bb5;max-width:36ch;line-height:1.7}
+.footer h4{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8a9bb5;margin-bottom:10px}
+.footer-links{display:flex;flex-direction:column;gap:7px}
+.footer-links a{font-size:.84rem;width:fit-content;transition:color .15s,transform .15s}
+.footer-links a:hover{color:#fff;transform:translateX(3px)}
+.copyright{font-size:.72rem;color:#6b7d96;padding-top:16px;margin-top:16px;text-align:center}
+
+/* LOADER + TOAST */
+.page-blur-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(250,248,245,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.page-blur-overlay.active{display:flex}
+.loader-box{width:min(340px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 32px;box-shadow:var(--shadow-hover);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.spinner{width:64px;height:64px}
+.spinner svg{width:100%;height:100%;animation:rot 1.4s linear infinite}
+.spinner .track{fill:none;stroke:rgba(15,42,74,.12);stroke-width:5}
+.spinner .arc{fill:none;stroke:url(#spinnerGradient);stroke-width:5;stroke-linecap:round;stroke-dasharray:90 150}
+@keyframes rot{to{transform:rotate(360deg)}}
+.loader-text{font-family:var(--serif);font-weight:700;font-size:1.05rem}
+.loader-subtext{font-size:.82rem;color:var(--ink-soft)}
+.loader-progress{width:100%;height:6px;background:var(--line);border-radius:20px;overflow:hidden}
+.loader-progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--accent));transition:width .35s ease}
+.cancel-btn{font-size:.82rem;font-weight:600;color:var(--ink-soft);padding:8px 18px;border:1px solid var(--line);border-radius:10px}
+.cancel-btn:hover{color:var(--error);border-color:var(--error)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:13px;font-size:.88rem;font-weight:500;box-shadow:var(--shadow-hover);z-index:10000;opacity:0;transition:transform .35s var(--ease-out),opacity .35s;max-width:90vw}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.error{background:#7f1d1d}
+
+@media(max-width:768px){
+  .tool-card{padding:16px}
+  .file-card{flex-direction:column;align-items:stretch}
+  .preview{width:100%;height:130px}
+  .rename{width:100%}
+  .file-card .btn{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="nav-container">
-    <div class="logo-wrapper">
-      <div class="logo-box"><img src="images/logo.png" class="logo-image" alt="PDFBoon logo"></div>
-      <div>
-        <h2 class="logo-title">PDFBoon</h2>
-        <p class="logo-subtitle">Fast PDF Toolkit</p>
-      </div>
-    </div>
-
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="PDFBoon Home">
+      <img src="images/logo.png" alt="PDFBoon logo" class="logo-img" width="38" height="38">
+      <div><div class="brand-name">PDFBoon</div><div class="brand-sub">Fast PDF Toolkit</div></div>
+    </a>
     <div class="nav-links" id="navLinks">
-      <a href="index.html" class="nav-link">Home</a>
-      <div class="current-tool-pill">🟢<i class="fa-solid fa-file-zipper"></i> Compress PDF</div>
-      <div class="nav-item" id="toolsDropdown">
-        <button class="nav-tools-btn" id="toolsToggle" type="button">
-          <i class="fa-solid fa-grip"></i> Tools
-          <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
-        </button>
-        <div class="dropdown-menu">
-          <div class="dropdown-category">Other Frequently used</div>
-          <a href="merge.html" class="dropdown-link"><i class="fa-solid fa-object-group"></i> Merge PDF</a>
-          <a href="split.html" class="dropdown-link"><i class="fa-solid fa-scissors"></i> Split PDF</a>
-          <a href="lock.html" class="dropdown-link"><i class="fa-solid fa-lock"></i> Protect PDF</a>
-          <a href="tools.html" class="dropdown-link view-all"><i class="fa-solid fa-grip"></i> View All Tools</a>
-        </div>
-      </div>
-      <a href="about.html" class="nav-link">About</a>
-      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="compress.html" aria-current="page">Compress PDF</a>
+      <a href="tools.html" class="nav-cta">Explore All Tools</a>
     </div>
-
-    <button class="mobile-menu" id="mobileMenuBtn" type="button" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </nav>
 
-<!-- BREADCRUMB -->
-<div class="breadcrumb-bar">
-  <div class="breadcrumb-inner">
-    <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="tools.html"><i class="fa-solid fa-tools"></i> Tools</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <span class="breadcrumb-current"><i class="fa-solid fa-file-zipper"></i> Compress PDF</span>
-  </div>
-</div>
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="tools.html">Tools</a></li>
+    <li aria-current="page">Compress PDF</li>
+  </ol>
+</nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-badge"><span class="dot"></span> 100% Browser Based · Your files never leave your device</div>
-  <h1 class="title">Smart PDF <span class="accent">Compressor</span></h1>
-  <p class="subtitle">Quality-safe compression — lossless cleanup first, then smart image optimization. Text, links &amp; fonts stay intact.</p>
-</div>
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> 100% Browser-based · Files never leave your device</div>
+    <h1>Compress PDF to <span>Your Target Size</span></h1>
+    <p>Choose a target size or a quality level — or skip it and let PDFBoon keep the best quality while making your file smaller. Text and links stay intact.</p>
 
-<!-- MAIN -->
-<div class="container">
-  <div class="tool-card">
+    <div class="tool-card" style="text-align:left">
+      <noscript><p style="padding:12px;color:var(--error)">JavaScript is required to compress PDFs in your browser.</p></noscript>
+      <label class="upload-box" id="uploadBox" for="pdfInput">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>
+        <h2>Drag &amp; drop your PDFs here</h2>
+        <p>or click to browse your files</p>
+        <span class="browse-btn">Browse Files</span>
+        <input class="sr-only" type="file" id="pdfInput" multiple accept="application/pdf,.pdf">
+      </label>
 
-    <label class="upload-box" id="uploadBox" for="pdfInput">
-      <div class="upload-icon">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M14 6C14 3.79086 15.7909 2 18 2H38L50 14V58C50 60.2091 48.2091 62 46 62H18C15.7909 62 14 60.2091 14 58V6Z" fill="#2563eb"/>
-          <path d="M38 2L50 14H40C38.8954 14 38 13.1046 38 12V2Z" fill="#1d4ed8"/>
-          <rect x="20" y="30" width="24" height="3" rx="1.5" fill="#ffffff"/>
-          <rect x="20" y="38" width="24" height="3" rx="1.5" fill="#ffffff"/>
-          <rect x="20" y="46" width="15" height="3" rx="1.5" fill="#ffffff"/>
-          <circle cx="46" cy="46" r="15" fill="#0891b2"/>
-          <path d="M40 46L45 51L53 41" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <h2>Drag &amp; Drop PDF Files</h2>
-      <p>or click below to browse</p>
-      <span class="browse-btn"><i class="fa-solid fa-folder-open"></i> Browse Files</span>
-      <input type="file" id="pdfInput" multiple accept="application/pdf,.pdf">
-    </label>
+      <div class="files" id="files" aria-live="polite"></div>
 
-    <div class="files" id="files"></div>
+      <div id="settingsWrap" hidden>
+        <h3 class="step-title">Compression method <span>(optional)</span></h3>
+        <div class="mode-grid" role="radiogroup" aria-label="Compression method">
+          <button type="button" class="mode" id="modeTarget" role="radio" aria-checked="false"><strong>By target size</strong><span>Get the file under a size you choose</span></button>
+          <button type="button" class="mode" id="modeQuality" role="radio" aria-checked="false"><strong>By quality</strong><span>Pick a quality percentage</span></button>
+        </div>
+        <div class="panel" id="panelTarget" hidden>
+          <label for="targetSize">Target size</label>
+          <div class="row"><input type="number" id="targetSize" min="1" placeholder="e.g. 500"><select id="sizeUnit" aria-label="Unit"><option value="kb">KB</option><option value="mb">MB</option></select></div>
+          <small>Leave empty to use automatic compression.</small>
+        </div>
+        <div class="panel" id="panelQuality" hidden>
+          <label for="qualityRange">Quality <b id="qualityValue">Not set</b></label>
+          <input type="range" id="qualityRange" min="10" max="95" step="5" value="70">
+          <div class="range-scale"><span>Smaller file</span><span>Better quality</span></div>
+          <small>Move the slider to choose. Untouched = automatic compression.</small>
+        </div>
+        <p class="auto-hint" id="autoHint">Nothing selected — PDFBoon automatically keeps the best possible quality while still making the file smaller.</p>
+      </div>
 
-    <div class="settings">
-      <div class="card">
-        <label><i class="fa-solid fa-bullseye"></i> Target Size</label>
-        <input type="number" id="targetSize" value="500" min="1">
-      </div>
-      <div class="card">
-        <label><i class="fa-solid fa-ruler"></i> Unit</label>
-        <select id="sizeUnit">
-          <option value="kb">KB</option>
-          <option value="mb">MB</option>
-        </select>
-      </div>
-      <div class="card">
-        <label><i class="fa-solid fa-sliders"></i> Quality Mode</label>
-        <select id="qualityMode">
-          <option value="balanced">Balanced</option>
-          <option value="high" selected>High Quality (Recommended)</option>
-          <option value="low">Low Quality</option>
-        </select>
-        <small>Lossless cleanup pehle hota hai, phir images compress hoti hain — text &amp; links safe rehte hain.</small>
-      </div>
-      <div class="card">
-        <label><i class="fa-solid fa-file-image"></i> Full-page mode</label>
-        <select id="allowRaster">
-          <option value="yes">Allow if needed</option>
-          <option value="no">Never (keep text)</option>
-        </select>
-        <small>Sirf tab chalta hai jab images compress karke bhi target na mile. Isme text selectable nahi rehta.</small>
-      </div>
+      <div class="action-bar"><button class="btn-main" id="compressBtn" type="button" hidden>Compress PDF</button></div>
     </div>
-
   </div>
-</div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><div class="eyebrow">How It Works</div><h2>Three Simple Steps</h2></div>
+    <div class="grid">
+      <div class="box reveal"><div class="num">1</div><h3>Add your PDF</h3><p>Drop one or many files. Nothing is uploaded — everything runs in your browser.</p></div>
+      <div class="box reveal"><div class="num">2</div><h3>Choose settings (optional)</h3><p>Compress by target size or by quality %. Skip it and auto mode decides for you.</p></div>
+      <div class="box reveal"><div class="num">3</div><h3>Download</h3><p>Get the smaller PDF and see exactly how much space you saved.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal"><div class="eyebrow">More Tools</div><h2>Keep Working With Your PDF</h2></div>
+    <div class="grid">
+      <a class="box reveal" href="merge.html"><h3>Merge PDF</h3><p>Combine several PDFs into one file.</p><span class="go">Open tool →</span></a>
+      <a class="box reveal" href="split.html"><h3>Split PDF</h3><p>Extract pages or split by range.</p><span class="go">Open tool →</span></a>
+      <a class="box reveal" href="lock.html"><h3>Protect PDF</h3><p>Add a password to your document.</p><span class="go">Open tool →</span></a>
+      <a class="box reveal" href="create.html"><h3>Image to PDF</h3><p>Turn JPG and PNG images into a PDF.</p><span class="go">Open tool →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container"><div class="cta reveal"><h2>Need another PDF tool?</h2><p>Merge, split, protect and more — all free, all private.</p><a href="tools.html">Explore All Tools</a></div></div>
+</section>
+</main>
 
 <footer class="footer">
-  <div class="footer-simple">
-    <div class="footer-brand">
-      <img src="images/logo.png" alt="PDFBoon">
+  <div class="container">
+    <div class="footer-grid">
       <div>
-        <h2 class="footer-title">PDFBoon</h2>
-        <p class="footer-subtitle">Fast PDF Toolkit</p>
+        <div class="footer-brand"><img src="images/logo.png" alt="PDFBoon logo" class="logo-img" width="36" height="36"><div><h3>PDFBoon</h3><p>Fast PDF Toolkit</p></div></div>
+        <p class="footer-text">Fast, secure and modern PDF tools that work directly in your browser. No uploads, no accounts, no limits.</p>
       </div>
+      <div><h4>Quick Links</h4><div class="footer-links"><a href="compress.html">Compress PDF</a><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="tools.html">All Tools</a></div></div>
+      <div><h4>Company</h4><div class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
     </div>
-    <div class="footer-simple-links">
-      <a href="index.html">Home</a>
-      <a href="tools.html">All Tools</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <div class="footer-social">
-      <a href="not.html" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-      <a href="not.html" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="not.html" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p class="copyright">© 2026 PDFBoon. All Rights Reserved.</p>
+    <p class="copyright">© 2026 PDFBoon. All rights reserved. Built by Vikshant Kralta.</p>
   </div>
 </footer>
 
-<!-- FULL PAGE BLUR LOADER -->
-<div class="page-blur-overlay" id="pageOverlay">
+<div class="page-blur-overlay" id="pageOverlay" role="alertdialog" aria-live="assertive" aria-label="Compressing">
   <div class="loader-box">
-    <div class="spinner">
-      <svg viewBox="0 0 60 60">
-        <defs>
-          <linearGradient id="spinnerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2563eb"/>
-            <stop offset="100%" stop-color="#0891b2"/>
-          </linearGradient>
-        </defs>
-        <circle class="track" cx="30" cy="30" r="24"/>
-        <circle class="arc" cx="30" cy="30" r="24"/>
-      </svg>
-    </div>
+    <div class="spinner"><svg viewBox="0 0 60 60"><defs><linearGradient id="spinnerGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1b4b8a"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><circle class="track" cx="30" cy="30" r="24"/><circle class="arc" cx="30" cy="30" r="24"/></svg></div>
     <div class="loader-text" id="globalLoaderText">Compressing...</div>
-    <div class="loader-subtext" id="globalLoaderSub">Please wait, processing your PDF</div>
+    <div class="loader-subtext" id="globalLoaderSub">Please wait</div>
     <div class="loader-progress"><div class="loader-progress-bar" id="globalLoaderProgress"></div></div>
+    <button class="cancel-btn" id="cancelBtn" type="button">Cancel</button>
   </div>
 </div>
+<div class="toast" id="toast" role="status"><span id="toastText">Done</span></div>
 
-<!-- TOAST -->
-<div class="toast" id="toast">
-  <i class="fa-solid fa-circle-check"></i>
-  <span id="toastText">Done</span>
-</div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 /* ============================================================
    PDFBoon — Compress PDF engine (v2)
@@ -414,20 +397,6 @@ input[type=file]{display:none;}
 
 const $ = (id) => document.getElementById(id);
 const tick = () => new Promise((r) => setTimeout(r, 0));
-
-/* ---------- NAVBAR ---------- */
-$('mobileMenuBtn').addEventListener('click', () => $('navLinks').classList.toggle('active'));
-const toolsDropdown = $('toolsDropdown');
-$('toolsToggle').addEventListener('click', (e) => {
-  e.preventDefault(); e.stopPropagation();
-  toolsDropdown.classList.toggle('open');
-});
-document.addEventListener('click', (e) => {
-  if (!toolsDropdown.contains(e.target)) toolsDropdown.classList.remove('open');
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') toolsDropdown.classList.remove('open');
-});
 
 /* ---------- LIBS ---------- */
 pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -445,6 +414,7 @@ const overlay = $('pageOverlay');
 let items = [];
 let nextId = 1;
 let busy = false;
+let cancelled = false;
 
 /* ---------- HELPERS ---------- */
 function getTargetBytes() {
@@ -461,7 +431,6 @@ function showToast(msg, isError = false) {
   const t = $('toast');
   $('toastText').textContent = msg;
   t.classList.toggle('error', isError);
-  t.querySelector('i').className = isError ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
   t.classList.add('show');
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
@@ -479,10 +448,12 @@ function showLoader(text, sub, pct) {
 }
 function hideLoader() {
   overlay.classList.remove('active');
+  const cb = $('cancelBtn'); if (cb) cb.textContent = 'Cancel';
   document.body.style.overflow = '';
   $('globalLoaderProgress').style.width = '0%';
 }
 async function progress(item, pct, sub) {
+  if (cancelled) throw new Error('Cancelled');
   item.bar.style.width = pct + '%';
   showLoader('Compressing...', sub, pct);
   await tick(); // let the browser paint
@@ -497,9 +468,11 @@ function setStatus(item, text, cls) {
    ============================================================ */
 function addFiles(list) {
   const pdfs = [...list].filter((f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
-  if (!pdfs.length) { showToast('Sirf PDF files allowed hain', true); return; }
+  if (!pdfs.length) { showToast('Only PDF files are allowed', true); return; }
+  if (pdfs.some((f) => f.size > 150 * 1048576)) showToast('Large file — processing may take a while', true);
   pdfs.forEach(addItem);
   uploadBox.classList.add('compact');
+  syncToolbar();
 }
 
 function addItem(file) {
@@ -511,24 +484,22 @@ function addItem(file) {
     <div class="preview"><span class="pdf-badge">PDF</span><canvas></canvas></div>
     <div class="file-info">
       <div class="file-name">${escapeHtml(file.name)}</div>
-      <div class="file-meta">
-        <span><i class="fa-solid fa-file"></i> Original: ${formatSize(file.size)}</span>
-        <span><i class="fa-solid fa-bullseye"></i> Target: <span class="target-value">${formatSize(getTargetBytes())}</span></span>
-      </div>
+      <div class="file-meta"><span>Original size: <b>${formatSize(file.size)}</b></span></div>
       <div class="final-size">Ready to compress</div>
       <div class="progress"><div class="progress-bar"></div></div>
     </div>
-    <input type="text" class="rename" value="${escapeHtml(file.name.replace(/\.pdf$/i, ''))}-compressed">
-    <button class="btn compress-btn"><i class="fa-solid fa-bolt"></i> <span>Compress</span></button>
-    <a class="btn download-btn"><i class="fa-solid fa-download"></i> Download</a>
-    <button class="btn remove-btn" title="Remove"><i class="fa-solid fa-xmark"></i></button>`;
+    <div class="result-actions" hidden>
+      <a class="btn download-btn"><span class="dl-label">Download</span></a>
+      <button type="button" class="btn recompress-btn">Re-compress</button>
+    </div>
+    <button type="button" class="btn remove-btn" title="Remove" aria-label="Remove file">✕</button>`;
   const item = {
-    id, file, card, url: null, done: false,
+    id, file, card, url: null, done: false, finished: false,
     bar: card.querySelector('.progress-bar'),
     status: card.querySelector('.final-size'),
-    rename: card.querySelector('.rename'),
-    btn: card.querySelector('.compress-btn'),
+    actions: card.querySelector('.result-actions'),
     dl: card.querySelector('.download-btn'),
+    dlLabel: card.querySelector('.dl-label'),
   };
   items.push(item);
   filesBox.appendChild(card);
@@ -543,22 +514,16 @@ const itemFromEvent = (e) => {
 filesBox.addEventListener('click', (e) => {
   const item = itemFromEvent(e);
   if (!item) return;
-  if (e.target.closest('.compress-btn')) return compress(item);
+  if (e.target.closest('.recompress-btn')) { cancelled = false; compress(item); return; }
   if (e.target.closest('.remove-btn')) {
     if (busy) return;
     if (item.url) URL.revokeObjectURL(item.url);
     item.card.remove();
     items = items.filter((i) => i !== item);
     if (!items.length) uploadBox.classList.remove('compact');
+    syncToolbar();
   }
 });
-filesBox.addEventListener('input', (e) => {
-  if (!e.target.classList.contains('rename')) return;
-  const item = itemFromEvent(e);
-  if (item && item.done) item.dl.download = safeName(item.rename.value);
-});
-
-const safeName = (n) => ((n || 'compressed').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'compressed') + '.pdf';
 
 async function generatePreview(file, canvas) {
   let pdf;
@@ -604,8 +569,17 @@ function colorComps(cs) {
 
 function collectImages(doc) {
   const out = [];
-  for (const [, obj] of doc.context.enumerateIndirectObjects()) {
+  const entries = doc.context.enumerateIndirectObjects();
+  // images used as another image's soft mask must stay DeviceGray + lossless
+  const masks = new Set();
+  for (const [, o] of entries) {
+    if (!(o instanceof PDFRawStream)) continue;
+    const sm = o.dict.get(N('SMask'));
+    if (sm) masks.add(String(sm));
+  }
+  for (const [ref, obj] of entries) {
     if (!(obj instanceof PDFRawStream)) continue;
+    if (masks.has(String(ref))) continue;
     const d = obj.dict;
     if (d.lookup(N('Subtype')) !== N('Image')) continue;
     if (String(d.lookup(N('ImageMask'))) === 'true') continue;
@@ -752,7 +726,7 @@ async function runLevel(cands, q, maxSide, onStep) {
     while (i < cands.length) {
       const c = cands[i++];
       await applyLevel(c, q, maxSide);
-      onStep(++done, cands.length);
+      await onStep(++done, cands.length);
     }
   };
   await Promise.all([worker(), worker(), worker()]);
@@ -790,24 +764,35 @@ async function rasterize(pdf, scale, q, target, isLast, onPage) {
 /* ============================================================
    MAIN
    ============================================================ */
+const LEVELS_AUTO = [[.88, 0], [.82, 3000], [.76, 2400], [.70, 2000]];
+
+function qualityLevel(pct) {
+  const side = pct >= 90 ? 0 : pct >= 80 ? 3000 : pct >= 70 ? 2400 : pct >= 60 ? 1800 : pct >= 50 ? 1400 : pct >= 40 ? 1100 : pct >= 30 ? 850 : pct >= 20 ? 650 : 500;
+  return [Math.min(0.95, Math.max(0.1, pct / 100)), side];
+}
+
+// nothing chosen (or value missing) => automatic: best quality that still shrinks the file
+function readSettings() {
+  if (mode === 'target') { const t = getTargetBytes(); if (t > 0) return { kind: 'target', target: t }; }
+  if (mode === 'quality' && qTouched) return { kind: 'quality', pct: +$('qualityRange').value };
+  return { kind: 'auto' };
+}
+
 async function compress(item) {
   if (busy) return;
-  const target = getTargetBytes();
-  if (target <= 0) { setStatus(item, '⚠️ Valid target size daalo.', 'error'); return; }
-  if (item.file.size <= target) { setStatus(item, '⚠️ Target original se bada hai — chhota target set karo.', 'error'); return; }
-
+  const st = readSettings();
+  if (st.kind === 'target' && item.file.size <= st.target) {
+    setStatus(item, '⚠️ Target is larger than the original — choose a smaller target.', 'error');
+    return;
+  }
   busy = true;
-  item.btn.style.display = 'none';
-  item.dl.style.display = 'none';
+  item.actions.hidden = true;
   item.card.classList.add('processing');
   item.card.classList.remove('done');
   setStatus(item, 'Compressing...', '');
   rawCacheBytes = 0;
 
-  const mode = $('qualityMode').value;
-  const ladder = LADDERS[mode] || LADDERS.balanced;
-  const allowRaster = ($('allowRaster') ? $('allowRaster').value : 'yes') !== 'no';
-
+  const ladder = st.kind === 'target' ? LADDERS.high : st.kind === 'quality' ? [qualityLevel(st.pct)] : LEVELS_AUTO;
   let orig, best, bestKind = 'orig', pdfjsDoc = null;
   const consider = (bytes, kind) => { if (bytes.length < best.length) { best = bytes; bestKind = kind; } };
 
@@ -815,18 +800,19 @@ async function compress(item) {
     await progress(item, 5, 'Step 1/3 · Lossless cleanup');
     orig = new Uint8Array(await item.file.arrayBuffer());
     best = orig;
+    // size we aim for: exact target | 25% smaller in auto mode | quality mode always applies its level
+    const aim = st.kind === 'target' ? st.target : st.kind === 'auto' ? orig.length * 0.75 : Infinity;
 
     /* ---- Step 1: lossless ---- */
     const doc = await PDFDocument.load(orig, { ignoreEncryption: true, updateMetadata: false });
-    if (doc.isEncrypted) throw new Error('PDF password-protected hai — pehle unlock karo');
-    doc.setTitle(''); doc.setAuthor(''); doc.setSubject(''); doc.setKeywords([]);
+    if (doc.isEncrypted) throw new Error('This PDF is password-protected — unlock it first');
     doc.setProducer('PDFBoon'); doc.setCreator('PDFBoon');
     const base = await doc.save(SAVE_OPTS);
     consider(base, 'lossless');
     await progress(item, 18, 'Step 1/3 · Lossless cleanup done');
 
-    /* ---- Step 2: image recompression (single load, size is estimated per level) ---- */
-    if (best.length > target) {
+    /* ---- Step 2: images ---- */
+    if (st.kind === 'quality' || best.length > aim) {
       const cands = collectImages(doc);
       if (cands.length) {
         const origImgTotal = cands.reduce((s, c) => s + c.orig.length, 0);
@@ -835,63 +821,72 @@ async function compress(item) {
           const lo = 20 + (li / ladder.length) * 50, span = 50 / ladder.length;
           await runLevel(cands, q, maxSide, (d, t) =>
             progress(item, Math.round(lo + (d / t) * span),
-              `Step 2/3 · Optimizing images (level ${li + 1}/${ladder.length}, ${d}/${t})`));
+              `Step 2/3 · Optimizing images (${li + 1}/${ladder.length}, ${d}/${t})`));
           const cur = cands.reduce((s, c) => s + c.cur, 0);
           if (li >= 1 && cur >= origImgTotal * 0.999) break; // nothing is shrinking
           const est = base.length - origImgTotal + cur;
           const last = li === ladder.length - 1;
-          if (est <= target * 1.05 || last) {
+          if (est <= aim * 1.05 || last) {
             consider(await doc.save(SAVE_OPTS), 'images');
-            if (best.length <= target) break;
+            if (best.length <= aim) break;
           }
         }
       }
     }
 
-    /* ---- Step 3: full page fallback ---- */
-    let rasterTried = false;
-    if (best.length > target && allowRaster) {
-      rasterTried = true;
+    /* ---- Step 3: full-page fallback (target mode only, last resort) ---- */
+    if (st.kind === 'target' && best.length > st.target) {
       pdfjsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(orig) }).promise;
       for (let ri = 0; ri < RASTER.length; ri++) {
         const [scale, q] = RASTER[ri];
         const lo = 72 + (ri / RASTER.length) * 25;
-        const out = await rasterize(pdfjsDoc, scale, q, target, ri === RASTER.length - 1, (i, n) =>
+        const out = await rasterize(pdfjsDoc, scale, q, st.target, ri === RASTER.length - 1, (i, n) =>
           progress(item, Math.round(lo + (i / n) * (25 / RASTER.length)),
-            `Step 3/3 · Full page mode (${ri + 1}/${RASTER.length}) · page ${i}/${n}`));
-        if (out && out.length <= target) { best = out; bestKind = 'raster'; break; }
+            `Step 3/3 · Full-page mode (${ri + 1}/${RASTER.length}) · page ${i}/${n}`));
+        if (out && out.length <= st.target) { best = out; bestKind = 'raster'; break; }
       }
     }
 
     /* ---- Result ---- */
-    const ok = best.length <= target;
+    item.finished = true;
     if (bestKind === 'orig') {
-      setStatus(item, '⚠️ Is PDF ko aur compress nahi kiya ja sakta (already optimized).', 'warn');
-      showToast('Is PDF mein aur compression possible nahi', true);
+      item.done = false;
       item.bar.style.width = '0%';
+      item.dl.hidden = true;
+      item.actions.hidden = false;
+      setStatus(item, '⚠️ This PDF cannot be reduced further — it is already well optimized.', 'warn');
+      showToast('This PDF cannot be compressed further', true);
     } else {
-      const note = { lossless: 'lossless — 0 quality loss', images: 'text & links safe', raster: 'full page — text selectable nahi rahega' }[bestKind];
-      if (ok) {
-        setStatus(item, `${bestKind === 'raster' ? '⚠️' : '✅'} Compressed: ${formatSize(best.length)} (${note})`, bestKind === 'raster' ? 'warn' : 'good');
-        showToast(bestKind === 'raster' ? 'Target achieved with full page compression' : 'Compression complete!', bestKind === 'raster');
+      const saved = Math.round((1 - best.length / orig.length) * 100);
+      const note = { lossless: 'lossless — no quality loss', images: 'text & links preserved', raster: 'full-page mode — text is no longer selectable' }[bestKind];
+      const summary = `${formatSize(orig.length)} → ${formatSize(best.length)} (−${saved}%) · ${note}`;
+      if (st.kind === 'target' && best.length > st.target) {
+        setStatus(item, `⚠️ Target not reached. ${summary}`, 'warn');
+        showToast('Target size not reached', true);
+      } else if (bestKind === 'raster') {
+        setStatus(item, `⚠️ ${summary}`, 'warn');
+        showToast('Target reached using full-page mode', true);
       } else {
-        const hint = allowRaster ? '' : ' — Full-page mode ON karo to aur chhota ho sakta hai';
-        setStatus(item, `⚠️ Target achieve nahi hua. Best: ${formatSize(best.length)} (${note})${hint}`, 'warn');
-        showToast('Target size achieve nahi hua', true);
+        setStatus(item, `✅ ${summary}`, 'good');
+        showToast('Compression complete!');
       }
       finish(item, best);
     }
   } catch (err) {
-    console.error(err);
-    setStatus(item, '❌ Error: ' + (err.message || 'Unknown error'), 'error');
     item.bar.style.width = '0%';
-    showToast('Compression failed: ' + (err.message || 'error'), true);
+    if (err && err.message === 'Cancelled') setStatus(item, 'Cancelled', 'warn');
+    else {
+      console.error(err);
+      setStatus(item, '❌ Error: ' + (err.message || 'Unknown error'), 'error');
+      showToast('Compression failed: ' + (err.message || 'error'), true);
+    }
+    if (item.done) item.actions.hidden = false; // keep the previous result usable
   } finally {
     if (pdfjsDoc) pdfjsDoc.destroy();
-    item.btn.style.display = 'inline-flex';
     item.card.classList.remove('processing');
     hideLoader();
     busy = false;
+    syncToolbar();
   }
 }
 
@@ -901,9 +896,10 @@ function finish(item, bytes) {
   item.done = true;
   item.bar.style.width = '100%';
   item.dl.href = item.url;
-  item.dl.download = safeName(item.rename.value);
-  item.dl.style.display = 'inline-flex';
-  item.btn.querySelector('span').textContent = 'Re-compress';
+  item.dl.download = item.file.name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '_') + '-compressed.pdf';
+  item.dlLabel.textContent = 'Download · ' + formatSize(bytes.length);
+  item.dl.hidden = false;
+  item.actions.hidden = false;
   item.card.classList.add('done');
 }
 
@@ -921,9 +917,54 @@ uploadBox.addEventListener('drop', (e) => {
 // stop the browser from opening a PDF dropped outside the box
 ['dragover', 'drop'].forEach((ev) => window.addEventListener(ev, (e) => { if (!uploadBox.contains(e.target)) e.preventDefault(); }));
 
-$('targetSize').addEventListener('input', updateTargetLabels);
-$('sizeUnit').addEventListener('change', updateTargetLabels);
+let mode = null, qTouched = false;
+function setMode(m) {
+  mode = mode === m ? null : m; // click again to go back to automatic
+  [['target', 'modeTarget', 'panelTarget'], ['quality', 'modeQuality', 'panelQuality']].forEach(([k, b, pn]) => {
+    const on = mode === k;
+    $(b).classList.toggle('on', on);
+    $(b).setAttribute('aria-checked', on);
+    $(pn).hidden = !on;
+  });
+  $('autoHint').hidden = mode !== null;
+}
+$('modeTarget').addEventListener('click', () => setMode('target'));
+$('modeQuality').addEventListener('click', () => setMode('quality'));
+$('qualityRange').addEventListener('input', () => {
+  qTouched = true;
+  $('qualityValue').textContent = $('qualityRange').value + '%';
+});
+
+/* ---------- queue / cancel / safety ---------- */
+function syncToolbar() {
+  const has = items.length > 0;
+  $('settingsWrap').hidden = !has;
+  $('compressBtn').hidden = !has || items.every((i) => i.finished);
+  $('compressBtn').textContent = items.length > 1 ? 'Compress all files' : 'Compress PDF';
+}
+$('compressBtn').addEventListener('click', async () => {
+  if (busy) return;
+  cancelled = false;
+  for (const it of [...items]) { if (cancelled) break; if (!it.finished) await compress(it); }
+});
+$('cancelBtn').addEventListener('click', () => { cancelled = true; $('cancelBtn').textContent = 'Cancelling…'; });
+window.addEventListener('beforeunload', (e) => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- site UI ---------- */
+const navEl = $('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 8), { passive: true });
+$('navBurger').addEventListener('click', () => {
+  const open = $('navLinks').classList.toggle('open');
+  $('navBurger').setAttribute('aria-expanded', open);
+});
+const revealEls = document.querySelectorAll('.reveal');
+if (!('IntersectionObserver' in window)) revealEls.forEach((e) => e.classList.add('in'));
+else {
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach((e) => io.observe(e));
+}
 })();
+
 
 </script>
 </body>
