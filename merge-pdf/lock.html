@@ -247,7 +247,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .error-msg{margin-top:16px;padding:12px 16px;border-radius:12px;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);color:var(--error);font-size:.86rem;font-weight:600;display:none;text-align:center}
 .error-msg.show{display:block}
 
-/* DOWNLOAD RESULT BOX (DUAL) */
+/* DUAL DOWNLOAD BOX */
 .download-box{display:none;margin-top:20px;padding:20px;background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.3);border-radius:var(--radius);animation:rise .35s var(--ease-out) both}
 .download-box.active{display:block}
 .download-box h4{font-family:var(--serif);font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
@@ -261,9 +261,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .download-item.owner .download-item-icon{background:rgba(217,119,6,.15);color:var(--accent-dark)}
 .download-item.user .download-item-icon{background:rgba(5,150,105,.15);color:var(--success)}
 .download-item-icon svg{width:20px;height:20px}
-.download-item h5{font-family:var(--serif);font-size:.95rem;margin-bottom:2px}
+.download-item h5{font-family:var(--serif);font-size:.95rem;margin-bottom:2px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .download-item .meta{font-size:.74rem;color:var(--ink-soft);line-height:1.5}
-.download-item .badge{display:inline-block;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:100px;text-transform:uppercase;letter-spacing:.04em;margin-left:6px}
+.download-item .badge{display:inline-block;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:100px;text-transform:uppercase;letter-spacing:.04em}
 .download-item.owner .badge{background:rgba(217,119,6,.15);color:var(--accent-dark)}
 .download-item.user .badge{background:rgba(5,150,105,.15);color:var(--success)}
 .download-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:700;font-size:.85rem;transition:transform .15s,box-shadow .15s;text-decoration:none}
@@ -272,7 +272,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .download-item.user .download-btn{background:var(--success);color:#fff;box-shadow:0 3px 0 #047857}
 .download-item.user .download-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #047857}
 .download-btn svg{width:15px;height:15px}
-
 @media(max-width:640px){.download-grid{grid-template-columns:1fr}}
 
 /* SECTIONS */
@@ -673,9 +672,12 @@ a.box:hover .go{color:var(--accent)}
 <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.7.4/dist/pdf-lib.min.js"></script>
 <script>
 /* ============================================================
-   PDFBoon — Protect PDF engine (v5)
-   Dual PDF: Owner PDF (original, full access) +
-   User PDF (hardened + auto print watermark if printing OFF)
+   PDFBoon — Protect PDF engine (v6)
+   Fixed:
+   - addPrintWatermark: use StandardFonts.Helvetica (not embedStandardFont)
+   - hardenPdf: removed page.cleanup() crash, better error handling
+   - encrypt: ownerPassword always different when enforce
+   - Dual PDF: Owner (original) + User (hardened/watermark)
    ============================================================ */
 (() => {
 'use strict';
@@ -1058,34 +1060,37 @@ function buildPermissions(enforce) {
   };
 }
 
-/* ---------- ADD WATERMARK TO PDF (print block) ---------- */
-function addPrintWatermark(doc) {
-  const { rgb, degrees } = PDFLib;
+/* ---------- ADD WATERMARK (FIXED: StandardFonts.Helvetica) ---------- */
+async function addPrintWatermark(doc) {
+  const { StandardFonts, rgb, degrees } = PDFLib;
+  const font = await doc.embedFont(StandardFonts.HelveticaBold);
   const pages = doc.getPages();
-  const font = doc.embedStandardFont ? null : null; // use built-in Helvetica
   pages.forEach((page) => {
     const { width, height } = page.getSize();
-    // Big diagonal watermark
+    const size1 = Math.min(width, height) * 0.17;
+    const size2 = Math.min(width, height) * 0.085;
     page.drawText('DO NOT PRINT', {
-      x: width * 0.5 - width * 0.35,
-      y: height * 0.5,
-      size: Math.min(width, height) * 0.18,
-      color: rgb(0.85, 0.1, 0.1),
+      x: width * 0.5 - size1 * 1.9,
+      y: height * 0.5 - size1 * 0.2,
+      size: size1,
+      font,
+      color: rgb(0.86, 0.15, 0.15),
       opacity: 0.35,
       rotate: degrees(35),
     });
     page.drawText('PROTECTED — PDFBoon', {
-      x: width * 0.5 - width * 0.32,
-      y: height * 0.5 - height * 0.12,
-      size: Math.min(width, height) * 0.09,
-      color: rgb(0.85, 0.1, 0.1),
+      x: width * 0.5 - size2 * 2.0,
+      y: height * 0.5 - height * 0.10,
+      size: size2,
+      font,
+      color: rgb(0.86, 0.15, 0.15),
       opacity: 0.30,
       rotate: degrees(35),
     });
   });
 }
 
-/* ---------- HARDEN PDF (image-based) ---------- */
+/* ---------- HARDEN PDF (FIXED: no page.cleanup, better errors) ---------- */
 async function hardenPdf(originalBytes, watermark) {
   const pdfjsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(originalBytes) }).promise;
   const out = await PDFLib.PDFDocument.create();
@@ -1108,13 +1113,12 @@ async function hardenPdf(originalBytes, watermark) {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     await page.render({ canvasContext: ctx, viewport: vp }).promise;
 
-    // If watermark needed, draw on canvas (so it's baked into image)
     if (watermark) {
       const w = canvas.width, h = canvas.height;
       ctx.save();
       ctx.translate(w / 2, h / 2);
       ctx.rotate(-Math.PI / 5);
-      ctx.fillStyle = 'rgba(220, 38, 38, 0.30)';
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.32)';
       ctx.font = `bold ${Math.floor(Math.min(w, h) * 0.16)}px Arial, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -1124,10 +1128,11 @@ async function hardenPdf(originalBytes, watermark) {
       ctx.restore();
     }
 
-    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.75));
+    const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.78));
+    if (!blob) throw new Error('Canvas toBlob failed');
     const bytes = new Uint8Array(await blob.arrayBuffer());
     canvas.width = 0;
-    page.cleanup();
+    canvas.height = 0;
 
     const img = await out.embedJpg(bytes);
     out.addPage([base.width, base.height]).drawImage(img, { x: 0, y: 0, width: base.width, height: base.height });
@@ -1137,7 +1142,7 @@ async function hardenPdf(originalBytes, watermark) {
 
 /* ---------- ENCRYPT PDF ---------- */
 async function encryptPdf(bytes, userPwd, ownerPwd, perms) {
-  const doc = await PDFLib.PDFDocument.load(bytes);
+  const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: false });
   doc.encrypt({
     userPassword: userPwd,
     ownerPassword: ownerPwd,
@@ -1178,7 +1183,7 @@ $('lockBtn').addEventListener('click', async () => {
     // --- OWNER PDF: original, no watermark, full access ---
     showLoader('Protecting PDF...', 'Building owner PDF (original, full access)', 15);
     await tick();
-    const ownerPerms = buildPermissions(false); // full access
+    const ownerPerms = buildPermissions(false);
     const ownerBytes = await encryptPdf(currentPdfBytes, ownerPwd || userPwd, ownerEffective, ownerPerms);
 
     // --- USER PDF: hardened + watermark + restricted ---
@@ -1189,12 +1194,13 @@ $('lockBtn').addEventListener('click', async () => {
     if (hardened) {
       userSourceBytes = await hardenPdf(currentPdfBytes, printingOff);
     } else if (printingOff) {
-      // Not hardened, but printing OFF → add visible watermark layer
       const tmpDoc = await PDFLib.PDFDocument.load(currentPdfBytes);
-      addPrintWatermark(tmpDoc);
+      await addPrintWatermark(tmpDoc);
       userSourceBytes = await tmpDoc.save();
     }
 
+    showLoader('Protecting PDF...', 'Encrypting user PDF', 85);
+    await tick();
     const userPerms = buildPermissions(enforce);
     const userBytes = await encryptPdf(userSourceBytes, userPwd, ownerEffective, userPerms);
 
@@ -1205,7 +1211,8 @@ $('lockBtn').addEventListener('click', async () => {
     const userBlob = new Blob([userBytes], { type: 'application/pdf' });
 
     const baseName = ($('renameInput').value.trim() || currentFile.name.replace(/\.pdf$/i, '')).replace(/[\\/:*?"<>|]+/g, '_');
-    const pageCount = (await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise).numPages;
+    const docInfo = await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise;
+    const pageCount = docInfo.numPages;
 
     showDownloadBox(ownerBlob, userBlob, baseName, pageCount);
     showToast(`Both PDFs ready · Owner ${formatSize(ownerBlob.size)} · User ${formatSize(userBlob.size)}`);
