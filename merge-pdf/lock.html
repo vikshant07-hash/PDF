@@ -534,7 +534,7 @@ a.box:hover .go{color:var(--accent)}
               </div>
               <div>
                 <div class="hardened-title">Hardened mode <span class="tag">All platforms</span></div>
-                <div class="hardened-subtitle">Convert pages to images — text copy blocked everywhere</div>
+                <div class="hardened-subtitle">Pages become images — text copy blocked everywhere (auto-applied when copying/editing is blocked)</div>
               </div>
             </div>
             <label class="owner-switch" aria-label="Enable hardened mode">
@@ -543,7 +543,7 @@ a.box:hover .go{color:var(--accent)}
             </label>
           </div>
           <div class="hardened-body show" id="hardenedBody">
-            <p><strong>Hardened mode</strong> converts every page of the <strong>user PDF</strong> to a JPEG image. This makes text impossible to copy on <strong>every platform</strong> — Chrome, Drive, Adobe, mobile.</p>
+            <p><strong>Hardened mode</strong> converts every page of the <strong>user PDF</strong> to a JPEG image. This makes text impossible to copy on <strong>every platform</strong> — Chrome, Drive, Adobe, mobile. It is applied <strong>only when Copying or Editing is blocked</strong>; if both are allowed there is nothing to protect, so the original pages are kept.</p>
             <ul>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><strong>Text copy:</strong> 100% blocked (text is gone, it's an image)</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><strong>Editing:</strong> impossible (image can't be edited)</li>
@@ -623,7 +623,7 @@ a.box:hover .go{color:var(--accent)}
     <div class="grid">
       <div class="box reveal"><div class="num">1</div><h3>Add your PDF</h3><p>Drop a PDF file. Nothing is uploaded — everything runs in your browser.</p></div>
       <div class="box reveal"><div class="num">2</div><h3>Set passwords</h3><p>User password + optional owner password with permissions.</p></div>
-      <div class="box reveal"><div class="num">3</div><h3>Download both</h3><p>Owner PDF (full access) and User PDF (hardened + watermark).</p></div>
+      <div class="box reveal"><div class="num">3</div><h3>Download both</h3><p>Owner PDF (full access) and a restricted User PDF — both verified before download.</p></div>
     </div>
   </div>
 </section>
@@ -674,7 +674,7 @@ a.box:hover .go{color:var(--accent)}
 <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.7.4/dist/pdf-lib.min.js"></script>
 <script>
 /* ============================================================
-   PDFBoon — Protect PDF engine (v7)
+   PDFBoon — Protect PDF engine (v8)
    What was fixed vs v6:
    1. "PDF failed": pdf.js TRANSFERS (detaches) any buffer you give it, so the
       master PDF bytes became empty after hardening and the next step crashed
@@ -747,14 +747,35 @@ let printQuality = 'highResolution';
 let renameDirty = false;
 let ownerPresetDone = false;
 
+// Release a pdf.js document on any pdf.js version (3.x: doc.destroy(); newer: loadingTask.destroy()). Never throws.
+function closeDoc(d) {
+  try {
+    const r = d && (d.loadingTask ? d.loadingTask.destroy() : (d.destroy && d.destroy()));
+    return Promise.resolve(r).catch(() => {});
+  } catch (e) { return Promise.resolve(); }
+}
+
 // Every consumer gets its own copy (pdf.js detaches whatever buffer it receives).
 const freshBytes = () => new Uint8Array(currentPdfBytes.slice(0));
 // PDF encryption (RC4/AES-128) only supports Latin-1 passwords, max 32 bytes.
 const isLatin1 = (s) => /^[\u0000-\u00ff]*$/.test(s);
-const isEnforced = () => {
+// Single source of truth: exactly what will be produced for the current settings.
+function getPlan() {
   const o = $('ownerPassword').value;
-  return $('ownerToggle').checked && !!o && o !== $('userPassword').value;
-};
+  const enforce = $('ownerToggle').checked && !!o && o !== $('userPassword').value;
+  const allowPrint = $('permPrinting').checked;
+  const allowCopy = $('permCopying').checked;
+  const allowEdit = $('permModifying').checked;
+  return {
+    enforce,
+    perms: buildPermissions(enforce),
+    // pages -> images only makes sense when copy/edit must be blocked on every viewer
+    harden: enforce && $('hardenedToggle').checked && (!allowCopy || !allowEdit),
+    // print is only a flag in most viewers, so back it up with a visible watermark
+    watermark: enforce && !allowPrint,
+  };
+}
+const isEnforced = () => getPlan().enforce;
 
 /* ---------- DOWNLOAD BOX ---------- */
 function hideDownloadBox() {
@@ -776,7 +797,7 @@ function showDownloadBox({ ownerBlob, userBlob, baseName, pageCount, hardened, w
     const od = $('ownerDownload');
     od.href = ownerBlobUrl;
     od.download = `${baseName} owner PDFBoon.pdf`;
-    $('ownerMeta').textContent = `${formatSize(ownerBlob.size)} · ${pages} · original quality · no watermark`;
+    $('ownerMeta').textContent = `${formatSize(ownerBlob.size)} · ${pages} · original quality · no watermark · verified ✓`;
   }
 
   userBlobUrl = URL.createObjectURL(userBlob);
@@ -787,8 +808,8 @@ function showDownloadBox({ ownerBlob, userBlob, baseName, pageCount, hardened, w
   $('userBadge').textContent = dual ? 'Restricted' : 'Password';
   $('userBtnText').textContent = dual ? 'Download User PDF' : 'Download PDF';
   $('userMeta').textContent = dual
-    ? `${formatSize(userBlob.size)} · ${pages} · ${hardened ? 'image-based' : 'original'} · ${watermark ? 'watermark' : 'no watermark'}`
-    : `${formatSize(userBlob.size)} · ${pages} · password protected · full access`;
+    ? `${formatSize(userBlob.size)} · ${pages} · ${hardened ? 'image-based' : 'original'} · ${watermark ? 'watermark' : 'no watermark'} · verified ✓`
+    : `${formatSize(userBlob.size)} · ${pages} · password protected · full access · verified ✓`;
 
   $('downloadBox').classList.add('active');
   $('downloadBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -825,6 +846,7 @@ function resetTool() {
 }
 
 async function loadFile(file) {
+  if (busy) { showToast('Please wait — a PDF is still being processed', true); return; }
   hideError(); hideDownloadBox();
   if (file.size > 150 * 1048576) showToast('Large file — processing may take a while', true);
 
@@ -863,7 +885,7 @@ async function loadFile(file) {
     canvas.height = viewport.height;
     await page.render({ canvasContext: ctx, viewport }).promise;
   } catch (e) { console.warn('Preview failed:', e); }
-  Promise.resolve(pdfDoc.destroy()).catch(() => {});
+  closeDoc(pdfDoc);
 
   if (!renameDirty || !$('renameInput').value.trim()) {
     $('renameInput').value = file.name.replace(/\.pdf$/i, '');
@@ -1003,7 +1025,7 @@ function updateOwnerNote() {
   } else if (ownerPwd === userPwd) {
     setNote('same-warning', P_WARN, '<strong>Owner password matches the user password.</strong> They must be different — otherwise the PDF is treated as fully owned by the user and permissions are not enforced. Change one of them.');
   } else {
-    setNote('ok', P_OK, '<strong>Owner password is set and different.</strong> Anyone opening with the user password is restricted by the permissions below. The owner password grants full unrestricted access.');
+    setNote('ok', P_OK, '<strong>Owner password is set and different.</strong> Anyone opening with the user password is restricted by the permissions below (honoured by Adobe, Foxit and most desktop apps; browsers/phones may ignore some flags — Hardened mode covers copying, the watermark covers printing). The owner password grants full unrestricted access.');
   }
 }
 $('ownerPassword').addEventListener('input', refreshAll);
@@ -1042,7 +1064,8 @@ $('hardenedToggle').addEventListener('change', () => {
 /* ---------- LIVE SUMMARY + HINT ---------- */
 function updateLiveSummary() {
   const summary = $('liveSummary');
-  if (!isEnforced()) {
+  const plan = getPlan();
+  if (!plan.enforce) {
     summary.innerHTML = `
       <h5>What will happen</h5>
       <ul>
@@ -1052,7 +1075,6 @@ function updateLiveSummary() {
     return;
   }
 
-  const hardened = $('hardenedToggle').checked;
   const printing = $('permPrinting').checked;
   const copying = $('permCopying').checked;
   const modifying = $('permModifying').checked;
@@ -1065,26 +1087,29 @@ function updateLiveSummary() {
   const printLabel = printing
     ? `Printing allowed (${printQuality === 'highResolution' ? 'high quality' : 'low quality'})`
     : 'Printing blocked — <strong>automatic watermark added to user PDF</strong>';
-  const copyOk = copying && !hardened;
+  const copyOk = copying && !plan.harden;
+  const editOk = modifying && !plan.harden;
+  const imgNote = ' (pages are images)';
 
   summary.innerHTML = `
     <h5>What will happen</h5>
     <ul>
       <li>${svg(P_OK)}<strong>Owner PDF</strong> → original, no watermark, full access (owner password).</li>
-      <li>${svg(P_OK)}<strong>User PDF</strong> → ${hardened ? 'image-based' : 'original'}${!printing ? ' + <strong>watermark</strong>' : ''}, restricted by these permissions:</li>
+      <li>${svg(P_OK)}<strong>User PDF</strong> → ${plan.harden ? 'pages converted to images' : 'original pages'}${plan.watermark ? ' + <strong>watermark</strong>' : ''}, restricted by these permissions:</li>
       ${line(printing, printLabel)}
-      ${line(copyOk, copyOk ? 'Copying text allowed' : (copying ? 'Copying text blocked (pages are images)' : 'Copying text blocked'))}
-      ${line(modifying, modifying ? 'Editing allowed' : 'Editing blocked')}
+      ${line(copyOk, copyOk ? 'Copying text allowed' : 'Copying text blocked' + (plan.harden && copying ? imgNote : ''))}
+      ${line(editOk, editOk ? 'Editing allowed' : 'Editing blocked' + (plan.harden && modifying ? imgNote : ''))}
       ${line(annotating, annotating ? 'Annotations allowed' : 'Annotations blocked')}
       ${line(forms, forms ? 'Form filling allowed' : 'Form filling blocked')}
       ${line(assembly, assembly ? 'Document assembly allowed' : 'Document assembly blocked')}
       ${line(accessibility, accessibility ? 'Content accessibility allowed' : 'Content accessibility blocked')}
+      ${$('hardenedToggle').checked && !plan.harden ? `<li>${svg(P_INFO)}Hardened mode skipped — copying and editing are both allowed.</li>` : ''}
     </ul>`;
 }
 function updateHint() {
   $('autoHintText').innerHTML = isEnforced()
-    ? 'Two PDFs will be generated: <strong>Owner PDF</strong> (original, full access) and <strong>User PDF</strong> (restricted by your permissions). Everything is encrypted in your browser with AES-128.'
-    : 'One password-protected PDF will be generated. Turn on <strong>Owner password &amp; permissions</strong> to also get a restricted User PDF. Everything is encrypted in your browser with AES-128.';
+    ? 'Two PDFs will be generated: <strong>Owner PDF</strong> (original, full access) and <strong>User PDF</strong> (restricted by your permissions). Everything is encrypted in your browser with AES-128 and re-checked before download.'
+    : 'One password-protected PDF will be generated. Turn on <strong>Owner password &amp; permissions</strong> to also get a restricted User PDF. Everything is encrypted in your browser with AES-128 and re-checked before download.';
 }
 
 /* ---------- LOCK BUTTON STATE ---------- */
@@ -1132,23 +1157,27 @@ function buildPermissions(enforce) {
 async function addPrintWatermark(doc) {
   const { StandardFonts, rgb, degrees } = PDFLib;
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
-  const ang = 35, rad = ang * Math.PI / 180;
-  const cos = Math.cos(rad), sin = Math.sin(rad);
+  const VIS = 35 * Math.PI / 180;                   // angle the viewer should see
   const T1 = 'DO NOT PRINT', T2 = 'PROTECTED - PDFBoon';
 
   doc.getPages().forEach((page) => {
-    const { width: w, height: h } = page.getSize();
-    const cx = w / 2, cy = h / 2;
-    const maxW = Math.min(w / cos, h / sin) * 0.85;        // longest text that still fits the page diagonally
+    const rot = ((page.getRotation().angle % 360) + 360) % 360;
+    const mb = page.getMediaBox();
+    const sideways = rot === 90 || rot === 270;
+    const vw = sideways ? mb.height : mb.width;       // visible size after /Rotate
+    const vh = sideways ? mb.width : mb.height;
+    const cx = mb.x + mb.width / 2, cy = mb.y + mb.height / 2;
+    const maxW = Math.min(vw / Math.cos(VIS), vh / Math.sin(VIS)) * 0.85;
+
+    const ang = 35 + rot;                              // text angle in unrotated page space
+    const rad = ang * Math.PI / 180;
+    const cos = Math.cos(rad), sin = Math.sin(rad);
 
     const draw = (text, targetW, off, opacity) => {
       const size = targetW / font.widthOfTextAtSize(text, 1);
-      const tw = targetW;
-      // centre of this line, shifted "down" in the rotated frame by `off`
-      const mx = cx + off * sin, my = cy - off * cos;
-      // lower-left start point so that the visual centre of the text sits on (mx, my)
-      const x = mx - (tw / 2 * cos - 0.36 * size * sin);
-      const y = my - (tw / 2 * sin + 0.36 * size * cos);
+      const mx = cx + off * sin, my = cy - off * cos;                 // line centre, shifted "down" in the text frame
+      const x = mx - (targetW / 2 * cos - 0.36 * size * sin);         // lower-left start so the visual centre lands on (mx,my)
+      const y = my - (targetW / 2 * sin + 0.36 * size * cos);
       page.drawText(text, { x, y, size, font, color: rgb(0.86, 0.15, 0.15), opacity, rotate: degrees(ang) });
       return size;
     };
@@ -1218,7 +1247,7 @@ async function hardenPdf(watermark) {
     }
     return await out.save();
   } finally {
-    Promise.resolve(pdfjsDoc.destroy()).catch(() => {});
+    closeDoc(pdfjsDoc);
   }
 }
 
@@ -1237,6 +1266,52 @@ async function encryptPdf(bytes, userPwd, ownerPwd, perms) {
   forceAesHeader(doc);
   await doc.encrypt({ userPassword: userPwd, ownerPassword: ownerPwd, permissions: perms });
   return await doc.save({ useObjectStreams: false });
+}
+
+/* ---------- SELF-CHECK: never hand out a PDF we have not re-opened ---------- */
+const FLAG = { PRINT: 0x04, MODIFY: 0x08, COPY: 0x10, ANNOT: 0x20, FORMS: 0x100, A11Y: 0x200, ASSEMBLE: 0x400, PRINT_HQ: 0x800 };
+const openPdf = (bytes, password) => pdfjsLib.getDocument({ data: bytes.slice(0), password }).promise;   // pdf.js detaches its input -> copy
+const destroyDoc = closeDoc;
+
+async function verifyPdf(bytes, { pages, password, otherPassword, perms, label }) {
+  // 1) opens with its password, same page count, permission bits exactly as planned
+  let doc;
+  try { doc = await openPdf(bytes, password); }
+  catch (e) { throw new Error(`${label} could not be re-opened with its password`); }
+  try {
+    if (doc.numPages !== pages) throw new Error(`${label} lost pages while encrypting`);
+    const flags = await doc.getPermissions();            // null = unrestricted
+    const has = (f) => !flags || flags.includes(f);
+    const want = [
+      [FLAG.PRINT, !!perms.printing],
+      [FLAG.PRINT_HQ, perms.printing === 'highResolution'],
+      [FLAG.MODIFY, !!perms.modifying],
+      [FLAG.COPY, !!perms.copying],
+      [FLAG.ANNOT, !!perms.annotating],
+      [FLAG.FORMS, !!perms.fillingForms],
+      [FLAG.A11Y, !!perms.contentAccessibility],
+      [FLAG.ASSEMBLE, !!perms.documentAssembly],
+    ];
+    if (want.some(([f, ok]) => has(f) !== ok)) throw new Error(`${label}: the permissions were not applied correctly`);
+  } finally { await destroyDoc(doc); }
+
+  // 2) the second password (owner) opens it too
+  if (otherPassword) {
+    let d2;
+    try { d2 = await openPdf(bytes, otherPassword); }
+    catch (e) { throw new Error(`${label}: the owner password does not open it`); }
+    await destroyDoc(d2);
+  }
+
+  // 3) a wrong password is rejected
+  const wrong = (password[0] === 'A' ? 'B' : 'A') + password.slice(1);
+  let rejected = false;
+  try { await destroyDoc(await openPdf(bytes, wrong)); }
+  catch (e) {
+    if (e && e.name === 'PasswordException') rejected = true;
+    else throw new Error(`${label}: check failed (${(e && e.message) || e})`);
+  }
+  if (!rejected) throw new Error(`${label} opens without the correct password`);
 }
 
 /* ---------- MAIN: PROTECT PDF ---------- */
@@ -1273,34 +1348,37 @@ $('lockBtn').addEventListener('click', async () => {
   const checkCancel = () => { if (cancelled) throw new Error('Cancelled'); };
 
   try {
-    const enforce = isEnforced();
+    const plan = getPlan();                         // frozen for this run
+    const FULL = buildPermissions(false);
+    const pages = currentPageCount;
     const baseName = ($('renameInput').value.trim() || currentFile.name.replace(/\.pdf$/i, ''))
       .replace(/[\\/:*?"<>|]+/g, '_');
-    let ownerBlob = null, userBlob, hardened = false, watermark = false;
+    let ownerBlob = null, userBlob;
 
-    if (!enforce) {
-      // Owner OFF -> single PDF, user password == owner password, full access.
+    if (!plan.enforce) {
+      // Owner OFF -> a single PDF, user password == owner password, full access.
       showLoader('Protecting PDF...', 'Encrypting PDF', 40);
       await tick();
-      const bytes = await encryptPdf(freshBytes(), userPwd, userPwd, buildPermissions(false));
+      const bytes = await encryptPdf(freshBytes(), userPwd, userPwd, FULL);
+      checkCancel();
+      showLoader('Protecting PDF...', 'Verifying output', 85);
+      await tick();
+      await verifyPdf(bytes, { pages, password: userPwd, perms: FULL, label: 'Protected PDF' });
       userBlob = new Blob([bytes], { type: 'application/pdf' });
     } else {
       // --- OWNER PDF: original, no watermark, full access (needs the owner password) ---
       showLoader('Protecting PDF...', 'Building owner PDF (original, full access)', 15);
       await tick();
-      const ownerBytes = await encryptPdf(freshBytes(), ownerPwd, ownerPwd, buildPermissions(false));
+      const ownerBytes = await encryptPdf(freshBytes(), ownerPwd, ownerPwd, FULL);
       checkCancel();
 
-      // --- USER PDF: optional hardening + watermark, restricted by permissions ---
+      // --- USER PDF: hardening (only if copy/edit blocked) + watermark (if print blocked) ---
       showLoader('Protecting PDF...', 'Building user PDF (restricted)', 25);
       await tick();
-      hardened = $('hardenedToggle').checked;
-      watermark = !$('permPrinting').checked;
-
       let userSource;
-      if (hardened) {
-        userSource = await hardenPdf(watermark);
-      } else if (watermark) {
+      if (plan.harden) {
+        userSource = await hardenPdf(plan.watermark);
+      } else if (plan.watermark) {
         const tmpDoc = await PDFLib.PDFDocument.load(freshBytes(), { updateMetadata: false });
         await addPrintWatermark(tmpDoc);
         userSource = await tmpDoc.save();
@@ -1309,26 +1387,32 @@ $('lockBtn').addEventListener('click', async () => {
       }
       checkCancel();
 
-      showLoader('Protecting PDF...', 'Encrypting user PDF', 85);
+      showLoader('Protecting PDF...', 'Encrypting user PDF', 80);
       await tick();
-      const userBytes = await encryptPdf(userSource, userPwd, ownerPwd, buildPermissions(true));
+      const userBytes = await encryptPdf(userSource, userPwd, ownerPwd, plan.perms);
+      checkCancel();
+
+      showLoader('Protecting PDF...', 'Verifying both PDFs', 90);
+      await tick();
+      await verifyPdf(ownerBytes, { pages, password: ownerPwd, perms: FULL, label: 'Owner PDF' });
+      await verifyPdf(userBytes, { pages, password: userPwd, otherPassword: ownerPwd, perms: plan.perms, label: 'User PDF' });
 
       ownerBlob = new Blob([ownerBytes], { type: 'application/pdf' });
       userBlob = new Blob([userBytes], { type: 'application/pdf' });
     }
 
-    showLoader('Protecting PDF...', 'Finalizing', 95);
+    showLoader('Protecting PDF...', 'Finalizing', 97);
     await tick();
 
-    showDownloadBox({ ownerBlob, userBlob, baseName, pageCount: currentPageCount, hardened, watermark });
+    showDownloadBox({ ownerBlob, userBlob, baseName, pageCount: pages, hardened: plan.harden, watermark: plan.watermark });
     showToast(ownerBlob
-      ? `Both PDFs ready · Owner ${formatSize(ownerBlob.size)} · User ${formatSize(userBlob.size)}`
-      : `PDF ready · ${formatSize(userBlob.size)}`);
+      ? `Both PDFs ready & verified · Owner ${formatSize(ownerBlob.size)} · User ${formatSize(userBlob.size)}`
+      : `PDF ready & verified · ${formatSize(userBlob.size)}`);
   } catch (err) {
     if (err && err.message === 'Cancelled') showToast('Cancelled', true);
     else {
       console.error(err);
-      showError('Oops! Something went wrong: ' + ((err && err.message) || 'unknown error'));
+      showError('Could not protect this PDF: ' + ((err && err.message) || 'unknown error') + '. No file was produced.');
       showToast('Failed to protect PDF', true);
     }
   } finally {
@@ -1336,6 +1420,11 @@ $('lockBtn').addEventListener('click', async () => {
     busy = false;
     updateLockBtnState();
   }
+});
+
+// Enter submits from any password field
+['userPassword', 'confirmPassword', 'ownerPassword'].forEach((id) => {
+  $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('lockBtn').disabled) $('lockBtn').click(); });
 });
 
 $('cancelBtn').addEventListener('click', () => { cancelled = true; $('cancelBtn').textContent = 'Cancelling…'; });
