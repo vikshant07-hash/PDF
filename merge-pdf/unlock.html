@@ -1,1589 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="images/logo.png">
-<meta name="description" content="Remove password protection from your PDF files for free, right in your browser - PDFBoon.">
-
-<meta name="keywords" content="Pdfboon, Unlock PDF, Remove PDF Password, Decrypt PDF, Vikshant Kralta">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Unlock PDF — Remove Password &amp; Restrictions | PDFBoon</title>
+<meta name="description" content="Remove password and restrictions from your PDF for free. Lossless unlock keeps text selectable. 100% in your browser, nothing is uploaded.">
+<meta name="keywords" content="unlock pdf, remove pdf password, decrypt pdf, remove pdf restrictions, pdfboon">
 <meta name="author" content="Vikshant Kralta">
-
-<meta name="robots" content="index, follow">
-
-<title>Unlock PDF - PDFBoon</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://pdfboon.com/unlock.html">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="apple-touch-icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDFBoon Unlock PDF","url":"https://pdfboon.com/unlock.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Remove password and restrictions from PDF files, right in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PDFBoon","url":"https://pdfboon.com/"}}</script>
 <style>
-
-:root{
-  --ink:#0d2545;
-  --ink-soft:#3d5578;
-  --paper:#edf2f9;
-  --paper-raised:#f8fafc;
-  --stamp:#2563eb;
-  --stamp-dark:#1d4ed8;
-  --teal:#0891b2;
-  --success:#10b981;
-  --success-dark:#0e9c6f;
-  --danger:#ef4444;
-  --danger-dark:#dc2626;
-  --warn:#f59e0b;
-  --line:#d6e0ee;
-  --shadow: 0 10px 30px rgba(13,37,69,0.10);
-  --serif:'Fraunces', serif;
-  --sans:'Inter', sans-serif;
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-font-family:var(--sans);
-background:
-  radial-gradient(circle at 10% 0%, rgba(37,99,235,0.08), transparent 40%),
-  radial-gradient(circle at 90% 15%, rgba(8,145,178,0.07), transparent 40%),
-  var(--paper);
-color:var(--ink);
-}
-
-a{ text-decoration:none; color:inherit; }
-
-.container{
-max-width:1100px;
-margin:auto;
-padding:20px;
-}
-
-/* ============ NAVBAR ============ */
-.navbar{
-  position:sticky; top:0; z-index:100;
-  background:rgba(237,242,249,0.85);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav-container{
-  max-width:1180px;
-  margin-inline:auto;
-  padding:14px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:nowrap;
-}
-.logo-wrapper{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:0;
-}
-.logo-box{
-  width:44px;
-  height:44px;
-  min-width:44px;
-  border-radius:12px;
-  overflow:hidden;
-  background:#fff;
-  border:1px solid var(--line);
-  box-shadow:var(--shadow);
-  flex-shrink:0;
-}
-.logo-image{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.logo-title{
-  font-family:var(--serif);
-  font-weight:700;
-  font-size:1.15rem;
-  color:var(--ink);
-  line-height:1.2;
-  white-space:nowrap;
-}
-.logo-subtitle{
-  font-size:0.75rem;
-  color:var(--ink-soft);
-  white-space:nowrap;
-}
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:26px;
-}
-.nav-link{
-  position:relative;
-  font-size:0.94rem;
-  font-weight:500;
-  color:var(--ink-soft);
-  padding:6px 2px;
-  transition:color .2s ease;
-  white-space:nowrap;
-}
-.nav-link::after{
-  content:"";
-  position:absolute; left:0; bottom:0;
-  width:0; height:2px;
-  background:var(--stamp);
-  transition:width .25s ease;
-}
-.nav-link:hover{color:var(--ink);}
-.nav-link:hover::after{width:100%;}
-.nav-link.active-link{color:var(--ink);}
-.nav-link.active-link::after{width:100%;}
-
-.current-tool-pill{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:rgba(37,99,235,0.08);
-  color:var(--stamp-dark);
-  padding:7px 14px;
-  border-radius:100px;
-  font-size:0.85rem;
-  font-weight:700;
-  white-space:nowrap;
-}
-.current-tool-pill i{font-size:0.75rem;}
-
-.nav-tools-btn{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:var(--stamp);
-  color:#fff !important;
-  padding:10px 18px;
-  border-radius:12px;
-  font-size:0.9rem;
-  font-weight:600;
-  border:none;
-  cursor:pointer;
-  box-shadow:0 4px 0 var(--stamp-dark);
-  transition:transform .15s ease;
-  white-space:nowrap;
-  font-family:var(--sans);
-}
-.nav-tools-btn:hover{transform:translateY(-2px);}
-.nav-tools-btn:active{transform:translateY(1px); box-shadow:0 2px 0 var(--stamp-dark);}
-.nav-tools-btn .dropdown-arrow{
-  font-size:0.68rem;
-  transition:transform .2s ease;
-}
-.nav-item.open .nav-tools-btn .dropdown-arrow{
-  transform:rotate(180deg);
-}
-
-.mobile-menu{
-  display:none;
-  width:40px; height:40px;
-  align-items:center; justify-content:center;
-  border-radius:8px;
-  color:var(--ink);
-  font-size:1.1rem;
-  flex-shrink:0;
-  border:none;
-  background:none;
-  cursor:pointer;
-}
-.mobile-menu:hover{background:rgba(37,99,235,0.08);}
-
-@media (max-width:920px){
-  .nav-links{
-    position:fixed;
-    inset:70px 0 auto 0;
-    flex-direction:column;
-    align-items:flex-start;
-    background:var(--paper-raised);
-    padding:20px 24px;
-    gap:16px;
-    border-bottom:1px solid var(--line);
-    box-shadow:var(--shadow);
-    transform:translateY(-130%);
-    opacity:0;
-    transition:transform .3s ease, opacity .3s ease;
-    z-index:200;
-  }
-  .nav-links.active{
-    transform:translateY(0);
-    opacity:1;
-  }
-  .mobile-menu{display:flex;}
-  .logo-subtitle{display:none;}
-  .nav-tools-btn{width:100%; justify-content:space-between;}
-  .current-tool-pill{width:100%; justify-content:center;}
-}
-
-/* ============ NAV TOOLS DROPDOWN ============ */
-.nav-item{
-  position:relative;
-}
-
-.dropdown-menu{
-  position:absolute;
-  top:calc(100% + 14px);
-  left:50%;
-  transform:translateX(-50%);
-  min-width:250px;
-  background:var(--paper-raised);
-  border:1px solid var(--line);
-  border-radius:16px;
-  box-shadow:var(--shadow);
-  padding:10px;
-  display:none;
-  flex-direction:column;
-  gap:4px;
-  z-index:999;
-}
-
-.nav-item.open .dropdown-menu{
-  display:flex;
-}
-
-.dropdown-category{
-  font-size:0.68rem;
-  font-weight:700;
-  letter-spacing:0.05em;
-  text-transform:uppercase;
-  color:var(--ink-soft);
-  padding:10px 12px 4px;
-}
-
-.dropdown-link{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:11px 12px;
-  border-radius:10px;
-  font-size:0.88rem;
-  font-weight:500;
-  color:var(--ink-soft);
-  transition:background .15s ease, color .15s ease;
-  white-space:nowrap;
-}
-
-.dropdown-link i{
-  width:16px;
-  text-align:center;
-  color:var(--stamp);
-  font-size:0.85rem;
-}
-
-.dropdown-link:hover{
-  background:rgba(37,99,235,0.08);
-  color:var(--ink);
-}
-
-.dropdown-link.active{
-  background:rgba(37,99,235,0.08);
-  color:var(--ink);
-  font-weight:700;
-}
-
-.dropdown-link.view-all{
-  margin-top:4px;
-  padding-top:12px;
-  border-top:1px solid var(--line);
-  border-radius:10px;
-  font-weight:600;
-  color:var(--stamp);
-}
-
-.dropdown-link.view-all i{color:var(--stamp);}
-
-@media (max-width:920px){
-
-  .nav-item{width:100%;}
-
-  .dropdown-menu{
-    position:static;
-    transform:none;
-    min-width:0;
-    width:100%;
-    box-shadow:none;
-    border:none;
-    background:rgba(37,99,235,0.04);
-    margin-top:10px;
-    padding:6px;
-    display:none;
-    flex-direction:column;
-  }
-
-  .nav-item.open .dropdown-menu{
-    display:flex;
-  }
-
-}
-
-/* ============ BREADCRUMB STATUS BAR ============ */
-.breadcrumb-bar{
-background:var(--paper-raised);
-border-bottom:1px solid var(--line);
-}
-
-.breadcrumb-inner{
-max-width:1180px;
-margin:auto;
-padding:12px 24px;
-display:flex;
-align-items:center;
-gap:10px;
-font-size:0.85rem;
-color:var(--ink-soft);
-}
-
-.breadcrumb-inner a{
-display:flex;
-align-items:center;
-gap:6px;
-color:var(--ink-soft);
-transition:color .2s ease;
-}
-
-.breadcrumb-inner a:hover{color:var(--stamp);}
-
-.breadcrumb-inner i.fa-chevron-right{
-font-size:0.65rem;
-color:var(--line);
-}
-
-.breadcrumb-current{
-display:flex;
-align-items:center;
-gap:6px;
-color:var(--stamp-dark);
-font-weight:700;
-}
-
-/* ============ PAGE CONTENT ============ */
-
-.title{
-text-align:center;
-font-family:var(--serif);
-font-size:42px;
-font-weight:700;
-color:var(--ink);
-margin-bottom:10px;
-margin-top:20px;
-}
-
-.subtitle{
-text-align:center;
-color:var(--ink-soft);
-margin-bottom:35px;
-}
-
-.trust-row{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:10px;
-margin-bottom:30px;
-}
-
-.trust-pill{
-display:flex;
-align-items:center;
-gap:8px;
-background:var(--paper-raised);
-border:1px solid var(--line);
-padding:8px 16px;
-border-radius:100px;
-font-size:0.8rem;
-font-weight:600;
-color:var(--ink-soft);
-box-shadow:var(--shadow);
-}
-
-.trust-pill i{
-color:var(--stamp);
-}
-
-.upload-box{
-background:var(--paper-raised);
-border:2px dashed var(--stamp);
-border-radius:24px;
-min-height:240px;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-align:center;
-cursor:pointer;
-transition:.3s;
-padding:20px;
-box-shadow:var(--shadow);
-}
-
-.upload-box:hover,
-.upload-box.active{
-background:rgba(37,99,235,0.06);
-border-color:var(--stamp-dark);
-}
-
-.upload-icon{
-width:80px;
-margin-bottom:15px;
-}
-
-.upload-icon svg{
-width:100%;
-height:auto;
-filter:drop-shadow(0 6px 14px rgba(37,99,235,0.25));
-}
-
-.upload-box h2{
-font-family:var(--serif);
-font-size:28px;
-font-weight:600;
-color:var(--ink);
-margin-bottom:10px;
-}
-
-.upload-box p{
-color:var(--ink-soft);
-}
-
-input[type=file]{
-display:none;
-}
-
-.hidden{
-display:none !important;
-}
-
-/* ============ FILE SUMMARY ============ */
-.file-summary{
-margin-top:24px;
-background:var(--paper-raised);
-border:1px solid var(--line);
-border-radius:18px;
-padding:20px 24px;
-display:flex;
-align-items:center;
-gap:18px;
-box-shadow:var(--shadow);
-}
-
-.file-summary .preview{
-width:70px;
-height:92px;
-background:#fff;
-border:1px solid var(--line);
-border-radius:10px;
-overflow:hidden;
-flex-shrink:0;
-display:flex;
-align-items:center;
-justify-content:center;
-color:var(--stamp);
-font-size:1.3rem;
-}
-
-.file-summary .preview canvas{
-width:100%;
-height:100%;
-}
-
-.file-summary .info{
-flex:1;
-min-width:200px;
-}
-
-.file-summary .info .name{
-font-weight:600;
-margin-bottom:6px;
-word-break:break-word;
-}
-
-.file-summary .info .meta{
-font-size:0.85rem;
-color:var(--ink-soft);
-display:flex;
-align-items:center;
-gap:8px;
-flex-wrap:wrap;
-}
-
-.status-tag{
-display:inline-flex;
-align-items:center;
-gap:6px;
-padding:4px 10px;
-border-radius:100px;
-font-size:0.74rem;
-font-weight:700;
-}
-
-.status-tag.locked{
-background:rgba(239,68,68,0.10);
-color:var(--danger);
-}
-
-.status-tag.checking{
-background:rgba(37,99,235,0.10);
-color:var(--stamp-dark);
-}
-
-.status-tag.unlocked-status{
-background:rgba(16,185,129,0.10);
-color:var(--success-dark);
-}
-
-.remove-file{
-background:none;
-border:none;
-color:var(--danger);
-font-size:0.85rem;
-font-weight:600;
-cursor:pointer;
-flex-shrink:0;
-}
-
-/* ============ SECTION / CARDS ============ */
-.section{
-margin-top:30px;
-}
-
-.section-title{
-font-family:var(--serif);
-font-size:1.25rem;
-margin-bottom:16px;
-}
-
-.settings{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-}
-
-.card{
-background:var(--paper-raised);
-border:1px solid var(--line);
-padding:20px;
-border-radius:18px;
-box-shadow:var(--shadow);
-}
-
-.card label{
-display:block;
-margin-bottom:10px;
-font-weight:600;
-color:var(--ink);
-font-size:0.92rem;
-}
-
-.card small{
-display:block;
-margin-top:8px;
-color:var(--ink-soft);
-font-size:0.8rem;
-line-height:1.5;
-}
-
-.card input,
-.card select{
-width:100%;
-padding:14px;
-border:1px solid var(--line);
-border-radius:12px;
-background:#fff;
-color:var(--ink);
-font-size:0.95rem;
-transition:border-color .2s ease, box-shadow .2s ease;
-}
-
-.card input:focus,
-.card select:focus{
-outline:none;
-border-color:var(--stamp);
-box-shadow:0 0 0 3px rgba(37,99,235,0.15);
-}
-
-.password-field{
-position:relative;
-}
-
-.password-field input{
-padding-right:46px;
-}
-
-.toggle-eye{
-position:absolute;
-right:14px;
-top:50%;
-transform:translateY(-50%);
-background:none;
-border:none;
-color:var(--ink-soft);
-cursor:pointer;
-font-size:0.95rem;
-}
-
-.toggle-eye:hover{color:var(--stamp);}
-
-.password-error{
-font-size:0.8rem;
-font-weight:600;
-color:var(--danger);
-margin-top:8px;
-display:none;
-}
-
-.password-card.shake{
-animation: shake .4s ease;
-}
-
-@keyframes shake{
-0%,100%{transform:translateX(0);}
-20%{transform:translateX(-6px);}
-40%{transform:translateX(6px);}
-60%{transform:translateX(-4px);}
-80%{transform:translateX(4px);}
-}
-
-.info-note{
-display:flex;
-align-items:flex-start;
-gap:12px;
-background:rgba(37,99,235,0.06);
-border:1px solid rgba(37,99,235,0.20);
-padding:14px 16px;
-border-radius:14px;
-margin-top:20px;
-font-size:0.82rem;
-color:var(--ink-soft);
-line-height:1.55;
-}
-
-.info-note i{
-color:var(--stamp);
-font-size:1rem;
-margin-top:2px;
-flex-shrink:0;
-}
-
-.info-note strong{color:var(--ink);}
-
-/* ============ ACTION AREA ============ */
-.action-area{
-margin-top:35px;
-text-align:center;
-}
-
-.btn{
-padding:15px 30px;
-border:none;
-border-radius:14px;
-font-weight:600;
-cursor:pointer;
-transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
-font-size:0.98rem;
-}
-
-.unlock-btn{
-background:var(--stamp);
-color:white;
-box-shadow:0 4px 0 var(--stamp-dark);
-}
-.unlock-btn:hover{transform:translateY(-2px);}
-.unlock-btn:active{transform:translateY(2px); box-shadow:0 1px 0 var(--stamp-dark);}
-.unlock-btn:disabled{
-opacity:0.5;
-cursor:not-allowed;
-transform:none;
-}
-
-.loader{
-width:32px;
-height:32px;
-border:4px solid rgba(37,99,235,.15);
-border-top:4px solid var(--stamp);
-border-radius:50%;
-animation:spin 1s linear infinite;
-display:none;
-margin:20px auto 0;
-}
-
-@keyframes spin{
-100%{
-transform:rotate(360deg);
-}
-}
-
-.progress{
-width:100%;
-max-width:500px;
-height:10px;
-background:var(--line);
-border-radius:20px;
-overflow:hidden;
-margin:18px auto 0;
-display:none;
-}
-
-.progress-bar{
-height:100%;
-width:0%;
-background:linear-gradient(to right,var(--stamp),var(--teal));
-transition:.3s;
-}
-
-.progress-label{
-font-size:0.8rem;
-color:var(--ink-soft);
-margin-top:10px;
-display:none;
-}
-
-.error-msg{
-text-align:center;
-color:var(--danger);
-font-weight:600;
-margin-top:18px;
-display:none;
-}
-
-/* ============ RESULT ============ */
-.results{
-margin-top:35px;
-display:none;
-}
-
-.result-card{
-background:var(--paper-raised);
-border:1px solid var(--line);
-padding:22px 24px;
-border-radius:20px;
-display:flex;
-align-items:center;
-flex-wrap:wrap;
-gap:16px;
-box-shadow:var(--shadow);
-}
-
-.result-left{
-display:flex;
-align-items:center;
-gap:16px;
-flex:1;
-min-width:240px;
-}
-
-.result-icon{
-width:50px;
-height:60px;
-flex-shrink:0;
-border-radius:8px;
-background:#fff;
-border:1px solid var(--line);
-display:flex;
-align-items:center;
-justify-content:center;
-box-shadow:0 3px 8px rgba(13,37,69,0.08);
-}
-
-.result-icon svg{
-width:26px;
-height:30px;
-}
-
-.result-text{
-min-width:0;
-flex:1;
-}
-
-.result-rename{
-width:100%;
-min-width:220px;
-padding:11px 14px;
-border:1px solid var(--line);
-border-radius:12px;
-background:#fff;
-color:var(--ink);
-font-size:0.9rem;
-font-weight:600;
-transition:border-color .2s ease, box-shadow .2s ease;
-}
-
-.result-rename:focus{
-outline:none;
-border-color:var(--stamp);
-box-shadow:0 0 0 3px rgba(37,99,235,0.15);
-}
-
-.result-meta{
-font-size:0.82rem;
-color:var(--ink-soft);
-margin-top:8px;
-display:flex;
-align-items:center;
-gap:6px;
-}
-
-.result-meta i{
-color:var(--success);
-}
-
-.result-download{
-padding:12px 22px;
-border-radius:12px;
-background:var(--success);
-color:#fff;
-font-weight:600;
-font-size:0.9rem;
-box-shadow:0 4px 0 var(--success-dark);
-}
-
-.result-download:hover{
-transform:translateY(-2px);
-}
-
-.success-note{
-text-align:center;
-margin-top:16px;
-font-size:0.85rem;
-color:var(--ink-soft);
-}
-
-@media(max-width:768px){
-
-.title{
-font-size:32px;
-}
-
-.result-card{
-flex-direction:column;
-align-items:flex-start;
-}
-
-.file-summary{
-flex-wrap:wrap;
-}
-
-}
-
-/* ============ SIMPLE FOOTER ============ */
-.footer{
-  background:var(--ink);
-  color:#dfe6f2;
-  margin-top:60px;
-  padding:40px 20px;
-}
-
-.footer-simple{
-max-width:1180px;
-margin:auto;
-display:flex;
-align-items:center;
-justify-content:space-between;
-flex-wrap:wrap;
-gap:20px;
-padding-bottom:24px;
-border-bottom:1px solid rgba(255,255,255,0.12);
-}
-
-.footer-brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.footer-brand img{
-  width:40px; height:40px;
-  border-radius:10px;
-  object-fit:cover;
-  flex-shrink:0;
-}
-.footer-title{
-  font-family:var(--serif);
-  font-weight:700;
-  font-size:1.05rem;
-  color:#fff;
-}
-.footer-subtitle{
-  font-size:0.76rem;
-  color:#9fb0cc;
-}
-
-.footer-simple-links{
-display:flex;
-align-items:center;
-gap:22px;
-flex-wrap:wrap;
-}
-
-.footer-simple-links a{
-font-size:0.88rem;
-color:#c8d2e6;
-transition:color .2s ease;
-}
-
-.footer-simple-links a:hover{color:#fff;}
-
-.footer-social{
-  display:flex;
-  gap:10px;
-}
-.footer-social a{
-  width:36px; height:36px;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,0.18);
-  display:flex; align-items:center; justify-content:center;
-  color:#fff;
-  transition:background .2s ease, border-color .2s ease, transform .2s ease;
-}
-.footer-social a:hover{
-  background:var(--stamp);
-  border-color:var(--stamp);
-  transform:translateY(-3px);
-}
-
-.footer-bottom{
-max-width:1180px;
-margin:20px auto 0;
-display:flex;
-align-items:center;
-justify-content:space-between;
-flex-wrap:wrap;
-gap:10px;
-}
-
-.copyright{
-  font-size:0.78rem;
-  color:#8494b5;
-  line-height:1.6;
-}
-
-@media(max-width:600px){
-  .footer-simple{flex-direction:column; text-align:center; justify-content:center;}
-  .footer-bottom{flex-direction:column; text-align:center; justify-content:center;}
-}
-
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b1f38;--ink-soft:#4a5e78;--paper:#faf8f5;--card:#fff;--line:#e8e2d9;--brand:#0f2a4a;--brand-2:#1b4b8a;--accent:#d97706;--accent-dark:#b45309;--success:#059669;--error:#dc2626;--radius:16px;--shadow:0 1px 3px rgba(11,31,56,.06),0 8px 24px rgba(11,31,56,.06);--shadow-hover:0 16px 40px rgba(11,31,56,.14);--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}ul{list-style:none}a,a:hover{text-decoration:none;color:inherit}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+*{-webkit-tap-highlight-color:transparent}::selection{background:rgba(217,119,6,.25)}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,245,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 4px 20px rgba(11,31,56,.08);background:rgba(250,248,245,.97)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1200px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-img{width:38px;height:38px;border-radius:10px;object-fit:contain;background:#fff;padding:4px;box-shadow:0 4px 12px rgba(15,42,74,.15);transition:transform .3s var(--ease)}
+.logo-img:hover{transform:rotate(-6deg) scale(1.08)}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.15rem;line-height:1.1}
+.brand-sub{font-size:.65rem;color:var(--ink-soft)}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-size:.875rem;font-weight:500;color:var(--ink-soft);position:relative;transition:color .15s}
+.nav-links a:not(.nav-cta)::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width .25s var(--ease-out)}
+.nav-links a:not(.nav-cta):hover,.nav-links a[aria-current]{color:var(--brand)}
+.nav-links a:not(.nav-cta):hover::after,.nav-links a[aria-current]::after{width:100%}
+.nav-links a.nav-cta{background:var(--accent);color:#fff;padding:8px 18px;border-radius:10px;font-weight:600;box-shadow:0 2px 0 var(--accent-dark);transition:transform .15s,box-shadow .15s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--accent-dark)}
+.nav-burger{display:none;width:40px;height:40px;border-radius:8px;align-items:center;justify-content:center}
+@media(max-width:860px){
+.nav-links{position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--card);padding:12px 20px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .25s var(--ease-out),opacity .25s}
+.nav-links.open{transform:none;opacity:1;pointer-events:auto}
+.nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}.nav-links a:last-child{border-bottom:none}
+.nav-links a.nav-cta{text-align:center;margin-top:8px;border:none}.nav-burger{display:flex}.brand-sub{display:none}}
+/* CRUMBS + HERO */
+.crumbs{border-bottom:1px solid var(--line);background:var(--card)}
+.crumbs ol{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1200px;margin:0 auto;padding:11px 20px;font-size:.8rem;color:var(--ink-soft);list-style:none}
+.crumbs li+li::before{content:'/';margin-right:8px;color:var(--line)}.crumbs a:hover{color:var(--accent)}.crumbs [aria-current]{color:var(--brand);font-weight:600}
+.hero{padding:48px 0 8px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(15,42,74,.06),transparent 70%);pointer-events:none}
+.hero .container{position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:6px 16px;border-radius:100px;font-size:.75rem;font-weight:600;color:var(--brand);box-shadow:var(--shadow);margin-bottom:18px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;max-width:780px;margin:0 auto 14px;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.hero .container>p{font-size:1.02rem;color:var(--ink-soft);max-width:620px;margin:0 auto}
+/* TOOL */
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-hover);padding:26px;margin:28px auto 0;max-width:960px;text-align:left}
+.upload-box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:220px;padding:28px 20px;border:2px dashed #c9bfae;border-radius:var(--radius);background:linear-gradient(135deg,rgba(15,42,74,.02),rgba(217,119,6,.04));cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.upload-box:hover,.upload-box.active,.upload-box:focus-within{border-color:var(--accent);background:rgba(217,119,6,.06);transform:translateY(-2px)}
+.upload-box.compact{min-height:96px;padding:16px;flex-direction:row;gap:14px}
+.upload-icon{width:64px;margin-bottom:12px;color:var(--brand)}
+.upload-box.compact .upload-icon{width:32px;margin-bottom:0}
+.upload-box h2{font-family:var(--serif);font-size:1.3rem;margin-bottom:4px}.upload-box.compact h2{font-size:1rem;margin:0}
+.upload-box p{color:var(--ink-soft);font-size:.9rem}.upload-box.compact p{display:none}
+.browse-btn{display:inline-flex;margin-top:14px;background:var(--brand);color:#fff;padding:11px 24px;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 3px 0 #061a30}
+.upload-box.compact .browse-btn{margin:0;padding:8px 16px;font-size:.82rem}
+.file-card{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:16px}
+.preview{width:66px;height:88px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+.preview canvas{width:100%;height:100%;object-fit:contain}
+.file-info{flex:1;min-width:190px}.file-name{font-weight:600;font-size:.92rem;margin-bottom:5px;word-break:break-word}
+.file-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.76rem;color:var(--ink-soft)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:100px;background:rgba(74,94,120,.12);color:var(--ink-soft)}
+.tag.locked{background:rgba(220,38,38,.1);color:var(--error)}.tag.warn{background:rgba(217,119,6,.14);color:var(--accent-dark)}.tag.ok{background:rgba(5,150,105,.14);color:var(--success)}
+.remove-btn{color:var(--ink-soft);padding:9px;border-radius:9px;font-size:.82rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.remove-btn:hover{background:rgba(220,38,38,.08);color:var(--error)}
+.step-title{font-family:var(--serif);font-size:1.05rem;margin:22px 0 12px}.step-title span{font-family:var(--sans);font-size:.75rem;font-weight:500;color:var(--ink-soft)}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.setting{padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.setting:focus-within{border-color:var(--accent)}.setting.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.setting label{display:block;font-weight:600;font-size:.82rem;margin-bottom:7px}
+.setting input[type=text],.setting input[type=password],.setting select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem}
+.setting small{display:block;margin-top:7px;font-size:.72rem;color:var(--ink-soft);line-height:1.5}
+.pw{position:relative}.pw input{padding-right:42px!important}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+.eye:hover{background:rgba(15,42,74,.06);color:var(--brand)}.eye svg{width:18px;height:18px}
+.pw-err{display:none;margin-top:8px;font-size:.8rem;font-weight:600;color:var(--error)}.pw-err.show{display:block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch{position:relative;width:44px;height:24px;flex-shrink:0;display:inline-block}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.slider{position:absolute;cursor:pointer;inset:0;background:var(--line);border-radius:24px;transition:.2s}
+.slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+.slider{background:var(--accent)}.switch input:checked+.slider::before{transform:translateX(20px)}
+.note{display:flex;gap:10px;margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.8rem;color:var(--ink-soft);line-height:1.55;background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.3)}
+.note svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:var(--accent)}.note strong{color:var(--ink)}
+.action-bar{display:flex;justify-content:center;margin-top:22px}
+.btn-main{background:var(--accent);color:#fff;padding:14px 38px;border-radius:13px;font-weight:700;font-size:1rem;box-shadow:0 4px 0 var(--accent-dark);transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;gap:8px}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--accent-dark)}.btn-main:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-dark)}
+.btn-main:disabled{opacity:.5;cursor:not-allowed;transform:none}.btn-main svg{width:18px;height:18px}
+.error-msg{display:none;margin-top:16px;padding:12px 16px;border-radius:12px;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);color:var(--error);font-size:.86rem;font-weight:600;text-align:center}.error-msg.show{display:block}
+.download-box{display:none;margin-top:20px;padding:20px;background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.3);border-radius:var(--radius)}.download-box.active{display:block}
+.download-box h4{font-family:var(--serif);font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}.download-box h4 svg{width:20px;height:20px;color:var(--success)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--card);border:1px solid rgba(5,150,105,.35);border-radius:14px;padding:16px}
+.dl-main{flex:1;min-width:220px}.dl-main input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;font-size:.9rem}
+.dl-meta{font-size:.76rem;color:var(--ink-soft);margin-top:7px;line-height:1.6}
+.dl-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:700;font-size:.88rem;background:var(--success);color:#fff;box-shadow:0 3px 0 #047857;transition:transform .15s}.dl-btn:hover{transform:translateY(-2px)}.dl-btn svg{width:16px;height:16px}
+/* SECTIONS */
+.section{padding:52px 0}.section-head{text-align:center;max-width:620px;margin:0 auto 32px}
+.section-head h2{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:8px;letter-spacing:-.01em}.section-head p{color:var(--ink-soft);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.box:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand-2)}
+.num{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+.box h3{font-family:var(--serif);font-size:1.02rem;margin-bottom:6px}.box p{font-size:.85rem;color:var(--ink-soft)}
+a.box .go{display:inline-block;margin-top:10px;font-size:.82rem;font-weight:600;color:var(--brand-2)}a.box:hover .go{color:var(--accent)}
+.cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-radius:20px;padding:44px 24px;text-align:center;color:#fff}
+.cta h2{font-family:var(--serif);font-size:clamp(1.4rem,3.2vw,2rem);margin-bottom:8px}.cta p{opacity:.85;margin-bottom:18px}
+.cta a{display:inline-block;background:#fff;color:var(--brand);padding:12px 26px;border-radius:12px;font-weight:600;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.footer{background:linear-gradient(135deg,#0b1f38,#0f2a4a 50%,#1b3b6b);color:#c7d2e0;padding:44px 0 20px;margin-top:24px;border-top:3px solid var(--brand-2)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:24px}}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}.footer-brand h3{font-family:var(--serif);font-size:1.05rem;color:#fff}.footer-brand p{font-size:.65rem;color:#8a9bb5}
+.footer-text{font-size:.84rem;color:#8a9bb5;max-width:36ch;line-height:1.7}
+.footer h4{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8a9bb5;margin-bottom:10px}
+.footer-links{display:flex;flex-direction:column;gap:7px}.footer-links a{font-size:.84rem;width:fit-content}.footer-links a:hover{color:#fff}
+.copyright{font-size:.72rem;color:#6b7d96;padding-top:16px;margin-top:16px;text-align:center}
+/* LOADER + TOAST */
+.overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(250,248,245,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.overlay.active{display:flex}
+.loader-box{width:min(340px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 32px;box-shadow:var(--shadow-hover);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.spinner{width:64px;height:64px}.spinner svg{width:100%;height:100%;animation:rot 1.4s linear infinite}
+.spinner .track{fill:none;stroke:rgba(15,42,74,.12);stroke-width:5}.spinner .arc{fill:none;stroke:url(#sg);stroke-width:5;stroke-linecap:round;stroke-dasharray:90 150}
+@keyframes rot{to{transform:rotate(360deg)}}
+.loader-text{font-family:var(--serif);font-weight:700;font-size:1.05rem}.loader-sub{font-size:.82rem;color:var(--ink-soft)}
+.bar{width:100%;height:6px;background:var(--line);border-radius:20px;overflow:hidden}.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--brand-2),var(--accent));transition:width .35s}
+.cancel-btn{font-size:.82rem;font-weight:600;color:var(--ink-soft);padding:8px 18px;border:1px solid var(--line);border-radius:10px}.cancel-btn:hover{color:var(--error);border-color:var(--error)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:13px;font-size:.88rem;font-weight:500;box-shadow:var(--shadow-hover);z-index:10000;opacity:0;transition:transform .35s var(--ease-out),opacity .35s;max-width:90vw}
+.toast.show{transform:translate(-50%,0);opacity:1}.toast.error{background:#7f1d1d}
+@media(max-width:768px){.tool-card{padding:16px}.file-card{flex-direction:column;align-items:stretch}.preview{width:100%;height:130px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<nav class="nav" id="nav" aria-label="Main"><div class="nav-inner">
+  <a href="index.html" class="brand" aria-label="PDFBoon Home"><img src="images/logo.png" alt="PDFBoon logo" class="logo-img" width="38" height="38"><div><div class="brand-name">PDFBoon</div><div class="brand-sub">Fast PDF Toolkit</div></div></a>
+  <div class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="unlock.html" aria-current="page">Unlock PDF</a><a href="lock.html">Protect PDF</a><a href="tools.html" class="nav-cta">Explore All Tools</a></div>
+  <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="tools.html">Tools</a></li><li aria-current="page">Unlock PDF</li></ol></nav>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-    <div class="nav-container">
+<main>
+<section class="hero"><div class="container">
+  <div class="hero-badge"><span class="dot"></span> 100% Browser-based · Files never leave your device</div>
+  <h1>Unlock PDF — remove <span>password</span> &amp; restrictions</h1>
+  <p>Lossless unlock keeps your text selectable and the file small. Works with password-protected and print/copy/edit-restricted PDFs.</p>
 
-        <div class="logo-wrapper">
-            <div class="logo-box">
-                <img src="images/logo.png" class="logo-image">
-            </div>
+  <div class="tool-card">
+    <label class="upload-box" id="uploadBox" for="pdfInput">
+      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+      <div><h2 id="uploadTitle">Drag &amp; drop your locked PDF here</h2><p>or click to browse — PDF files only</p></div>
+      <span class="browse-btn" id="browseLabel">Browse PDF</span>
+      <input class="sr-only" type="file" id="pdfInput" accept="application/pdf,.pdf">
+    </label>
 
-            <div>
-                <h2 class="logo-title">PDFBoon</h2>
-                <p class="logo-subtitle">Fast PDF Toolkit</p>
-            </div>
-        </div>
-
-        <div class="nav-links" id="navLinks">
-            <a href="index.html" class="nav-link">Home</a>
-
-            <div class="current-tool-pill">
-            🟢<i class="fa-solid fa-unlock"></i> Unlock PDF</div>
-
-            <div class="nav-item" id="toolsDropdown">
-                <button class="nav-tools-btn" id="toolsToggle" type="button">
-                    <i class="fa-solid fa-grip"></i> Tools <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
-                </button>
-                <div class="dropdown-menu">
-
-                    <div class="dropdown-category">Other frequently used</div>
-                  <a href="compress.html" class="dropdown-link"><i class="fa-solid fa-file-zipper"></i> Compress PDF</a>
-                  
-                    <a href="merge.html" class="dropdown-link"><i class="fa-solid fa-object-group"></i> Merge PDF</a>
-                    
-<a href="lock.html" class="dropdown-link"><i class="fa-solid fa-lock"></i> Lock PDF</a>
-                    
-
-                    <a href="tools.html" class="dropdown-link view-all"><i class="fa-solid fa-grip"></i> View All Tools</a>
-                </div>
-            </div>
-
-            <a href="about.html" class="nav-link">About</a>
-            <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-
-        <button class="mobile-menu" id="mobileMenuBtn" type="button">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-    </div>
-</nav>
-
-<!-- BREADCRUMB STATUS BAR -->
-<div class="breadcrumb-bar">
-    <div class="breadcrumb-inner">
-        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-        <i class="fa-solid fa-chevron-right"></i>
-        <a href="tools.html"><i class="fa-solid fa-tools"></i> Tools</a>
-        <i class="fa-solid fa-chevron-right"></i>
-        <span class="breadcrumb-current"><i class="fa-solid fa-unlock"></i> Unlock PDF</span>
-    </div>
-</div>
-
-<div class="container">
-
-<h1 class="title">
-Remove Password from PDF
-</h1>
-
-<p class="subtitle">
-Unlock a password-protected PDF and remove its restrictions, right in your browser
-</p>
-
-<div class="trust-row">
-<div class="trust-pill"><i class="fa-solid fa-key"></i> You Provide the Password</div>
-<div class="trust-pill"><i class="fa-solid fa-shield-halved"></i> 100% Browser-side</div>
-<div class="trust-pill"><i class="fa-solid fa-cloud-arrow-up"></i> No File Upload to Server</div>
-</div>
-
-<label class="upload-box" id="uploadBox" for="pdfInput">
-
-<div class="upload-icon">
-<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M14 6C14 3.79086 15.7909 2 18 2H38L50 14V58C50 60.2091 48.2091 62 46 62H18C15.7909 62 14 60.2091 14 58V6Z" fill="#2563eb"/>
-  <path d="M38 2L50 14H40C38.8954 14 38 13.1046 38 12V2Z" fill="#1d4ed8"/>
-  <rect x="21" y="46" width="22" height="3" rx="1.5" fill="#ffffff"/>
-  <circle cx="32" cy="32" r="16" fill="#0891b2"/>
-  <rect x="25" y="30" width="14" height="11" rx="2.5" fill="#ffffff"/>
-  <path d="M27 30V27C27 24.7909 28.7909 23 31 23C32.4517 23 33.7182 23.7714 34.4118 24.9256" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-  <circle cx="32" cy="35" r="1.8" fill="#0891b2"/>
-</svg>
-</div>
-
-<h2>Drag & Drop a Locked PDF</h2>
-
-<p>or click here to Browse</p>
-
-<input
-type="file"
-id="pdfInput"
-accept="application/pdf">
-
-</label>
-
-<div class="file-summary hidden" id="fileSummary">
-<div class="preview" id="previewBox"><i class="fa-solid fa-file-pdf"></i></div>
-<div class="info">
-<div class="name" id="summaryName">--</div>
-<div class="meta">
-<span id="summaryMeta">--</span>
-<span class="status-tag checking" id="statusTag"><i class="fa-solid fa-spinner fa-spin"></i> Checking...</span>
-</div>
-</div>
-<button class="remove-file" id="removeFile">Remove file</button>
-</div>
-
-<div class="section hidden" id="passwordSection">
-
-<h3 class="section-title">Enter Password</h3>
-
-<div class="settings">
-
-<div class="card password-card" id="passwordCard">
-<label>PDF Password</label>
-<div class="password-field">
-<input type="password" id="pdfPassword" placeholder="Enter the password used to lock this PDF" autocomplete="off">
-<button class="toggle-eye" data-target="pdfPassword" type="button"><i class="fa-solid fa-eye"></i></button>
-</div>
-<div class="password-error" id="passwordError">Incorrect password. Please try again.</div>
-<small>This file is password protected. Enter the correct password to continue — everything happens locally, nothing is sent anywhere.</small>
-</div>
-
-</div>
-
-</div>
-
-<div class="section hidden" id="settingsSection">
-
-<h3 class="section-title">Output Settings</h3>
-
-<div class="settings">
-
-<div class="card">
-<label>Output Quality</label>
-<select id="qualityMode">
-<option value="high">High Quality (Recommended)</option>
-<option value="balanced">Balanced</option>
-<option value="compact">Compact (Smaller File)</option>
-</select>
-<small>Higher quality keeps pages sharper but produces a larger file.</small>
-</div>
-
-<div class="card">
-<label>Output File Name</label>
-<input type="text" id="renameInput" placeholder="File name">
-<small>Saved as "&lt;name&gt;.pdf"</small>
-</div>
-
-</div>
-
-<div class="info-note">
-<i class="fa-solid fa-circle-info"></i>
-<div><strong>How this works:</strong> once the password is verified, PDFBoon renders every page and rebuilds a brand-new PDF with no password and no printing/copying/editing restrictions attached. The visual content stays identical — only the protection is removed.</div>
-</div>
-
-</div>
-
-<div class="action-area hidden" id="actionArea">
-
-<button class="btn unlock-btn" id="unlockBtn" disabled>
-<i class="fa-solid fa-unlock" style="margin-right:8px;"></i>Remove Password
-</button>
-
-<div class="loader" id="loader"></div>
-
-<div class="progress" id="progress">
-<div class="progress-bar" id="progressBar"></div>
-</div>
-<div class="progress-label" id="progressLabel">Processing pages...</div>
-
-<div class="error-msg" id="errorMsg"></div>
-
-</div>
-
-<div class="results" id="results">
-
-<div class="result-card">
-<div class="result-left">
-<div class="result-icon">
-<svg viewBox="0 0 26 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M3 2C3 0.895431 3.89543 0 5 0H16L23 7V28C23 29.1046 22.1046 30 21 30H5C3.89543 30 3 29.1046 3 28V2Z" fill="#10b981"/>
-<path d="M16 0L23 7H18C16.8954 7 16 6.10457 16 5V0Z" fill="#0e9c6f"/>
-<rect x="8" y="17" width="10" height="8" rx="1.8" fill="#ffffff"/>
-<path d="M10.5 20.5C10.5 19.1193 11.6193 18 13 18C14.3807 18 15.5 19.1193 15.5 20.5" stroke="#0e9c6f" stroke-width="1.8" stroke-linecap="round"/>
-</svg>
-</div>
-<div class="result-text">
-<input type="text" class="result-rename" id="resultRename">
-<div class="result-meta"><i class="fa-solid fa-circle-check"></i> Password &amp; Restrictions Removed</div>
-</div>
-</div>
-<a class="result-download" id="downloadBtn"><i class="fa-solid fa-download" style="margin-right:8px;"></i>Download</a>
-</div>
-
-<p class="success-note">Your PDF is fully unlocked — no password, no printing/copying/editing restrictions.</p>
-
-</div>
-
-</div>
-
-<footer class="footer">
-
-    <div class="footer-simple">
-
-        <div class="footer-brand">
-            <img src="images/logo.png">
-            <div>
-                <h2 class="footer-title">PDFBoon</h2>
-                <p class="footer-subtitle">Fast PDF Toolkit</p>
-            </div>
-        </div>
-
-        <div class="footer-simple-links">
-            <a href="index.html">Home</a>
-            <a href="tools.html">All Tools</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-        </div>
-
-        <div class="footer-social">
-            <a href="not.html"><i class="fab fa-facebook"></i></a>
-            <a href="not.html"><i class="fab fa-linkedin"></i></a>
-            <a href="not.html"><i class="fab fa-instagram"></i></a>
-        </div>
-
+    <div class="file-card" id="fileCard" hidden>
+      <div class="preview" id="previewBox"><canvas id="summaryPreview"></canvas></div>
+      <div class="file-info"><div class="file-name" id="summaryName">—</div>
+        <div class="file-meta"><span id="summaryMeta">—</span><span class="tag" id="statusTag">Checking…</span></div></div>
+      <button type="button" class="remove-btn" id="removeFile"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Remove</button>
     </div>
 
-    <div class="footer-bottom">
-        <p class="copyright">© 2026 PDFBoon. All Rights Reserved.</p>
-        
+    <div id="wrap" hidden>
+      <div id="pwSection" hidden>
+        <h3 class="step-title">Enter password <span>(the one used to open this PDF)</span></h3>
+        <div class="setting" id="pwCard">
+          <label for="pdfPassword">PDF password</label>
+          <div class="pw"><input type="password" id="pdfPassword" placeholder="Enter the password" autocomplete="off">
+            <button type="button" class="eye" id="eyeBtn" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <div class="pw-err" id="pwErr">Incorrect password. Please try again.</div>
+          <small>The password is checked locally in your browser. We can only unlock files when you know the password.</small>
+        </div>
+      </div>
+
+      <h3 class="step-title">Unlock options</h3>
+      <div class="settings">
+        <div class="setting"><label for="method">Unlock method</label>
+          <select id="method"><option value="auto">Smart (recommended)</option><option value="lossless">Lossless only — keep text &amp; vectors</option><option value="image">Image rebuild — strongest</option></select>
+          <small>Smart tries lossless first and falls back to image rebuild if the file is unusual.</small></div>
+        <div class="setting" id="qualWrap"><label for="quality">Image quality (rebuild only)</label>
+          <select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="compact">Compact (smaller file)</option></select>
+          <small>Used only when pages are rebuilt as images.</small></div>
+        <div class="setting"><div class="row"><label for="stripMeta" style="margin:0">Remove metadata</label><label class="switch"><input type="checkbox" id="stripMeta"><span class="slider"></span></label></div>
+          <small>Clears title, author, subject, keywords and creator from the output.</small></div>
+        <div class="setting"><label for="renameInput">Output file name</label><input type="text" id="renameInput" placeholder="file-name"><small>Saved as “&lt;name&gt;.pdf”</small></div>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Use only on files you own or may unlock.</strong> The output is re-opened without any password and checked for page count and permissions before you can download it.</div></div>
+      <div class="action-bar"><button class="btn-main" id="unlockBtn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg><span id="unlockLabel">Unlock PDF</span></button></div>
+      <div class="error-msg" id="errorMsg"></div>
+
+      <div class="download-box" id="downloadBox" role="status" aria-live="polite">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Your PDF is unlocked!</h4>
+        <div class="dl"><div class="dl-main"><input type="text" id="resultRename" aria-label="Download file name"><div class="dl-meta" id="dlMeta">—</div></div>
+          <a class="dl-btn" id="downloadBtn" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Download PDF</a></div>
+      </div>
     </div>
+  </div>
+</div></section>
 
-</footer>
+<section class="section"><div class="container">
+  <div class="section-head"><h2>Three simple steps</h2></div>
+  <div class="grid">
+    <div class="box"><div class="num">1</div><h3>Add your PDF</h3><p>Drop a locked file. Nothing is uploaded — everything runs in your browser.</p></div>
+    <div class="box"><div class="num">2</div><h3>Enter the password</h3><p>Only needed if the file asks for one. Restriction-only files unlock without it.</p></div>
+    <div class="box"><div class="num">3</div><h3>Download &amp; verify</h3><p>Get a PDF with no password and no print, copy or edit limits — checked before download.</p></div>
+  </div>
+</div></section>
 
+<section class="section" style="padding-top:0"><div class="container">
+  <div class="section-head"><h2>Keep working with your PDF</h2></div>
+  <div class="grid">
+    <a class="box" href="lock.html"><h3>Protect PDF</h3><p>Add a password and permissions.</p><span class="go">Open tool →</span></a>
+    <a class="box" href="compress.html"><h3>Compress PDF</h3><p>Shrink a PDF to a target size.</p><span class="go">Open tool →</span></a>
+    <a class="box" href="merge.html"><h3>Merge PDF</h3><p>Combine several PDFs into one file.</p><span class="go">Open tool →</span></a>
+    <a class="box" href="split.html"><h3>Split PDF</h3><p>Extract pages or split by range.</p><span class="go">Open tool →</span></a>
+  </div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="container"><div class="cta"><h2>Need another PDF tool?</h2><p>Merge, split, compress and more — all free, all private.</p><a href="tools.html">Explore All Tools</a></div></div></section>
+</main>
+
+<footer class="footer"><div class="container">
+  <div class="footer-grid">
+    <div><div class="footer-brand"><img src="images/logo.png" alt="PDFBoon logo" class="logo-img" width="36" height="36"><div><h3>PDFBoon</h3><p>Fast PDF Toolkit</p></div></div><p class="footer-text">Fast, secure and modern PDF tools that work directly in your browser. No uploads, no accounts, no limits.</p></div>
+    <div><h4>Quick Links</h4><div class="footer-links"><a href="compress.html">Compress PDF</a><a href="merge.html">Merge PDF</a><a href="split.html">Split PDF</a><a href="tools.html">All Tools</a></div></div>
+    <div><h4>Company</h4><div class="footer-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+  </div>
+  <p class="copyright">© 2026 PDFBoon. All rights reserved. Built by Vikshant Kralta.</p>
+</div></footer>
+
+<div class="overlay" id="overlay" role="alertdialog" aria-live="assertive" aria-label="Unlocking PDF"><div class="loader-box">
+  <div class="spinner"><svg viewBox="0 0 60 60"><defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1b4b8a"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><circle class="track" cx="30" cy="30" r="24"/><circle class="arc" cx="30" cy="30" r="24"/></svg></div>
+  <div class="loader-text" id="lText">Unlocking PDF...</div><div class="loader-sub" id="lSub">Please wait</div>
+  <div class="bar"><div id="lBar"></div></div><button class="cancel-btn" id="cancelBtn" type="button">Cancel</button>
+</div></div>
+<div class="toast" id="toast" role="status"><span id="toastText">Done</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.7.4/dist/pdf-lib.min.js"></script>
 <script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const tick = () => new Promise((r) => setTimeout(r, 0));
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-/* Mobile navbar toggle */
-document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-  document.getElementById('navLinks').classList.toggle('active');
-});
+const fmt = (b) => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : (b / 1024).toFixed(2) + ' KB';
+const ALL_FLAGS = [0x04, 0x08, 0x10, 0x20, 0x100, 0x200, 0x400, 0x800];
+function toast(m, err = false) { const t = $('toast'); $('toastText').textContent = m; t.classList.toggle('error', err); t.classList.add('show'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 3500); }
+function loader(text, sub, pct) { $('lText').textContent = text; $('lSub').textContent = sub; if (typeof pct === 'number') $('lBar').style.width = pct + '%'; $('overlay').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function hideLoader() { $('overlay').classList.remove('active'); $('cancelBtn').textContent = 'Cancel'; document.body.style.overflow = ''; $('lBar').style.width = '0'; }
+const showError = (m) => { $('errorMsg').textContent = m; $('errorMsg').classList.add('show'); };
+const hideError = () => $('errorMsg').classList.remove('show');
+const setTag = (cls, txt) => { const t = $('statusTag'); t.className = 'tag ' + cls; t.textContent = txt; };
+const closeDoc = (d) => { try { const r = d && (d.loadingTask ? d.loadingTask.destroy() : d.destroy && d.destroy()); return Promise.resolve(r).catch(() => {}); } catch (e) { return Promise.resolve(); } };
 
-/* Tools dropdown */
-const toolsDropdown = document.getElementById('toolsDropdown');
-const toolsToggle = document.getElementById('toolsToggle');
+let file = null, master = null, pages = 0, needsPw = false, busy = false, cancelled = false, outUrl = null, renameDirty = false;
+const fresh = () => new Uint8Array(master.slice(0));            // pdf.js detaches buffers, so every call gets a copy
+const openPdf = (bytes, password) => pdfjsLib.getDocument({ data: bytes.slice(0), password }).promise;
+const isPwErr = (e) => e && e.name === 'PasswordException';
+const isRestricted = (perms) => !!perms && ALL_FLAGS.some((f) => !perms.includes(f));
 
-toolsToggle.addEventListener('click', (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  toolsDropdown.classList.toggle('open');
-});
+/* ---------- upload ---------- */
+$('pdfInput').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) loadFile(f); });
+const box = $('uploadBox');
+box.addEventListener('dragover', (e) => { e.preventDefault(); box.classList.add('active'); });
+box.addEventListener('dragleave', () => box.classList.remove('active'));
+box.addEventListener('drop', (e) => { e.preventDefault(); box.classList.remove('active'); const f = [...e.dataTransfer.files].find((x) => x.type === 'application/pdf' || /\.pdf$/i.test(x.name)); if (f) loadFile(f); });
+$('removeFile').addEventListener('click', reset);
+$('renameInput').addEventListener('input', () => { renameDirty = true; });
 
-document.addEventListener('click', (e) => {
-  if (!toolsDropdown.contains(e.target)) {
-    toolsDropdown.classList.remove('open');
-  }
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    toolsDropdown.classList.remove('open');
-  }
-});
-
-/* ============ UNLOCK LOGIC ============ */
-
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-const pdfInput = document.getElementById('pdfInput');
-const uploadBox = document.getElementById('uploadBox');
-const fileSummary = document.getElementById('fileSummary');
-const previewBox = document.getElementById('previewBox');
-const summaryName = document.getElementById('summaryName');
-const summaryMeta = document.getElementById('summaryMeta');
-const statusTag = document.getElementById('statusTag');
-const removeFile = document.getElementById('removeFile');
-
-const passwordSection = document.getElementById('passwordSection');
-const passwordCard = document.getElementById('passwordCard');
-const pdfPasswordInput = document.getElementById('pdfPassword');
-const passwordError = document.getElementById('passwordError');
-
-const settingsSection = document.getElementById('settingsSection');
-const qualityMode = document.getElementById('qualityMode');
-const renameInput = document.getElementById('renameInput');
-
-const actionArea = document.getElementById('actionArea');
-const unlockBtn = document.getElementById('unlockBtn');
-const loader = document.getElementById('loader');
-const progress = document.getElementById('progress');
-const progressBar = document.getElementById('progressBar');
-const progressLabel = document.getElementById('progressLabel');
-const errorMsg = document.getElementById('errorMsg');
-
-const results = document.getElementById('results');
-const resultRename = document.getElementById('resultRename');
-const downloadBtn = document.getElementById('downloadBtn');
-
-let currentFile = null;
-let currentPdfBytes = null;
-let needsPassword = false;
-let verifiedPassword = null; // password confirmed to work, or null if none needed
-let openPdfDoc = null;       // pdf.js document opened successfully (with password if required)
-
-/* ---------- File Upload ---------- */
-
-pdfInput.addEventListener('change', (e) => {
-  if (e.target.files.length) loadFile(e.target.files[0]);
-});
-
-uploadBox.addEventListener('dragover', (e) => {
-  e.preventDefault();
-  uploadBox.classList.add('active');
-});
-
-uploadBox.addEventListener('dragleave', () => {
-  uploadBox.classList.remove('active');
-});
-
-uploadBox.addEventListener('drop', (e) => {
-  e.preventDefault();
-  uploadBox.classList.remove('active');
-  const file = [...e.dataTransfer.files].find(f => f.type === 'application/pdf');
-  if (file) loadFile(file);
-});
-
-removeFile.addEventListener('click', () => {
-  resetTool();
-});
-
-function formatSize(bytes){
-  if(bytes > 1024 * 1024) return (bytes/(1024*1024)).toFixed(2)+' MB';
-  return (bytes/1024).toFixed(2)+' KB';
+function hideResult() { $('downloadBox').classList.remove('active'); if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; } }
+function reset() {
+  if (busy) return;
+  file = master = null; pages = 0; needsPw = false;
+  $('fileCard').hidden = true; $('wrap').hidden = true; $('pwSection').hidden = true;
+  box.classList.remove('compact'); $('uploadTitle').textContent = 'Drag & drop your locked PDF here'; $('browseLabel').textContent = 'Browse PDF';
+  $('pdfPassword').value = ''; $('renameInput').value = ''; renameDirty = false;
+  hideError(); hideResult(); updateBtn();
 }
 
-function resetTool(){
-  currentFile = null;
-  currentPdfBytes = null;
-  needsPassword = false;
-  verifiedPassword = null;
-  openPdfDoc = null;
-
-  pdfInput.value = '';
-  fileSummary.classList.add('hidden');
-  passwordSection.classList.add('hidden');
-  settingsSection.classList.add('hidden');
-  actionArea.classList.add('hidden');
-  results.style.display = 'none';
-
-  pdfPasswordInput.value = '';
-  hidePasswordError();
-  hideError();
-  updateUnlockBtnState();
+async function renderThumb(doc) {
+  try {
+    const p = await doc.getPage(1), vp = p.getViewport({ scale: 0.4 }), c = $('summaryPreview');
+    c.width = vp.width; c.height = vp.height;
+    await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+  } catch (e) { /* keep empty preview */ }
 }
 
-async function loadFile(file){
-  hideError();
-  results.style.display = 'none';
-  needsPassword = false;
-  verifiedPassword = null;
-  openPdfDoc = null;
-  hidePasswordError();
-  pdfPasswordInput.value = '';
+async function loadFile(f) {
+  if (busy) { toast('Please wait — a PDF is still being processed', true); return; }
+  hideError(); hideResult();
+  let bytes;
+  try { bytes = await f.arrayBuffer(); } catch (e) { showError('Could not read this file. Please try again.'); return; }
 
-  currentFile = file;
-  currentPdfBytes = await file.arrayBuffer();
+  let doc = null, restricted = false, pw = false;
+  try {
+    doc = await openPdf(new Uint8Array(bytes));
+    restricted = isRestricted(await doc.getPermissions());
+  } catch (e) {
+    if (isPwErr(e)) pw = true;
+    else { showError('This file looks invalid or damaged. Try a different PDF.'); return; }
+  }
+  file = f; master = bytes; needsPw = pw; pages = doc ? doc.numPages : 0;
 
-  fileSummary.classList.remove('hidden');
-  summaryName.textContent = file.name;
-  summaryMeta.textContent = formatSize(file.size);
-  setStatusTag('checking', '<i class="fa-solid fa-spinner fa-spin"></i> Checking...');
-  passwordSection.classList.add('hidden');
-  settingsSection.classList.add('hidden');
-  actionArea.classList.add('hidden');
-  previewBox.innerHTML = '<i class="fa-solid fa-file-pdf"></i>';
+  $('fileCard').hidden = false; $('wrap').hidden = false; box.classList.add('compact');
+  $('uploadTitle').textContent = 'Replace PDF'; $('browseLabel').textContent = 'Replace';
+  $('summaryName').textContent = f.name;
+  $('summaryMeta').textContent = (pages ? `${pages} page${pages > 1 ? 's' : ''} · ` : '') + fmt(f.size);
+  $('pwSection').hidden = !pw; $('pdfPassword').value = ''; $('pwErr').classList.remove('show');
+  if (pw) setTag('locked', 'Password protected');
+  else if (restricted) setTag('warn', 'Restrictions found');
+  else setTag('ok', 'No protection found');
+  if (doc) { await renderThumb(doc); closeDoc(doc); }
+  else { const c = $('summaryPreview'); c.width = c.height = 1; }
+  if (!renameDirty || !$('renameInput').value.trim()) { $('renameInput').value = f.name.replace(/\.pdf$/i, '') + ' unlocked'; renameDirty = false; }
+  $('unlockLabel').textContent = pw ? 'Unlock PDF' : 'Remove restrictions';
+  updateBtn();
+  if (pw) $('pdfPassword').focus();
+}
 
-  try{
-    const doc = await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0) }).promise;
-    /* Opened without a password — either not encrypted, or only owner-restricted */
-    openPdfDoc = doc;
-    needsPassword = false;
-    setStatusTag('unlocked-status', '<i class="fa-solid fa-lock-open"></i> No password needed');
-    await renderThumb(doc);
-    revealSettings();
-  }catch(err){
-    if(err && err.name === 'PasswordException'){
-      needsPassword = true;
-      setStatusTag('locked', '<i class="fa-solid fa-lock"></i> Password protected');
-      passwordSection.classList.remove('hidden');
-      actionArea.classList.remove('hidden');
-      unlockBtn.innerHTML = '<i class="fa-solid fa-unlock" style="margin-right:8px;"></i>Unlock PDF';
-      pdfPasswordInput.focus();
-      updateUnlockBtnState();
-    } else {
-      setStatusTag('locked', '<i class="fa-solid fa-triangle-exclamation"></i> Could not read file');
-      showError('This file could not be read. It may be corrupted or not a valid PDF.');
+/* ---------- password UI ---------- */
+$('eyeBtn').addEventListener('click', () => { const i = $('pdfPassword'); i.type = i.type === 'password' ? 'text' : 'password'; $('eyeBtn').setAttribute('aria-label', i.type === 'password' ? 'Show password' : 'Hide password'); });
+$('pdfPassword').addEventListener('input', () => { $('pwErr').classList.remove('show'); updateBtn(); });
+$('pdfPassword').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('unlockBtn').disabled) $('unlockBtn').click(); });
+$('method').addEventListener('change', () => { $('qualWrap').style.opacity = $('method').value === 'lossless' ? .45 : 1; });
+function updateBtn() { $('unlockBtn').disabled = busy || !master || (needsPw && !$('pdfPassword').value); }
+
+/* ---------- unlock engines ---------- */
+async function verify(bytes) {                                   // must open with NO password, same pages, no restrictions
+  let d;
+  try { d = await openPdf(new Uint8Array(bytes)); } catch (e) { throw new Error('Output still asks for a password'); }
+  try {
+    if (d.numPages !== pages) throw new Error('Output lost pages');
+    if (isRestricted(await d.getPermissions())) throw new Error('Output still has restrictions');
+  } finally { await closeDoc(d); }
+}
+function stripMeta(doc) { ['setTitle', 'setAuthor', 'setSubject', 'setProducer', 'setCreator'].forEach((m) => doc[m]('')); doc.setKeywords([]); }
+
+async function losslessUnlock(pwd, strip) {
+  const doc = await PDFLib.PDFDocument.load(fresh(), { password: pwd, updateMetadata: false });
+  if (strip) stripMeta(doc);
+  return await doc.save({ useObjectStreams: true });
+}
+
+async function imageUnlock(pwd, strip) {
+  const preset = { high: [2.2, 0.94], balanced: [1.8, 0.85], compact: [1.4, 0.7] }[$('quality').value];
+  const src = await openPdf(fresh(), pwd);
+  try {
+    const out = await PDFLib.PDFDocument.create();
+    for (let i = 1; i <= src.numPages; i++) {
+      if (cancelled) throw new Error('Cancelled');
+      loader('Rebuilding pages...', `Page ${i} / ${src.numPages}`, 30 + Math.round((i / src.numPages) * 55));
+      await tick();
+      const page = await src.getPage(i), base = page.getViewport({ scale: 1 });
+      const s = Math.min(preset[0], Math.sqrt(16000000 / (base.width * base.height)));   // keep canvas inside browser limits
+      const vp = page.getViewport({ scale: s });
+      const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', preset[1]));
+      if (!blob) throw new Error('Could not render page ' + i + ' (browser out of memory?)');
+      const img = await out.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+      c.width = c.height = 0;
+      out.addPage([base.width, base.height]).drawImage(img, { x: 0, y: 0, width: base.width, height: base.height });
     }
-  }
+    if (strip) stripMeta(out);
+    return await out.save({ useObjectStreams: true });
+  } finally { closeDoc(src); }
 }
 
-function setStatusTag(type, html){
-  statusTag.className = 'status-tag ' + type;
-  statusTag.innerHTML = html;
-}
-
-async function renderThumb(doc){
-  try{
-    const page = await doc.getPage(1);
-    const viewport = page.getViewport({ scale: 0.4 });
-    previewBox.innerHTML = '<canvas id="summaryPreview"></canvas>';
-    const canvas = document.getElementById('summaryPreview');
-    const ctx = canvas.getContext('2d');
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    await page.render({ canvasContext: ctx, viewport }).promise;
-  }catch(err){
-    /* keep the file icon if a thumbnail can't be rendered */
-  }
-}
-
-function revealSettings(){
-  settingsSection.classList.remove('hidden');
-  actionArea.classList.remove('hidden');
-  unlockBtn.innerHTML = '<i class="fa-solid fa-unlock" style="margin-right:8px;"></i>Remove Password';
-  renameInput.value = currentFile.name.replace(/\.pdf$/i, '');
-  updateUnlockBtnState();
-}
-
-/* ---------- Password Show/Hide ---------- */
-
-document.querySelectorAll('.toggle-eye').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const target = document.getElementById(btn.dataset.target);
-    const icon = btn.querySelector('i');
-    if(target.type === 'password'){
-      target.type = 'text';
-      icon.classList.remove('fa-eye');
-      icon.classList.add('fa-eye-slash');
-    } else {
-      target.type = 'password';
-      icon.classList.remove('fa-eye-slash');
-      icon.classList.add('fa-eye');
-    }
-  });
-});
-
-pdfPasswordInput.addEventListener('input', () => {
-  hidePasswordError();
-  updateUnlockBtnState();
-});
-
-pdfPasswordInput.addEventListener('keydown', (e) => {
-  if(e.key === 'Enter'){
-    e.preventDefault();
-    if(!unlockBtn.disabled) unlockBtn.click();
-  }
-});
-
-function showPasswordError(){
-  passwordError.style.display = 'block';
-  passwordCard.classList.remove('shake');
-  void passwordCard.offsetWidth; /* restart animation */
-  passwordCard.classList.add('shake');
-}
-
-function hidePasswordError(){
-  passwordError.style.display = 'none';
-}
-
-/* ---------- Button / Error State ---------- */
-
-function updateUnlockBtnState(){
-  if(!currentPdfBytes){
-    unlockBtn.disabled = true;
-    return;
-  }
-  if(needsPassword && !openPdfDoc){
-    unlockBtn.disabled = pdfPasswordInput.value.length === 0;
-  } else {
-    unlockBtn.disabled = false;
-  }
-}
-
-function showError(msg){
-  errorMsg.textContent = msg;
-  errorMsg.style.display = 'block';
-}
-
-function hideError(){
-  errorMsg.style.display = 'none';
-}
-
-/* ---------- Quality Presets ---------- */
-
-function getQualitySettings(){
-  const mode = qualityMode.value;
-  if(mode === 'high') return { scale: 2.2, quality: 0.94 };
-  if(mode === 'compact') return { scale: 1.4, quality: 0.7 };
-  return { scale: 1.8, quality: 0.85 };
-}
-
-/* ---------- Main Action ---------- */
-
-unlockBtn.addEventListener('click', async () => {
-  hideError();
-  hidePasswordError();
-  results.style.display = 'none';
-
-  if(!currentPdfBytes){
-    showError('Please upload a file first.');
-    return;
-  }
-
-  unlockBtn.disabled = true;
-  loader.style.display = 'block';
-
-  /* Step 1: make sure we have a successfully opened pdf.js document */
-  if(!openPdfDoc){
-    const pwd = pdfPasswordInput.value;
-    try{
-      openPdfDoc = await pdfjsLib.getDocument({ data: currentPdfBytes.slice(0), password: pwd }).promise;
-      verifiedPassword = pwd;
-      setStatusTag('unlocked-status', '<i class="fa-solid fa-circle-check"></i> Password verified');
-      await renderThumb(openPdfDoc);
-      revealSettings();
-    }catch(err){
-      loader.style.display = 'none';
-      unlockBtn.disabled = false;
-      if(err && err.name === 'PasswordException'){
-        showPasswordError();
-        pdfPasswordInput.focus();
-        pdfPasswordInput.select();
-      } else {
-        showError('This file could not be unlocked. It may be corrupted.');
+/* ---------- main ---------- */
+$('unlockBtn').addEventListener('click', async () => {
+  if (busy || !master) return;
+  hideError(); hideResult();
+  const pwd = needsPw ? $('pdfPassword').value : '';
+  const method = $('method').value, strip = $('stripMeta').checked;
+  busy = true; cancelled = false; updateBtn();
+  loader('Unlocking PDF...', 'Checking password', 10); await tick();
+  try {
+    if (needsPw) {                                              // pdf.js gives a reliable right/wrong password answer
+      try { const d = await openPdf(fresh(), pwd); pages = d.numPages; closeDoc(d); }
+      catch (e) {
+        if (isPwErr(e)) { hideLoader(); const c = $('pwCard'); $('pwErr').classList.add('show'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); $('pdfPassword').select(); busy = false; updateBtn(); return; }
+        throw e;
       }
-      updateUnlockBtnState();
-      return;
     }
-  }
-
-  /* Step 2: rebuild an unrestricted PDF from the rendered pages */
-  progress.style.display = 'block';
-  progressLabel.style.display = 'block';
-  progressBar.style.width = '0%';
-
-  try{
-    const { scale, quality } = getQualitySettings();
-    const totalPages = openPdfDoc.numPages;
-    const newPdf = await PDFLib.PDFDocument.create();
-
-    for(let i = 1; i <= totalPages; i++){
-      const page = await openPdfDoc.getPage(i);
-      const viewport = page.getViewport({ scale });
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      await page.render({ canvasContext: ctx, viewport }).promise;
-
-      const imageData = canvas.toDataURL('image/jpeg', quality);
-      const jpg = await newPdf.embedJpg(imageData);
-      const pdfPage = newPdf.addPage([viewport.width, viewport.height]);
-      pdfPage.drawImage(jpg, { x: 0, y: 0, width: viewport.width, height: viewport.height });
-
-      progressLabel.textContent = `Processing page ${i} of ${totalPages}...`;
-      progressBar.style.width = ((i / totalPages) * 100) + '%';
+    let bytes = null, used = '';
+    if (method !== 'image') {
+      loader('Unlocking PDF...', 'Lossless unlock', 35); await tick();
+      try { const b = await losslessUnlock(pwd, strip); await verify(b); bytes = b; used = 'Lossless — text & vectors preserved'; }
+      catch (e) { if (method === 'lossless') throw new Error('Lossless unlock failed (' + (e.message || e) + '). Try “Smart” or “Image rebuild”.'); console.warn('Lossless failed, falling back:', e); }
     }
-
-    const outBytes = await newPdf.save({ useObjectStreams: true });
-    const blob = new Blob([outBytes], { type: 'application/pdf' });
-    const url = URL.createObjectURL(blob);
-
-    const baseName = renameInput.value.trim() || currentFile.name.replace(/\.pdf$/i, '') + ' unlocked PDFBoon';
-
-    resultRename.value = baseName;
-    downloadBtn.href = url;
-    downloadBtn.download = `${baseName}.pdf`;
-
-    resultRename.oninput = () => {
-      const cleanName = resultRename.value.trim() || baseName;
-      downloadBtn.download = `${cleanName}.pdf`;
-    };
-
-    loader.style.display = 'none';
-    progress.style.display = 'none';
-    progressLabel.style.display = 'none';
-    unlockBtn.disabled = false;
-
-    results.style.display = 'block';
-    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-
-  }catch(err){
-    console.error(err);
-    loader.style.display = 'none';
-    progress.style.display = 'none';
-    progressLabel.style.display = 'none';
-    unlockBtn.disabled = false;
-    showError('Oops! Something went wrong while unlocking this file.');
-  }
+    if (cancelled) throw new Error('Cancelled');
+    if (!bytes) {
+      loader('Rebuilding pages...', 'Preparing', 30); await tick();
+      const b = await imageUnlock(pwd, strip); await verify(b); bytes = b; used = 'Image rebuild — pages converted to images';
+    }
+    loader('Unlocking PDF...', 'Finalizing', 97); await tick();
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    outUrl = URL.createObjectURL(blob);
+    const base = () => ($('resultRename').value.trim() || 'unlocked').replace(/[\\/:*?"<>|]+/g, '_');
+    $('resultRename').value = ($('renameInput').value.trim() || file.name.replace(/\.pdf$/i, '') + ' unlocked');
+    $('downloadBtn').href = outUrl; $('downloadBtn').download = base() + '.pdf';
+    $('resultRename').oninput = () => { $('downloadBtn').download = base() + '.pdf'; };
+    $('dlMeta').innerHTML = `${fmt(blob.size)} · ${pages} page${pages > 1 ? 's' : ''}<br>${used}<br>No password · no restrictions · verified ✓${strip ? ' · metadata removed' : ''}`;
+    $('downloadBox').classList.add('active'); $('downloadBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    toast('PDF unlocked & verified · ' + fmt(blob.size));
+  } catch (err) {
+    if (err && err.message === 'Cancelled') toast('Cancelled', true);
+    else { console.error(err); showError('Could not unlock this PDF: ' + ((err && err.message) || 'unknown error') + '. No file was produced.'); toast('Unlock failed', true); }
+  } finally { hideLoader(); busy = false; updateBtn(); }
 });
 
+$('cancelBtn').addEventListener('click', () => { cancelled = true; $('cancelBtn').textContent = 'Cancelling…'; });
+window.addEventListener('beforeunload', (e) => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('scroll', () => $('nav').classList.toggle('scrolled', scrollY > 8), { passive: true });
+$('navBurger').addEventListener('click', () => { const o = $('navLinks').classList.toggle('open'); $('navBurger').setAttribute('aria-expanded', o); });
+})();
 </script>
-
 </body>
 </html>
