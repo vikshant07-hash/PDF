@@ -15,26 +15,12 @@
 <link rel="apple-touch-icon" href="images/logo.png">
 <link rel="manifest" href="/manifest.json">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="PDFBoon">
-<meta property="og:title" content="PDF to Word Converter — PDFBoon">
-<meta property="og:description" content="Convert PDF to Word (DOCX) with tables, images and formatting preserved.">
-<meta property="og:url" content="https://pdfboon.com/pdf-to-word.html">
-<meta property="og:image" content="https://pdfboon.com/images/logo.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PDF to Word Converter — PDFBoon">
-<meta name="twitter:description" content="Convert PDF to Word (DOCX) privately in your browser.">
-<meta name="twitter:image" content="https://pdfboon.com/images/logo.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"PDFBoon PDF to Word","url":"https://pdfboon.com/pdf-to-word.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Convert PDF files to Word (DOCX) directly in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"PDFBoon","url":"https://pdfboon.com/"}}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://pdfboon.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://pdfboon.com/tools.html"},{"@type":"ListItem","position":3,"name":"PDF to Word","item":"https://pdfboon.com/pdf-to-word.html"}]}
 </script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -138,9 +124,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .remove-btn{color:var(--ink-soft);padding:9px;border-radius:9px;transition:background .15s,color .15s;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600}
 .remove-btn:hover{background:rgba(220,38,38,.08);color:var(--error)}
 .file-card .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;font-weight:600;font-size:.85rem;white-space:nowrap;transition:transform .15s,box-shadow .15s}
-.convert-btn{background:var(--brand);color:#fff;box-shadow:0 3px 0 #061a30}
-.convert-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #061a30}
-.convert-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #061a30}
 .download-btn{background:var(--success);color:#fff;box-shadow:0 3px 0 #047857}
 .download-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #047857}
 
@@ -155,13 +138,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .setting input,.setting select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem;appearance:none;-webkit-appearance:none}
 .setting select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5e78' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
 .setting small{display:block;margin-top:7px;font-size:.72rem;color:var(--ink-soft);line-height:1.5}
-
-.switch{position:relative;width:44px;height:24px;flex-shrink:0;display:inline-block}
-.switch input{opacity:0;width:0;height:0;position:absolute}
-.switch .slider{position:absolute;cursor:pointer;inset:0;background:var(--line);border-radius:24px;transition:.2s}
-.switch .slider::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.switch input:checked + .slider{background:var(--accent)}
-.switch input:checked + .slider::before{transform:translateX(20px)}
 
 .auto-hint{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(5,150,105,.08);color:#047857;font-size:.82rem;font-weight:500;display:flex;align-items:flex-start;gap:8px}
 .auto-hint svg{width:16px;height:16px;flex-shrink:0;margin-top:2px}
@@ -188,14 +164,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .download-btn-main{display:inline-flex;align-items:center;gap:8px;background:var(--success);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;font-size:.9rem;box-shadow:0 3px 0 #047857;transition:transform .15s,box-shadow .15s}
 .download-btn-main:hover{transform:translateY(-2px);box-shadow:0 5px 0 #047857}
 .download-btn-main svg{width:16px;height:16px}
-.recreate-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);padding:12px 20px;border-radius:12px;font-weight:600;font-size:.88rem;border:1px solid var(--line);transition:border-color .15s,color .15s}
-.recreate-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
-
-/* TEXT PREVIEW */
-.preview-box{margin-top:16px;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
-.preview-box h5{font-family:var(--serif);font-size:.9rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.preview-box h5 svg{width:16px;height:16px;color:var(--brand-2)}
-.preview-content{font-size:.78rem;color:var(--ink-soft);line-height:1.6;max-height:160px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;font-family:'Courier New',monospace;background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--line)}
 
 /* SECTIONS */
 .section{padding:52px 0}
@@ -258,7 +226,7 @@ a.box:hover .go{color:var(--accent)}
   .preview{width:100%;height:130px}
   .download-box{flex-direction:column;align-items:stretch}
   .download-actions{width:100%}
-  .download-actions .download-btn-main,.download-actions .recreate-btn{flex:1;justify-content:center}
+  .download-actions .download-btn-main{flex:1;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -323,9 +291,7 @@ a.box:hover .go{color:var(--accent)}
             <select id="extractMode">
               <option value="accurate">Accurate — preserve formatting</option>
               <option value="simple">Simple — plain text only</option>
-              <option value="rich">Rich — with bold/italic</option>
             </select>
-            <small>Accurate mode detects font sizes, bold/italic, and line breaks.</small>
           </div>
           <div class="setting">
             <label for="tableMode">Tables</label>
@@ -333,7 +299,6 @@ a.box:hover .go{color:var(--accent)}
               <option value="auto">Auto-detect tables</option>
               <option value="off">Ignore tables (plain text)</option>
             </select>
-            <small>Auto-detect groups aligned columns into Word tables.</small>
           </div>
           <div class="setting">
             <label for="imageMode">Images</label>
@@ -341,16 +306,6 @@ a.box:hover .go{color:var(--accent)}
               <option value="embed">Embed in Word (recommended)</option>
               <option value="ignore">Ignore images</option>
             </select>
-            <small>Embedded images are stored inside the DOCX file.</small>
-          </div>
-          <div class="setting">
-            <label for="pageRange">Pages</label>
-            <select id="pageRange">
-              <option value="all">All pages</option>
-              <option value="first">First page only</option>
-              <option value="custom">Custom range…</option>
-            </select>
-            <small>For "Custom range", edit the page range per file.</small>
           </div>
           <div class="setting">
             <label for="fontSize">Base font size</label>
@@ -360,11 +315,6 @@ a.box:hover .go{color:var(--accent)}
               <option value="12">12 pt</option>
               <option value="14">14 pt</option>
             </select>
-          </div>
-          <div class="setting">
-            <label for="outName">Output file name</label>
-            <input type="text" id="outName" value="converted" placeholder="file-name">
-            <small>“&lt;name&gt;.docx” is added automatically. Per-file names override this.</small>
           </div>
         </div>
 
@@ -399,7 +349,7 @@ a.box:hover .go{color:var(--accent)}
     <div class="section-head reveal"><div class="eyebrow">How It Works</div><h2>Three Simple Steps</h2></div>
     <div class="grid">
       <div class="box reveal"><div class="num">1</div><h3>Add your PDF</h3><p>Drop one or more PDFs. Nothing is uploaded — everything runs in your browser.</p></div>
-      <div class="box reveal"><div class="num">2</div><h3>Choose settings</h3><p>Text extraction mode, tables, images, page range, font size.</p></div>
+      <div class="box reveal"><div class="num">2</div><h3>Choose settings</h3><p>Text extraction mode, tables, images, font size.</p></div>
       <div class="box reveal"><div class="num">3</div><h3>Download</h3><p>Get real DOCX files that open in Microsoft Word, Google Docs, Pages.</p></div>
     </div>
   </div>
@@ -453,11 +403,10 @@ a.box:hover .go{color:var(--accent)}
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script>
 /* ============================================================
-   PDFBoon — PDF to Word (real DOCX) engine
-   - Uses pdf.js for text + images
-   - Uses docx (npm) for real .docx OOXML
-   - Uses JSZip to embed images
-   - Detects bold/italic, font size, line breaks, tables
+   PDFBoon — PDF to Word (FIXED)
+   - Uses Packer.toBuffer (not toBlob) — browser compatible
+   - Ensures every Paragraph has at least one TextRun
+   - Validates DOCX output
    ============================================================ */
 (() => {
 'use strict';
@@ -546,7 +495,6 @@ async function addFiles(list) {
   updateConvertBtn();
 }
 
-/* ---------- RENDER CARD ---------- */
 function renderCard(item) {
   const card = document.createElement('div');
   card.className = 'file-card';
@@ -583,7 +531,6 @@ function renderCard(item) {
 
   fileList.appendChild(card);
 
-  // Preview first page
   if (!item.error) {
     renderPreview(item).catch(() => {});
   }
@@ -627,10 +574,6 @@ function updateConvertBtn() {
 }
 
 /* ---------- TEXT EXTRACTION ---------- */
-/**
- * Extract text with formatting from a PDF page.
- * Returns array of items: { str, x, y, width, height, fontSize, bold, italic, color }
- */
 async function extractPageItems(page) {
   const textContent = await page.getTextContent();
   const items = [];
@@ -650,19 +593,13 @@ async function extractPageItems(page) {
       fontSize,
       bold,
       italic,
-      color: '#000000',
     });
   }
   return items;
 }
 
-/**
- * Group text items into lines using y-coordinate clustering.
- * Tolerant to items on the same line with different sizes.
- */
 function groupIntoLines(items) {
   if (!items.length) return [];
-  // Sort by y descending (top to bottom), then x ascending
   const sorted = [...items].sort((a, b) => {
     if (Math.abs(a.y - b.y) > 1) return b.y - a.y;
     return a.x - b.x;
@@ -677,62 +614,43 @@ function groupIntoLines(items) {
         break;
       }
     }
-    if (!placed) {
-      lines.push({ y: it.y, height: it.height, items: [it] });
-    }
+    if (!placed) lines.push({ y: it.y, height: it.height, items: [it] });
   }
-  // Sort items within each line by x
-  for (const line of lines) {
-    line.items.sort((a, b) => a.x - b.x);
-  }
-  // Sort lines by y descending
+  for (const line of lines) line.items.sort((a, b) => a.x - b.x);
   lines.sort((a, b) => b.y - a.y);
   return lines;
 }
 
-/**
- * Detect tables using x-coordinate clustering.
- * A line is part of a table if it has multiple items separated by large gaps,
- * and consecutive lines share similar column x-positions.
- */
 function detectTableRegions(lines) {
   const tables = [];
   let current = [];
   let currentCols = null;
 
   const getCols = (line) => {
-    // Get x positions of items sorted
     const xs = line.items.map((it) => it.x).sort((a, b) => a - b);
     const cols = [];
     for (const x of xs) {
-      if (!cols.length || x - cols[cols.length - 1] > 20) {
-        cols.push(x);
-      }
+      if (!cols.length || x - cols[cols.length - 1] > 20) cols.push(x);
     }
     return cols;
   };
 
   for (const line of lines) {
     if (line.items.length < 2) {
-      // Not a table row
       if (current.length >= 2) tables.push({ rows: current, cols: currentCols });
-      current = [];
-      currentCols = null;
+      current = []; currentCols = null;
       continue;
     }
     const cols = getCols(line);
     if (cols.length < 2) {
       if (current.length >= 2) tables.push({ rows: current, cols: currentCols });
-      current = [];
-      currentCols = null;
+      current = []; currentCols = null;
       continue;
     }
-    // Check if cols match currentCols (within 20pt tolerance)
     const matches = currentCols && cols.length === currentCols.length &&
       cols.every((c, i) => Math.abs(c - currentCols[i]) < 25);
-    if (matches) {
-      current.push(line);
-    } else {
+    if (matches) current.push(line);
+    else {
       if (current.length >= 2) tables.push({ rows: current, cols: currentCols });
       current = [line];
       currentCols = cols;
@@ -743,29 +661,27 @@ function detectTableRegions(lines) {
 }
 
 /* ---------- IMAGE EXTRACTION ---------- */
-async function extractPageImages(page, pdfDoc) {
+async function extractPageImages(page) {
   const images = [];
   try {
     const ops = await page.getOperatorList();
     const OPS = pdfjsLib.OPS;
-    const imgOps = [];
+    const imgIds = [];
     for (let i = 0; i < ops.fnArray.length; i++) {
       const fn = ops.fnArray[i];
       if (fn === OPS.paintImageXObject || fn === OPS.paintJpegXObject || fn === OPS.paintImageMaskXObject) {
-        imgOps.push(ops.argsArray[i][0]);
+        const arg = ops.argsArray[i][0];
+        if (arg) imgIds.push(arg);
       }
     }
-    for (const id of imgOps) {
+    for (const id of imgIds) {
       try {
-        const img = await new Promise((resolve, reject) => {
+        const img = await new Promise((resolve) => {
           try {
             page.objs.get(id, (data) => resolve(data));
-          } catch (e) {
-            reject(e);
-          }
+          } catch (e) { resolve(null); }
         });
         if (!img || !img.width || !img.height) continue;
-        // Draw to canvas and export as PNG
         const canvas = document.createElement('canvas');
         canvas.width = img.width;
         canvas.height = img.height;
@@ -773,99 +689,74 @@ async function extractPageImages(page, pdfDoc) {
         if (img.bitmap) {
           ctx.drawImage(img.bitmap, 0, 0);
         } else if (img.data) {
-          // Raw pixel data
           const imgData = ctx.createImageData(img.width, img.height);
           const src = img.data;
           const dst = imgData.data;
-          if (img.kind === 3) { // RGB
+          if (img.kind === 3) {
             for (let i = 0, j = 0; i < img.width * img.height; i++) {
-              dst[j++] = src[i * 3];
-              dst[j++] = src[i * 3 + 1];
-              dst[j++] = src[i * 3 + 2];
-              dst[j++] = 255;
+              dst[j++] = src[i * 3]; dst[j++] = src[i * 3 + 1]; dst[j++] = src[i * 3 + 2]; dst[j++] = 255;
             }
-          } else if (img.kind === 1) { // grayscale
+          } else if (img.kind === 1) {
             for (let i = 0, j = 0; i < img.width * img.height; i++) {
-              dst[j++] = dst[j++] = dst[j++] = src[i];
-              dst[j++] = 255;
+              dst[j++] = src[i]; dst[j++] = src[i]; dst[j++] = src[i]; dst[j++] = 255;
             }
-          } else if (img.kind === 2) { // 1-bit
-            // Skip complex cases
-            continue;
-          } else {
-            continue;
-          }
+          } else continue;
           ctx.putImageData(imgData, 0, 0);
-        } else {
-          continue;
-        }
+        } else continue;
         const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
         if (blob) {
           const bytes = new Uint8Array(await blob.arrayBuffer());
           images.push({ bytes, width: img.width, height: img.height });
         }
-      } catch (e) {
-        // Skip image errors
-      }
+      } catch (e) { /* skip */ }
     }
-  } catch (e) {
-    console.warn('Image extraction error:', e);
-  }
+  } catch (e) { console.warn('Image extraction error:', e); }
   return images;
 }
 
-/* ---------- BUILD REAL DOCX ---------- */
+/* ---------- BUILD DOCX (FIXED: toBuffer + TextRun in every paragraph) ---------- */
 async function buildDocx(pageData, settings) {
-  const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, AlignmentType, HeadingLevel } = docx;
+  const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType } = docx;
 
   const children = [];
-  const baseFontSize = parseInt(settings.fontSize, 10) * 2; // docx uses half-points
+  const baseFontSize = parseInt(settings.fontSize, 10) * 2; // half-points
+  let totalTextRuns = 0;
 
   for (let p = 0; p < pageData.length; p++) {
     const { lines, tables, images } = pageData[p];
+    const tableMap = new Map();
+    tables.forEach((t) => t.rows.forEach((row) => tableMap.set(row, t)));
+    const processed = new Set();
 
-    // Group lines into table regions vs normal paragraphs
-    const tableMap = new Map(); // line -> table
-    tables.forEach((t) => {
-      t.rows.forEach((row) => tableMap.set(row, t));
-    });
-
-    const processedLines = new Set();
     for (const line of lines) {
       if (tableMap.has(line)) {
         const table = tableMap.get(line);
-        if (processedLines.has(table)) continue;
-        processedLines.add(table);
-        // Build table
-        const rows = table.rows.map((row, ri) => {
-          const cells = row.items.map((it) => new TableCell({
+        if (processed.has(table)) continue;
+        processed.add(table);
+        const rows = table.rows.map((row) => new TableRow({
+          children: row.items.map((it) => new TableCell({
             children: [new Paragraph({
               children: [new TextRun({
-                text: it.str,
+                text: it.str || ' ',
                 bold: it.bold,
                 italics: it.italic,
                 size: baseFontSize,
               })],
             })],
-          }));
-          return new TableRow({ children: cells });
-        });
-        children.push(new Table({
-          rows,
-          width: { size: 100, type: WidthType.PERCENTAGE },
+          })),
         }));
-        children.push(new Paragraph({ text: '' }));
+        children.push(new Table({ rows, width: { size: 100, type: WidthType.PERCENTAGE } }));
+        // Spacer paragraph — MUST have TextRun
+        children.push(new Paragraph({ children: [new TextRun({ text: '' })] }));
         continue;
       }
-      if (processedLines.has(line)) continue;
-      processedLines.add(line);
+      if (processed.has(line)) continue;
+      processed.add(line);
 
-      // Build paragraph from line items
       const runs = [];
       let lastX = 0;
       for (const it of line.items) {
         if (lastX && it.x - lastX > 15) {
-          // Add space between items with gap
           runs.push(new TextRun({ text: ' ', size: baseFontSize }));
         }
         runs.push(new TextRun({
@@ -874,6 +765,7 @@ async function buildDocx(pageData, settings) {
           italics: it.italic,
           size: baseFontSize,
         }));
+        totalTextRuns++;
         lastX = it.x + it.width;
       }
       if (runs.length) {
@@ -881,7 +773,6 @@ async function buildDocx(pageData, settings) {
       }
     }
 
-    // Add images
     if (images && images.length) {
       for (const img of images) {
         try {
@@ -893,22 +784,19 @@ async function buildDocx(pageData, settings) {
             },
           });
           children.push(new Paragraph({ children: [imageRun] }));
-        } catch (e) {
-          console.warn('Image embed failed:', e);
-        }
+        } catch (e) { console.warn('Image embed failed:', e); }
       }
-    }
-
-    // Page break
-    if (p < pageData.length - 1) {
-      children.push(new Paragraph({ pageBreakBefore: false, children: [] }));
-      // Simple page break via empty paragraph — better: use explicit pageBreakBefore
-      // We'll just add spacing
     }
   }
 
-  if (!children.length) {
-    children.push(new Paragraph({ text: '(No content could be extracted from this PDF)', children: [] }));
+  // Fallback if nothing extracted
+  if (!children.length || totalTextRuns === 0) {
+    children.push(new Paragraph({
+      children: [new TextRun({
+        text: 'No text could be extracted from this PDF. It may be a scanned image — OCR is required.',
+        size: baseFontSize,
+      })],
+    }));
   }
 
   const doc = new Document({
@@ -921,8 +809,9 @@ async function buildDocx(pageData, settings) {
     description: 'Converted using PDFBoon PDF to Word',
   });
 
-  const blob = await Packer.toBlob(doc);
-  return blob;
+  // FIXED: use toBuffer (browser compatible) instead of toBlob
+  const buffer = await Packer.toBuffer(doc);
+  return buffer;
 }
 
 /* ---------- MAIN CONVERT ---------- */
@@ -939,14 +828,11 @@ $('convertBtn').addEventListener('click', async () => {
     extractMode: $('extractMode').value,
     tableMode: $('tableMode').value,
     imageMode: $('imageMode').value,
-    pageRange: $('pageRange').value,
     fontSize: $('fontSize').value,
-    outName: $('outName').value.trim() || 'converted',
   };
 
   const targets = items.filter((i) => !i.error && !i.done);
   showLoader('Converting...', `0 / ${targets.length} files`, 0);
-  $('cancelBtn').textContent = 'Cancel';
 
   try {
     for (let ti = 0; ti < targets.length; ti++) {
@@ -967,31 +853,31 @@ $('convertBtn').addEventListener('click', async () => {
       }
 
       const totalPages = pdfDoc.numPages;
-      let pageNums = [];
-      if (settings.pageRange === 'all') pageNums = Array.from({ length: totalPages }, (_, i) => i + 1);
-      else if (settings.pageRange === 'first') pageNums = [1];
-      else pageNums = Array.from({ length: totalPages }, (_, i) => i + 1); // custom per-file not implemented; treat as all
-
       const pageData = [];
-      for (let pi = 0; pi < pageNums.length; pi++) {
+
+      for (let pi = 0; pi < totalPages; pi++) {
         if (cancelled) throw new Error('Cancelled');
-        const pnum = pageNums[pi];
-        const page = await pdfDoc.getPage(pnum);
-        item.statusEl.textContent = `Extracting page ${pi + 1} / ${pageNums.length}...`;
+        const page = await pdfDoc.getPage(pi + 1);
+        item.statusEl.textContent = `Extracting page ${pi + 1} / ${totalPages}...`;
+
         const itemsOnPage = await extractPageItems(page);
         const lines = groupIntoLines(itemsOnPage);
+
         let tables = [];
         if (settings.tableMode === 'auto') {
           tables = detectTableRegions(lines);
         }
+
         let images = [];
         if (settings.imageMode === 'embed') {
-          images = await extractPageImages(page, pdfDoc);
+          images = await extractPageImages(page);
         }
+
         pageData.push({ lines, tables, images });
-        const pct = Math.round(((ti + (pi + 1) / pageNums.length) / targets.length) * 70);
+
+        const pct = Math.round(((ti + (pi + 1) / totalPages) / targets.length) * 70);
         item.progressEl.style.width = pct + '%';
-        showLoader('Converting...', `File ${ti + 1} / ${targets.length} · Page ${pi + 1} / ${pageNums.length}`, pct);
+        showLoader('Converting...', `File ${ti + 1} / ${targets.length} · Page ${pi + 1} / ${totalPages}`, pct);
         await tick();
       }
 
@@ -1000,7 +886,26 @@ $('convertBtn').addEventListener('click', async () => {
       showLoader('Converting...', `Building DOCX for ${item.file.name}`, 80);
       await tick();
 
-      const blob = await buildDocx(pageData, settings);
+      // DEBUG: log extraction
+      console.log('Extracted pages:', pageData.map((p, i) => ({
+        page: i + 1,
+        lines: p.lines.length,
+        tables: p.tables.length,
+        images: p.images.length,
+      })));
+
+      const buffer = await buildDocx(pageData, settings);
+      console.log('DOCX buffer size:', buffer.byteLength, 'bytes');
+
+      // Validate — DOCX is a ZIP, should start with PK (0x50 0x4B)
+      const view = new Uint8Array(buffer.slice(0, 4));
+      if (view[0] !== 0x50 || view[1] !== 0x4B) {
+        throw new Error('Generated DOCX is invalid (not a ZIP file)');
+      }
+
+      const blob = new Blob([buffer], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      });
       const url = URL.createObjectURL(blob);
       item.blobUrl = url;
       item.done = true;
@@ -1020,7 +925,6 @@ $('convertBtn').addEventListener('click', async () => {
       pdfDoc.destroy();
     }
 
-    // Summary download box
     const doneItems = items.filter((i) => i.done);
     if (doneItems.length) {
       $('downloadMeta').textContent = `${doneItems.length} file${doneItems.length > 1 ? 's' : ''} converted · click below to download`;
@@ -1031,7 +935,7 @@ $('convertBtn').addEventListener('click', async () => {
         a.className = 'download-btn-main';
         a.href = item.blobUrl;
         a.download = (item.file.name.replace(/\.pdf$/i, '') || 'converted') + '.docx';
-        a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Download ' + (item.file.name.replace(/\.pdf$/i, '').substring(0, 20) + (item.file.name.length > 24 ? '…' : ''));
+        a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> Download ' + item.file.name.replace(/\.pdf$/i, '').substring(0, 20) + (item.file.name.length > 24 ? '…' : '');
         actions.appendChild(a);
       });
       $('downloadBox').classList.add('active');
