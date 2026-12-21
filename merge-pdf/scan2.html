@@ -1,1332 +1,388 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDFBoon- Premium Document Scanner</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6C5CE7;
-            --primary-dark: #5A4BD1;
-            --secondary: #00CEC9;
-            --accent: #FD79A8;
-            --success: #00B894;
-            --warning: #FDCB6E;
-            --danger: #E17055;
-            --dark: #2D3436;
-            --light: #F8F9FA;
-            --glass: rgba(255, 255, 255, 0.1);
-            --shadow: 0 20px 60px rgba(0,0,0,0.3);
-            --glow: 0 0 40px rgba(108, 92, 231, 0.4);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0a0a2a 100%);
-            color: #fff;
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Animated Background */
-        .bg-particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .particle {
-            position: absolute;
-            background: radial-gradient(circle, rgba(108,92,231,0.4) 0%, transparent 70%);
-            border-radius: 50%;
-            animation: float 20s infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
-            25% { transform: translateY(-100px) translateX(50px) rotate(90deg); }
-            50% { transform: translateY(-50px) translateX(-50px) rotate(180deg); }
-            75% { transform: translateY(-150px) translateX(30px) rotate(270deg); }
-        }
-
-        .app-container {
-            position: relative;
-            z-index: 1;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Glass Morphism Header */
-        .header {
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 30px;
-            padding: 30px 40px;
-            margin-bottom: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: var(--shadow);
-            animation: slideDown 0.8s ease-out;
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-100px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            box-shadow: var(--glow);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.4); }
-            50% { box-shadow: 0 0 40px rgba(108, 92, 231, 0.8); }
-        }
-
-        .logo-text h1 {
-            font-size: 2em;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff, #a8b8ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .logo-text p {
-            font-size: 0.9em;
-            color: rgba(255,255,255,0.6);
-            font-weight: 400;
-        }
-
-        .quick-actions {
-            display: flex;
-            gap: 15px;
-        }
-
-        .quick-action-btn {
-            width: 50px;
-            height: 50px;
-            border-radius: 15px;
-            border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.05);
-            color: #fff;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .quick-action-btn:hover {
-            background: rgba(255,255,255,0.15);
-            transform: translateY(-3px);
-            box-shadow: var(--glow);
-        }
-
-        /* Main Grid */
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            animation: fadeIn 1s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 1024px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Glass Cards */
-        .glass-card {
-            background: rgba(255,255,255,0.03);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 25px;
-            padding: 25px;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-        }
-
-        .glass-card:hover {
-            border-color: rgba(108, 92, 231, 0.3);
-            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .card-header h2 {
-            font-size: 1.5em;
-            font-weight: 700;
-            background: linear-gradient(135deg, #fff, #a8b8ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Camera Container */
-        .camera-wrapper {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            background: #000;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-
-        #camera {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            display: block;
-            transform: scaleX(-1);
-        }
-
-        #canvas {
-            display: none;
-        }
-
-        .camera-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            pointer-events: none;
-            border: 3px solid rgba(108, 92, 231, 0.5);
-            border-radius: 20px;
-        }
-
-        .camera-overlay::before {
-            content: '';
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            width: 40px;
-            height: 40px;
-            border-top: 4px solid var(--primary);
-            border-left: 4px solid var(--primary);
-        }
-
-        .camera-overlay::after {
-            content: '';
-            position: absolute;
-            bottom: 20px;
-            right: 20px;
-            width: 40px;
-            height: 40px;
-            border-bottom: 4px solid var(--primary);
-            border-right: 4px solid var(--primary);
-        }
-
-        .camera-controls {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 20px;
-            z-index: 10;
-        }
-
-        .capture-btn {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: var(--primary);
-            border: 4px solid rgba(255,255,255,0.5);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: var(--glow);
-            position: relative;
-        }
-
-        .capture-btn:hover {
-            transform: scale(1.1);
-            border-color: #fff;
-        }
-
-        .capture-btn:active {
-            transform: scale(0.95);
-        }
-
-        .capture-btn::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: #fff;
-        }
-
-        /* Buttons */
-        .btn {
-            padding: 12px 24px;
-            border-radius: 12px;
-            border: none;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: #fff;
-            box-shadow: 0 5px 20px rgba(108, 92, 231, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.6);
-        }
-
-        .btn-glass {
-            background: rgba(255,255,255,0.1);
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-glass:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateY(-2px);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--success), #00a884);
-            color: #fff;
-            box-shadow: 0 5px 20px rgba(0, 184, 148, 0.4);
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, var(--danger), #c0392b);
-            color: #fff;
-            box-shadow: 0 5px 20px rgba(225, 112, 85, 0.4);
-        }
-
-        .btn-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Filter Section */
-        .filter-section {
-            margin: 20px 0;
-        }
-
-        .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .filter-chip {
-            padding: 12px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 15px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .filter-chip:hover, .filter-chip.active {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            border-color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: var(--glow);
-        }
-
-        .filter-chip .icon {
-            font-size: 24px;
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        /* Sliders */
-        .slider-group {
-            margin: 15px 0;
-        }
-
-        .slider-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 13px;
-            color: rgba(255,255,255,0.7);
-        }
-
-        input[type="range"] {
-            width: 100%;
-            height: 6px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 3px;
-            outline: none;
-            -webkit-appearance: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
-            background: var(--primary);
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
-        }
-
-        /* Document Preview */
-        .pages-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 12px;
-            max-height: 500px;
-            overflow-y: auto;
-            padding: 10px;
-            min-height: 100px;
-        }
-
-        .pages-container::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .pages-container::-webkit-scrollbar-track {
-            background: rgba(255,255,255,0.05);
-            border-radius: 3px;
-        }
-
-        .pages-container::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 3px;
-        }
-
-        .page-card {
-            position: relative;
-            background: rgba(255,255,255,0.05);
-            border-radius: 12px;
-            padding: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .page-card:hover {
-            transform: translateY(-5px) scale(1.05);
-            border-color: var(--primary);
-            box-shadow: var(--glow);
-        }
-
-        .page-card img {
-            width: 100%;
-            border-radius: 8px;
-        }
-
-        .page-card .page-number {
-            text-align: center;
-            margin-top: 5px;
-            font-size: 12px;
-            color: rgba(255,255,255,0.6);
-        }
-
-        .page-card .remove-btn {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            width: 25px;
-            height: 25px;
-            background: var(--danger);
-            border-radius: 50%;
-            border: none;
-            color: #fff;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            opacity: 0;
-            transition: all 0.3s ease;
-        }
-
-        .page-card:hover .remove-btn {
-            opacity: 1;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 40px;
-            color: rgba(255,255,255,0.4);
-        }
-
-        .empty-state .icon {
-            font-size: 60px;
-            margin-bottom: 15px;
-        }
-
-        /* File Upload Zone */
-        .upload-zone {
-            border: 2px dashed rgba(255,255,255,0.2);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin: 15px 0;
-        }
-
-        .upload-zone:hover {
-            border-color: var(--primary);
-            background: rgba(108, 92, 231, 0.1);
-        }
-
-        .upload-zone input[type="file"] {
-            display: none;
-        }
-
-        /* Loading Animation */
-        .loading-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        .loading-overlay.active {
-            display: flex;
-        }
-
-        .loading-spinner {
-            width: 80px;
-            height: 80px;
-            border: 4px solid rgba(255,255,255,0.1);
-            border-top: 4px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .loading-text {
-            margin-top: 20px;
-            font-size: 18px;
-            color: #fff;
-        }
-
-        /* OCR Panel */
-        .ocr-panel {
-            background: rgba(0,0,0,0.3);
-            border-radius: 15px;
-            padding: 15px;
-            margin-top: 15px;
-            max-height: 200px;
-            overflow-y: auto;
-            display: none;
-        }
-
-        .ocr-panel.active {
-            display: block;
-        }
-
-        .ocr-text {
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            line-height: 1.6;
-            color: rgba(255,255,255,0.8);
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 15px;
-            padding: 15px 25px;
-            color: #fff;
-            z-index: 2000;
-            animation: slideIn 0.3s ease-out;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        /* Feature Tags */
-        .feature-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 15px 0;
-        }
-
-        .tag {
-            padding: 8px 16px;
-            background: rgba(108, 92, 231, 0.2);
-            border: 1px solid rgba(108, 92, 231, 0.3);
-            border-radius: 20px;
-            font-size: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .tag:hover {
-            background: var(--primary);
-            transform: translateY(-2px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scan to PDF Online Free — Camera Document Scanner with OCR | PDFBoon</title>
+<meta name="description" content="Scan documents with your camera or photos to PDF. Auto crop, clean filters, OCR and password. Runs in your browser.">
+<link rel="canonical" href="https://pdfboon.com/scan-to-pdf.html">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="icon" href="images/logo.png">
+<link rel="manifest" href="/manifest.json">
+<meta property="og:title" content="Scan to PDF — PDFBoon">
+<meta property="og:url" content="https://pdfboon.com/scan-to-pdf.html">
+<meta property="og:image" content="https://pdfboon.com/images/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0b1f38;--soft:#4a5e78;--paper:#faf8f5;--line:#e8e2d9;--brand:#0f2a4a;--brand2:#1b4b8a;--accent:#d97706;--dark:#b45309;--ok:#059669;--err:#dc2626;--shadow:0 8px 24px rgba(11,31,56,.08);--serif:'Fraunces',Georgia,serif}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.name{font-family:var(--serif)}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:18px;height:64px;font-size:.87rem;color:var(--soft)}
+.name{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700;font-size:1.15rem;color:var(--ink)}
+.name img{width:36px;height:36px;border-radius:10px}
+.hero{text-align:center;padding:36px 0 20px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15}
+h1 span{color:var(--accent)}
+.hero p{color:var(--soft);max-width:600px;margin:10px auto 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+.drop{border:2px dashed #c9bfae;border-radius:16px;padding:32px 16px;text-align:center}
+.drop.on{border-color:var(--accent);background:#fdf3e6}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:12px}
+button,.btn{font:600 .85rem 'Inter',sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:10px 16px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+.pri{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 3px 0 #061a30}
+.go{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 0 var(--dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+video{width:100%;max-height:65vh;background:#000;border-radius:16px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.page{border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--paper);text-align:center}
+.page img{width:100%;height:170px;object-fit:contain;cursor:pointer}
+.page button{padding:4px 9px;margin:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{font-size:.8rem;font-weight:600;display:block}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink);accent-color:var(--accent)}
+dialog{margin:auto;width:min(720px,96vw);max-height:94vh;border:0;border-radius:20px;padding:16px;color:var(--ink)}
+dialog::backdrop{background:rgba(11,31,56,.7)}
+#cv{display:block;margin:auto;max-width:100%;touch-action:none}
+#busy{position:fixed;inset:0;background:rgba(250,248,245,.92);z-index:20;display:flex;align-items:center;justify-content:center;font:700 1.1rem var(--serif);text-align:center;padding:20px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:30;font-size:.88rem}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+footer{background:var(--brand);color:#c7d2e0;text-align:center;padding:28px 16px;font-size:.84rem;border-top:3px solid var(--brand2)}
+footer a{margin:0 8px}
+</style>
 </head>
 <body>
-    <!-- Background Particles -->
-    <div class="bg-particles" id="particles"></div>
+<header><div class="wrap"><a class="name" href="/"><img src="images/logo.png" alt="PDFBoon logo">PDFBoon</a><a href="compress.html">Compress PDF</a><a href="tools.html">All Tools</a></div></header>
+<main class="wrap">
+<div class="hero"><h1>Scan to PDF <span>in Your Browser</span></h1><p>Capture or upload pages, straighten and clean them, then download one PDF. Your pages are never uploaded.</p></div>
 
-    <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
-        <div class="loading-text">Processing Document...</div>
+<section class="card">
+  <div class="drop" id="drop">
+    <h2>Add your pages</h2><p>Use the camera, choose photos, drop them here or paste.</p>
+    <div class="row">
+      <button class="pri" id="camBtn">Open camera</button>
+      <button class="go" id="pickBtn">Choose images</button>
+      <input type="file" id="file" accept="image/*" multiple hidden>
     </div>
+  </div>
+  <div id="cam" hidden>
+    <video id="video" autoplay playsinline muted></video>
+    <div class="row"><button class="go" id="snap">Capture page</button><button id="flip">Switch camera</button><button id="torch">Flash</button><button id="stop">Close camera</button></div>
+  </div>
+</section>
 
-    <!-- App Container -->
-    <div class="app-container">
-        <!-- Header -->
-        <div class="header">
-            <div class="logo">
-                <div class="logo-icon">📄</div>
-                <div class="logo-text">
-                    <h1>DocuScan Pro</h1>
-                    <p>Next-Gen Document Scanner</p>
-                </div>
-            </div>
-            <div class="quick-actions">
-                <button class="quick-action-btn" onclick="switchCamera()" title="Switch Camera">🔄</button>
-                <button class="quick-action-btn" onclick="toggleFlash()" title="Flash">💡</button>
-                <button class="quick-action-btn" onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
-            </div>
-        </div>
+<div id="work" hidden>
+<section class="card">
+  <h2 id="count"></h2>
+  <div class="row"><label>Filter for all pages <select id="allFilter"><option value="">Choose</option><option value="original">Original</option><option value="magic">Magic clean</option><option value="gray">Grayscale</option><option value="bw">Black &amp; white</option></select></label><button id="rotAll">Rotate all</button><button id="cropAll">Auto crop all</button><button id="clear">Clear all</button></div>
+  <div class="pages" id="pages"></div>
+</section>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Scanner Section -->
-            <div class="glass-card">
-                <div class="card-header">
-                    <h2>📷 Live Scanner</h2>
-                    <div style="display: flex; gap: 10px;">
-                        <label class="btn btn-glass btn-icon" for="fileInput" title="Upload Images">📁</label>
-                        <input type="file" id="fileInput" accept="image/*" multiple hidden onchange="handleFileUpload(event)">
-                    </div>
-                </div>
+<section class="card">
+  <h2>PDF settings</h2>
+  <div class="grid">
+    <label>File name<input id="fname" value="PDFBoon-scan"></label>
+    <label>Page size<select id="size"><option value="a4">A4</option><option value="letter">Letter</option><option value="legal">Legal</option><option value="fit">Fit to image</option></select></label>
+    <label>Margin<select id="margin"><option value="0">None</option><option value="8" selected>Small</option><option value="18">Large</option></select></label>
+    <label>Quality<select id="quality"><option value=".92">High</option><option value=".75" selected>Medium</option><option value=".5">Small file</option></select></label>
+    <label>Password (optional, basic protection)<input id="pass" type="password" autocomplete="new-password"></label>
+    <label>OCR language<select id="lang"><option value="eng">English</option><option value="hin">Hindi</option><option value="eng+hin">English + Hindi</option></select></label>
+  </div>
+  <label style="margin-top:12px"><input type="checkbox" id="searchable"> Searchable PDF (English text only, slower)</label>
+  <div class="row"><button class="go" id="pdfBtn">Download PDF</button><button id="share">Share PDF</button><button id="imgs">Save as JPG</button><button id="ocr">Extract text</button></div>
+  <p id="info" class="row"></p>
+  <div id="textBox" hidden><textarea id="text" rows="9" aria-label="Extracted text"></textarea><div class="row"><button id="copy">Copy text</button><button id="txt">Download TXT</button></div></div>
+</section>
+</div>
 
-                <!-- Camera View -->
-                <div class="camera-wrapper">
-                    <video id="camera" autoplay playsinline></video>
-                    <canvas id="canvas"></canvas>
-                    <div class="camera-overlay"></div>
-                    <div class="camera-controls">
-                        <button class="capture-btn" onclick="captureDocument()"></button>
-                    </div>
-                </div>
+<section class="card"><h2>Questions</h2>
+<details><summary>Are my documents uploaded?</summary><p>No. Scanning and PDF creation happen on your device. OCR downloads its language files once from a public CDN.</p></details>
+<details><summary>How do I get a clean scan?</summary><p>Place the paper on a darker surface in even light, then check the corners with Edit.</p></details>
+<details><summary>Need a smaller PDF?</summary><p>Choose Small file, or use <a href="compress.html"><b>Compress PDF</b></a> to reach a target size.</p></details>
+</section>
+</main>
+<footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="about.html">About</a><a href="contact.html">Contact</a><p>© 2026 PDFBoon. Built by Vikshant Kralta.</p></footer>
 
-                <!-- Upload Zone -->
-                <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
-                    <div style="font-size: 40px; margin-bottom: 10px;">📤</div>
-                    <p>Drag & Drop images here or click to upload</p>
-                </div>
+<dialog id="editor">
+  <canvas id="cv"></canvas>
+  <div class="grid">
+    <label>Filter<select id="eFilter"><option value="original">Original</option><option value="magic">Magic clean</option><option value="gray">Grayscale</option><option value="bw">Black &amp; white</option></select></label>
+    <label>Brightness<input type="range" id="bri" min="-80" max="80"></label>
+    <label>Contrast<input type="range" id="con" min="50" max="180"></label>
+  </div>
+  <div class="row"><button id="auto">Auto crop</button><button id="full">Full image</button><button id="rot">Rotate</button><button id="cancel">Cancel</button><button class="go" id="save">Save page</button></div>
+</dialog>
+<div id="busy" role="status" hidden></div>
+<div id="toast" role="status" hidden></div>
 
-                <!-- Image Enhancement -->
-                <div class="filter-section">
-                    <h3 style="margin-bottom: 15px;">🎨 Enhancement Tools</h3>
-                    <div class="filter-grid">
-                        <div class="filter-chip active" onclick="applyFilter('original', this)">
-                            <span class="icon">📷</span>Original
-                        </div>
-                        <div class="filter-chip" onclick="applyFilter('bw', this)">
-                            <span class="icon">⬛</span>B&W
-                        </div>
-                        <div class="filter-chip" onclick="applyFilter('enhance', this)">
-                            <span class="icon">✨</span>Enhance
-                        </div>
-                        <div class="filter-chip" onclick="applyFilter('sharpen', this)">
-                            <span class="icon">🔪</span>Sharpen
-                        </div>
-                        <div class="filter-chip" onclick="applyFilter('edge', this)">
-                            <span class="icon">📐</span>Edge
-                        </div>
-                        <div class="filter-chip" onclick="applyFilter('warm', this)">
-                            <span class="icon">🌅</span>Warm
-                        </div>
-                        <div class="filter-chip" onclick="applyFilter('cool', this)">
-                            <span class="icon">❄️</span>Cool
-                        </div>
-                        <div class="filter-chip" onclick="applyFilter('vintage', this)">
-                            <span class="icon">📜</span>Vintage
-                        </div>
-                    </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let pages=[],stream=null,facing='environment',torchOn=false,edit=null,timer;
+const full=()=>[[0,0],[1,0],[1,1],[0,1]];
+const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)};
+const busy=m=>{$('busy').textContent=m||'';$('busy').hidden=!m};
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(h))});
+const toBlob=(c,q=.92)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('Image too large')),'image/jpeg',q));
+const save=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+const fileName=()=>$('fname').value.replace(/[\\/:*?"<>|]+/g,'_').trim()||'scan';
 
-                    <div class="slider-group">
-                        <div class="slider-label">
-                            <span>Brightness</span>
-                            <span id="brightnessVal">100%</span>
-                        </div>
-                        <input type="range" id="brightness" min="0" max="200" value="100" oninput="updateSlider('brightness')">
-                    </div>
+async function load(blob,max=2200){
+  const b=await createImageBitmap(blob),s=Math.min(1,max/Math.max(b.width,b.height)),c=canvas(b.width*s,b.height*s),x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();return c;
+}
 
-                    <div class="slider-group">
-                        <div class="slider-label">
-                            <span>Contrast</span>
-                            <span id="contrastVal">100%</span>
-                        </div>
-                        <input type="range" id="contrast" min="0" max="200" value="100" oninput="updateSlider('contrast')">
-                    </div>
+/* Paper detection: Otsu threshold, largest bright region, its 4 extreme points */
+function detect(src){
+  const s=300/Math.max(src.width,src.height),c=canvas(src.width*s,src.height*s),x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(src,0,0,c.width,c.height);
+  const W=c.width,H=c.height,d=x.getImageData(0,0,W,H).data,g=new Uint8Array(W*H),hist=Array(256).fill(0);
+  let sum=0;
+  for(let i=0;i<g.length;i++){g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;hist[g[i]]++;sum+=g[i]}
+  let n=0,part=0,best=0,th=128;
+  for(let t=0;t<256;t++){n+=hist[t];part+=t*hist[t];const m=g.length-n;if(!n||!m)continue;const v=n*m*(part/n-(sum-part)/m)**2;if(v>best){best=v;th=t}}
+  const seen=new Uint8Array(W*H);let top=[];
+  for(let i=0;i<g.length;i++){
+    if(seen[i]||g[i]<=th)continue;
+    const q=[i];seen[i]=1;
+    for(let k=0;k<q.length;k++){const p=q[k],px=p%W;for(const o of[px?p-1:-1,px<W-1?p+1:-1,p-W,p+W])if(o>=0&&o<g.length&&!seen[o]&&g[o]>th){seen[o]=1;q.push(o)}}
+    if(q.length>top.length)top=q;
+  }
+  if(top.length<g.length*.2)return full();
+  const pick=f=>{let b=top[0],v=-1e9;for(const p of top){const s=f(p%W,p/W|0);if(s>v){v=s;b=p}}return[(b%W)/(W-1),(b/W|0)/(H-1)]};
+  return[pick((a,b)=>-a-b),pick((a,b)=>a-b),pick((a,b)=>a+b),pick((a,b)=>b-a)];
+}
 
-                    <div class="slider-group">
-                        <div class="slider-label">
-                            <span>Saturation</span>
-                            <span id="saturationVal">100%</span>
-                        </div>
-                        <input type="range" id="saturation" min="0" max="200" value="100" oninput="updateSlider('saturation')">
-                    </div>
-                </div>
-            </div>
+/* Perspective correction */
+function warp(src,quad){
+  if(String(quad)===String(full()))return src;
+  const W=src.width,H=src.height,p=quad.map(([a,b])=>[a*(W-1),b*(H-1)]),[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=p;
+  const len=(a,b)=>Math.hypot(p[a][0]-p[b][0],p[a][1]-p[b][1]);
+  const o=canvas(Math.max(len(0,1),len(3,2)),Math.max(len(0,3),len(1,2))),ox=o.getContext('2d'),out=ox.createImageData(o.width,o.height);
+  const s=src.getContext('2d').getImageData(0,0,W,H).data;
+  const dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1||1;
+  const g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den,a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3;
+  for(let y=0,i=0;y<o.height;y++)for(let x=0;x<o.width;x++,i+=4){
+    const u=x/o.width,v=y/o.height,z=g*u+h*v+1;
+    const X=Math.min(W-1,Math.max(0,(a*u+b*v+x0)/z)),Y=Math.min(H-1,Math.max(0,(d*u+e*v+y0)/z));
+    const xa=X|0,ya=Y|0,fx=X-xa,fy=Y-ya,j=(ya*W+xa)*4,r=xa<W-1?4:0,dn=ya<H-1?W*4:0;
+    for(let k=0;k<3;k++)out.data[i+k]=(s[j+k]*(1-fx)+s[j+r+k]*fx)*(1-fy)+(s[j+dn+k]*(1-fx)+s[j+dn+r+k]*fx)*fy;
+    out.data[i+3]=255;
+  }
+  ox.putImageData(out,0,0);return o;
+}
 
-            <!-- Preview & Export Section -->
-            <div class="glass-card">
-                <div class="card-header">
-                    <h2>📑 Document Preview</h2>
-                    <span id="pageCount" style="color: rgba(255,255,255,0.6);">0 pages</span>
-                </div>
+/* Estimate paper lighting so shadows can be removed */
+function background(c){
+  const s=canvas(c.width/20,c.height/20),x=s.getContext('2d');
+  const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,m=x.createImageData(s.width,s.height);
+  for(let y=0;y<c.height;y+=2)for(let X=0;X<c.width;X+=2){
+    const i=(y*c.width+X)*4,j=((y*s.height/c.height|0)*s.width+(X*s.width/c.width|0))*4,l=(d[i]+d[i+1]+d[i+2])/3;
+    if(l>m.data[j]){m.data[j]=m.data[j+1]=m.data[j+2]=l;m.data[j+3]=255}
+  }
+  x.putImageData(m,0,0);
+  const big=canvas(c.width,c.height),bx=big.getContext('2d');
+  bx.drawImage(s,0,0,c.width,c.height);return bx.getImageData(0,0,c.width,c.height).data;
+}
 
-                <!-- Feature Tags -->
-                <div class="feature-tags">
-                    <div class="tag" onclick="autoCropAll()">✂️ Auto Crop</div>
-                    <div class="tag" onclick="rotateAll()">🔄 Rotate All</div>
-                    <div class="tag" onclick="enhanceAll()">✨ Enhance All</div>
-                    <div class="tag" onclick="removeBgAll()">🎭 Remove BG</div>
-                    <div class="tag" onclick="detectEdgesAll()">📐 Edge Detect</div>
-                    <div class="tag" onclick="compressAll()">📦 Compress</div>
-                </div>
+async function render(p){
+  let c=warp(await load(p.blob),p.quad);
+  const r=canvas(p.rot%180?c.height:c.width,p.rot%180?c.width:c.height),x=r.getContext('2d',{willReadFrequently:true});
+  x.translate(r.width/2,r.height/2);x.rotate(p.rot*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);
+  const bg=p.filter=='magic'||p.filter=='bw'?background(r):null;
+  const im=x.getImageData(0,0,r.width,r.height),d=im.data;
+  for(let i=0;i<d.length;i+=4){
+    let v=[d[i],d[i+1],d[i+2]];
+    if(bg)v=v.map(n=>n*255/Math.max(60,bg[i]));
+    if(p.filter=='gray'||p.filter=='bw'){let l=v[0]*.3+v[1]*.59+v[2]*.11;if(p.filter=='bw')l=l>190?255:0;v=[l,l,l]}
+    for(let k=0;k<3;k++)d[i+k]=(v[k]-128)*p.con/100+128+p.bri;
+  }
+  x.putImageData(im,0,0);return r;
+}
+async function refresh(p){
+  const c=await render(p),t=canvas(c.width*340/c.height,340);
+  t.getContext('2d').drawImage(c,0,0,t.width,t.height);p.thumb=t.toDataURL('image/jpeg',.8);
+}
 
-                <!-- Scanned Pages -->
-                <div class="pages-container" id="pagesContainer">
-                    <div class="empty-state">
-                        <div class="icon">📋</div>
-                        <p>No documents scanned yet</p>
-                        <p style="font-size: 12px; margin-top: 5px;">Capture or upload images to start</p>
-                    </div>
-                </div>
+/* One job at a time, with loader and error message */
+async function job(msg,fn){
+  if(!$('busy').hidden)return;
+  busy(msg);
+  try{await new Promise(r=>setTimeout(r,30));await fn()}
+  catch(e){console.error(e);toast('Could not finish: '+(e.message||e))}
+  busy();
+}
 
-                <!-- OCR Panel -->
-                <div class="ocr-panel" id="ocrPanel">
-                    <h4 style="margin-bottom: 10px;">📝 Extracted Text</h4>
-                    <div class="ocr-text" id="ocrText"></div>
-                </div>
+function list(){
+  $('work').hidden=!pages.length;
+  $('count').textContent=pages.length+(pages.length==1?' page':' pages');
+  $('pages').innerHTML=pages.map((p,i)=>`<div class="page" draggable="true" data-i="${i}"><img src="${p.thumb}" alt="Edit page ${i+1}" data-a="edit"><div>Page ${i+1}</div><button data-a="left" aria-label="Move earlier">◀</button><button data-a="edit">Edit</button><button data-a="right" aria-label="Move later">▶</button><button data-a="del" aria-label="Delete">✕</button></div>`).join('');
+}
+async function add(files){
+  const imgs=[...files].filter(f=>f.type.startsWith('image/'));
+  if(!imgs.length)return toast('Choose an image file (JPG, PNG or WebP)');
+  await job('Adding pages…',async()=>{
+    for(const f of imgs){
+      const c=await load(f),p={blob:await toBlob(c),quad:detect(c),rot:0,filter:'magic',bri:0,con:100};
+      await refresh(p);pages.push(p);list();
+    }
+  });
+}
+function move(a,b){if(b<0||b>=pages.length)return;pages.splice(b,0,pages.splice(a,1)[0]);list()}
+$('pages').onclick=e=>{
+  const a=e.target.dataset.a;if(!a)return;
+  const i=+e.target.closest('.page').dataset.i;
+  if(a=='left')move(i,i-1);
+  if(a=='right')move(i,i+1);
+  if(a=='del'&&confirm('Delete this page?')){pages.splice(i,1);list()}
+  if(a=='edit')open(i);
+};
+let from=null;
+$('pages').ondragstart=e=>from=+e.target.closest('.page').dataset.i;
+$('pages').ondragover=e=>e.preventDefault();
+$('pages').ondrop=e=>{e.preventDefault();e.stopPropagation();const t=e.target.closest('.page');if(t&&from!==null)move(from,+t.dataset.i);from=null};
 
-                <!-- Action Buttons -->
-                <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-                    <button class="btn btn-danger" onclick="clearAll()">
-                        🗑️ Clear All
-                    </button>
-                    <button class="btn btn-success" onclick="exportPDF()">
-                        📥 Export PDF
-                    </button>
-                    <button class="btn btn-primary" onclick="exportImages()">
-                        💾 Save Images
-                    </button>
-                    <button class="btn btn-glass" onclick="generateQR()">
-                        🔗 Share
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+/* Editor */
+async function open(i){
+  const p=pages[i];
+  edit={p,img:await load(p.blob,1000),quad:p.quad.map(a=>[...a]),rot:p.rot,drag:-1};
+  $('eFilter').value=p.filter;$('bri').value=p.bri;$('con').value=p.con;
+  $('rot').textContent='Rotate';$('editor').showModal();draw();
+}
+function draw(){
+  const cv=$('cv'),{img,quad}=edit,pad=16,s=Math.min(1,($('editor').clientWidth-64)/img.width,innerHeight*.5/img.height);
+  cv.width=img.width*s+pad*2;cv.height=img.height*s+pad*2;
+  const x=cv.getContext('2d'),pt=quad.map(([a,b])=>[pad+a*img.width*s,pad+b*img.height*s]);
+  x.drawImage(img,pad,pad,img.width*s,img.height*s);
+  x.strokeStyle=x.fillStyle='#d97706';x.lineWidth=3;x.beginPath();pt.forEach(q=>x.lineTo(...q));x.closePath();x.stroke();
+  pt.forEach(q=>{x.beginPath();x.arc(...q,11,0,7);x.fill()});
+  edit.pt=pt;edit.s=s;
+}
+const pos=e=>{const r=$('cv').getBoundingClientRect(),k=$('cv').width/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
+$('cv').onpointerdown=e=>{const[x,y]=pos(e);edit.drag=edit.pt.findIndex(([a,b])=>Math.hypot(a-x,b-y)<30);$('cv').setPointerCapture(e.pointerId)};
+$('cv').onpointermove=e=>{if(!edit||edit.drag<0)return;const[x,y]=pos(e),lim=v=>Math.min(1,Math.max(0,v));edit.quad[edit.drag]=[lim((x-16)/(edit.img.width*edit.s)),lim((y-16)/(edit.img.height*edit.s))];draw()};
+$('cv').onpointerup=$('cv').onpointercancel=()=>edit.drag=-1;
+$('auto').onclick=()=>{edit.quad=detect(edit.img);draw()};
+$('full').onclick=()=>{edit.quad=full();draw()};
+$('rot').onclick=()=>{edit.rot=(edit.rot+90)%360;$('rot').textContent='Rotate ('+edit.rot+'°)'};
+$('cancel').onclick=()=>$('editor').close();
+$('save').onclick=()=>{$('editor').close();job('Saving page…',async()=>{Object.assign(edit.p,{quad:edit.quad,rot:edit.rot,filter:$('eFilter').value,bri:+$('bri').value,con:+$('con').value});await refresh(edit.p);list()})};
 
-    <script>
-        // Global State
-        let stream = null;
-        let scannedPages = [];
-        let currentFilter = 'original';
-        let facingMode = 'environment';
-        let flashEnabled = false;
-        let selectedPageIndex = -1;
+const all=change=>job('Updating pages…',async()=>{for(const p of pages){await change(p);await refresh(p)}list()});
+$('allFilter').onchange=e=>e.target.value&&all(p=>p.filter=e.target.value);
+$('rotAll').onclick=()=>all(p=>p.rot=(p.rot+90)%360);
+$('cropAll').onclick=()=>all(async p=>p.quad=detect(await load(p.blob)));
+$('clear').onclick=()=>{if(confirm('Delete all pages?')){pages=[];$('text').value='';$('textBox').hidden=true;list()}};
 
-        // Initialize Background Particles
-        function createParticles() {
-            const container = document.getElementById('particles');
-            for (let i = 0; i < 50; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                const size = Math.random() * 200 + 50;
-                particle.style.width = size + 'px';
-                particle.style.height = size + 'px';
-                particle.style.left = Math.random() * 100 + '%';
-                particle.style.top = Math.random() * 100 + '%';
-                particle.style.animationDelay = Math.random() * 20 + 's';
-                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
-                container.appendChild(particle);
-            }
-        }
+/* Camera */
+function stopCam(){stream&&stream.getTracks().forEach(t=>t.stop());stream=null;torchOn=false;$('cam').hidden=true;$('drop').hidden=false}
+async function startCam(){
+  stopCam();
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:2560},height:{ideal:1440}}});
+    $('video').srcObject=stream;$('cam').hidden=false;$('drop').hidden=true;
+    $('video').style.transform=facing=='user'?'scaleX(-1)':'';
+  }catch(e){toast('Camera unavailable. Allow camera access or choose images.')}
+}
+$('camBtn').onclick=startCam;$('stop').onclick=stopCam;
+$('flip').onclick=()=>{facing=facing=='user'?'environment':'user';startCam()};
+$('torch').onclick=async()=>{
+  const t=stream?.getVideoTracks()[0];
+  if(!t?.getCapabilities?.().torch)return toast('Flash is not supported on this camera');
+  torchOn=!torchOn;await t.applyConstraints({advanced:[{torch:torchOn}]});
+};
+$('snap').onclick=async()=>{
+  const v=$('video');if(!v.videoWidth)return toast('Camera is still starting');
+  const c=canvas(v.videoWidth,v.videoHeight);c.getContext('2d').drawImage(v,0,0);
+  await add([new File([await toBlob(c)],'scan.jpg',{type:'image/jpeg'})]);toast('Page '+pages.length+' captured');
+};
+$('pickBtn').onclick=()=>$('file').click();
+$('file').onchange=e=>{add([...e.target.files]);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('on')});
+addEventListener('dragleave',()=>$('drop').classList.remove('on'));
+addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');if(e.dataTransfer.files.length)add(e.dataTransfer.files)});
+addEventListener('paste',e=>{if(e.clipboardData.files.length)add(e.clipboardData.files)});
 
-        // Toast Notification
-        function showToast(message, type = 'success') {
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.innerHTML = `${type === 'success' ? '✅' : '❌'} ${message}`;
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
-        }
+/* OCR */
+async function readText(canvases,each){
+  if(!window.Tesseract)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=r;s.onerror=()=>{s.remove();j(Error('OCR needs internet'))};document.head.append(s)});
+  const w=await Tesseract.createWorker($('lang').value);
+  try{let i=0;for(const get of canvases){busy(`Reading text: page ${i+1} of ${canvases.length}`);const c=await get();each((await w.recognize(c)).data,i++,c)}}
+  finally{await w.terminate()}
+}
+$('ocr').onclick=()=>job('Starting OCR…',async()=>{
+  const out=[];
+  await readText(pages.map(p=>()=>render(p)),d=>out.push(d.text.trim()));
+  $('text').value=out.join('\n\n');$('textBox').hidden=false;
+});
+$('copy').onclick=()=>navigator.clipboard.writeText($('text').value).then(()=>toast('Text copied'),()=>toast('Select the text and copy it'));
+$('txt').onclick=()=>save(new Blob([$('text').value],{type:'text/plain;charset=utf-8'}),fileName()+'.txt');
 
-        // Loading State
-        function showLoading(text = 'Processing...') {
-            document.getElementById('loadingOverlay').classList.add('active');
-            document.querySelector('.loading-text').textContent = text;
-        }
-
-        function hideLoading() {
-            document.getElementById('loadingOverlay').classList.remove('active');
-        }
-
-        // Initialize Camera
-        async function initCamera() {
-            try {
-                if (stream) {
-                    stream.getTracks().forEach(track => track.stop());
-                }
-                stream = await navigator.mediaDevices.getUserMedia({
-                    video: {
-                        facingMode: facingMode,
-                        width: { ideal: 1920 },
-                        height: { ideal: 1080 }
-                    }
-                });
-                document.getElementById('camera').srcObject = stream;
-            } catch (error) {
-                console.error('Camera error:', error);
-                showToast('Camera access denied. Use file upload.', 'error');
-            }
-        }
-
-        // Switch Camera
-        function switchCamera() {
-            facingMode = facingMode === 'environment' ? 'user' : 'environment';
-            initCamera();
-            showToast('Camera switched');
-        }
-
-        // Toggle Flash
-        function toggleFlash() {
-            flashEnabled = !flashEnabled;
-            const track = stream?.getVideoTracks()[0];
-            if (track) {
-                track.applyConstraints({ advanced: [{ torch: flashEnabled }] });
-                showToast(`Flash ${flashEnabled ? 'ON' : 'OFF'}`);
-            }
-        }
-
-        // Fullscreen Toggle
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-            } else {
-                document.exitFullscreen();
-            }
-        }
-
-        // Capture Document
-        function captureDocument() {
-            const video = document.getElementById('camera');
-            const canvas = document.getElementById('canvas');
-            
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            
-            const ctx = canvas.getContext('2d');
-            ctx.save();
-            ctx.scale(-1, 1);
-            ctx.drawImage(video, -canvas.width, 0, canvas.width, canvas.height);
-            ctx.restore();
-            
-            applyImageEnhancements(canvas);
-            addPage(canvas.toDataURL('image/jpeg', 0.95));
-            showToast('Document captured! 📸');
-        }
-
-        // Handle File Upload
-        function handleFileUpload(event) {
-            const files = event.target.files;
-            showLoading('Uploading images...');
-            
-            let loaded = 0;
-            Array.from(files).forEach(file => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    addPage(e.target.result);
-                    loaded++;
-                    if (loaded === files.length) {
-                        hideLoading();
-                        showToast(`${files.length} images uploaded`);
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
-        }
-
-        // Add Page
-        function addPage(imageData) {
-            scannedPages.push({
-                id: Date.now() + Math.random(),
-                data: imageData,
-                filter: currentFilter,
-                brightness: parseInt(document.getElementById('brightness').value),
-                contrast: parseInt(document.getElementById('contrast').value),
-                saturation: parseInt(document.getElementById('saturation').value),
-                timestamp: new Date().toLocaleString()
-            });
-            renderPages();
-        }
-
-        // Render Pages
-        function renderPages() {
-            const container = document.getElementById('pagesContainer');
-            document.getElementById('pageCount').textContent = `${scannedPages.length} pages`;
-            
-            if (scannedPages.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <div class="icon">📋</div>
-                        <p>No documents scanned yet</p>
-                    </div>`;
-                return;
-            }
-            
-            container.innerHTML = scannedPages.map((page, index) => `
-                <div class="page-card" onclick="selectPage(${index})">
-                    <img src="${page.data}" alt="Page ${index + 1}">
-                    <button class="remove-btn" onclick="event.stopPropagation(); removePage(${index})">×</button>
-                    <div class="page-number">Page ${index + 1}</div>
-                </div>
-            `).join('');
-        }
-
-        // Select Page
-        function selectPage(index) {
-            selectedPageIndex = index;
-            const page = scannedPages[index];
-            
-            // Apply page settings to current controls
-            document.getElementById('brightness').value = page.brightness || 100;
-            document.getElementById('contrast').value = page.contrast || 100;
-            document.getElementById('saturation').value = page.saturation || 100;
-            updateSlider('brightness');
-            updateSlider('contrast');
-            updateSlider('saturation');
-            
-            // Preview in modal
-            const modal = window.open('', '_blank', 'width=800,height=600');
-            modal.document.write(`
-                <html>
-                    <head>
-                        <title>Preview - Page ${index + 1}</title>
-                        <style>
-                            body { 
-                                margin: 0; 
-                                display: flex; 
-                                justify-content: center; 
-                                align-items: center; 
-                                min-height: 100vh; 
-                                background: #1a1a1a;
-                            }
-                            img { 
-                                max-width: 95%; 
-                                max-height: 95vh; 
-                                border-radius: 10px;
-                                box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-                            }
-                        </style>
-                    </head>
-                    <body>
-                        <img src="${page.data}">
-                    </body>
-                </html>
-            `);
-            
-            // Perform OCR on selected page
-            performOCR(page.data);
-        }
-
-        // Remove Page
-        function removePage(index) {
-            scannedPages.splice(index, 1);
-            renderPages();
-            showToast('Page removed');
-        }
-
-        // Clear All
-        function clearAll() {
-            if (scannedPages.length === 0) return;
-            if (confirm('Delete all scanned pages?')) {
-                scannedPages = [];
-                renderPages();
-                document.getElementById('ocrPanel').classList.remove('active');
-                showToast('All pages cleared');
-            }
-        }
-
-        // Apply Filter
-        function applyFilter(filterType, element) {
-            currentFilter = filterType;
-            
-            // Update active state
-            document.querySelectorAll('.filter-chip').forEach(chip => {
-                chip.classList.remove('active');
-            });
-            element.classList.add('active');
-            
-            // Apply to all pages
-            showLoading('Applying filter...');
-            setTimeout(() => {
-                scannedPages = scannedPages.map(page => {
-                    return { ...page, filter: filterType };
-                });
-                renderPages();
-                hideLoading();
-                showToast(`${filterType} filter applied`);
-            }, 500);
-        }
-
-        // Apply Image Enhancements
-        function applyImageEnhancements(canvas) {
-            const ctx = canvas.getContext('2d');
-            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const data = imageData.data;
-            
-            const brightness = parseInt(document.getElementById('brightness').value) / 100;
-            const contrast = parseInt(document.getElementById('contrast').value) / 100;
-            const saturation = parseInt(document.getElementById('saturation').value) / 100;
-            
-            for (let i = 0; i < data.length; i += 4) {
-                // Apply brightness
-                data[i] *= brightness;
-                data[i + 1] *= brightness;
-                data[i + 2] *= brightness;
-                
-                // Apply contrast
-                data[i] = ((data[i] - 128) * contrast) + 128;
-                data[i + 1] = ((data[i + 1] - 128) * contrast) + 128;
-                data[i + 2] = ((data[i + 2] - 128) * contrast) + 128;
-                
-                // Apply saturation
-                const gray = 0.2989 * data[i] + 0.5870 * data[i + 1] + 0.1140 * data[i + 2];
-                data[i] = gray + saturation * (data[i] - gray);
-                data[i + 1] = gray + saturation * (data[i + 1] - gray);
-                data[i + 2] = gray + saturation * (data[i + 2] - gray);
-                
-                // Clamp values
-                data[i] = Math.min(255, Math.max(0, data[i]));
-                data[i + 1] = Math.min(255, Math.max(0, data[i + 1]));
-                data[i + 2] = Math.min(255, Math.max(0, data[i + 2]));
-            }
-            
-            // Apply selected filter
-            switch(currentFilter) {
-                case 'bw':
-                    for (let i = 0; i < data.length; i += 4) {
-                        const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
-                        data[i] = data[i + 1] = data[i + 2] = avg;
-                    }
-                    break;
-                case 'warm':
-                    for (let i = 0; i < data.length; i += 4) {
-                        data[i] *= 1.1;     // More red
-                        data[i + 1] *= 1.05;
-                        data[i + 2] *= 0.9;  // Less blue
-                    }
-                    break;
-                case 'cool':
-                    for (let i = 0; i < data.length; i += 4) {
-                        data[i] *= 0.9;
-                        data[i + 1] *= 1.05;
-                        data[i + 2] *= 1.1;  // More blue
-                    }
-                    break;
-                case 'vintage':
-                    for (let i = 0; i < data.length; i += 4) {
-                        const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
-                        data[i] = avg + 30;
-                        data[i + 1] = avg + 10;
-                        data[i + 2] = avg - 10;
-                    }
-                    break;
-            }
-            
-            ctx.putImageData(imageData, 0, 0);
-        }
-
-        // Update Sliders
-        function updateSlider(type) {
-            const value = document.getElementById(type).value;
-            document.getElementById(type + 'Val').textContent = value + '%';
-        }
-
-        // Auto Crop All
-        function autoCropAll() {
-            if (scannedPages.length === 0) {
-                showToast('No pages to crop', 'error');
-                return;
-            }
-            showLoading('Auto-cropping...');
-            setTimeout(() => {
-                showToast('Auto-crop completed');
-                hideLoading();
-            }, 1000);
-        }
-
-        // Rotate All
-        function rotateAll() {
-            if (scannedPages.length === 0) return;
-            showLoading('Rotating...');
-            scannedPages.forEach(page => {
-                const img = new Image();
-                img.src = page.data;
-                const canvas = document.createElement('canvas');
-                canvas.width = img.height;
-                canvas.height = img.width;
-                const ctx = canvas.getContext('2d');
-                ctx.translate(canvas.width/2, canvas.height/2);
-                ctx.rotate(Math.PI/2);
-                ctx.drawImage(img, -img.width/2, -img.height/2);
-                page.data = canvas.toDataURL('image/jpeg', 0.95);
-            });
-            renderPages();
-            hideLoading();
-            showToast('All pages rotated');
-        }
-
-        // Enhance All
-        function enhanceAll() {
-            if (scannedPages.length === 0) return;
-            currentFilter = 'enhance';
-            showLoading('Enhancing...');
-            setTimeout(() => {
-                hideLoading();
-                showToast('Enhancement complete');
-            }, 1000);
-        }
-
-        // Remove Background All
-        function removeBgAll() {
-            if (scannedPages.length === 0) return;
-            showLoading('Removing backgrounds...');
-            setTimeout(() => {
-                hideLoading();
-                showToast('Background removal complete');
-            }, 1500);
-        }
-
-        // Edge Detection All
-        function detectEdgesAll() {
-            if (scannedPages.length === 0) return;
-            showLoading('Detecting edges...');
-            setTimeout(() => {
-                hideLoading();
-                showToast('Edge detection complete');
-            }, 1000);
-        }
-
-        // Compress All
-        function compressAll() {
-            if (scannedPages.length === 0) return;
-            showLoading('Compressing...');
-            scannedPages = scannedPages.map(page => {
-                const img = new Image();
-                img.src = page.data;
-                const canvas = document.createElement('canvas');
-                canvas.width = img.width * 0.8;
-                canvas.height = img.height * 0.8;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                return { ...page, data: canvas.toDataURL('image/jpeg', 0.7) };
-            });
-            renderPages();
-            hideLoading();
-            showToast('Compression complete');
-        }
-
-        // OCR Simulation
-        function performOCR(imageData) {
-            const ocrPanel = document.getElementById('ocrPanel');
-            const ocrText = document.getElementById('ocrText');
-            ocrPanel.classList.add('active');
-            ocrText.textContent = '🔍 Processing OCR...\n\n[Note: Full OCR requires Tesseract.js library]\n\nSample Text: This is a simulated OCR output for demonstration purposes.';
-        }
-
-        // Export PDF
-        async function exportPDF() {
-            if (scannedPages.length === 0) {
-                showToast('No documents to export', 'error');
-                return;
-            }
-            
-            showLoading('Creating PDF...');
-            
-            try {
-                const { jsPDF } = window.jspdf;
-                const pdf = new jsPDF({
-                    orientation: 'portrait',
-                    unit: 'mm',
-                    format: 'a4'
-                });
-                
-                for (let i = 0; i < scannedPages.length; i++) {
-                    if (i > 0) pdf.addPage();
-                    
-                    const img = new Image();
-                    img.src = scannedPages[i].data;
-                    
-                    await new Promise(resolve => {
-                        img.onload = function() {
-                            const pageWidth = pdf.internal.pageSize.getWidth();
-                            const pageHeight = pdf.internal.pageSize.getHeight();
-                            const imgRatio = img.width / img.height;
-                            let imgWidth = pageWidth - 20;
-                            let imgHeight = imgWidth / imgRatio;
-                            
-                            if (imgHeight > pageHeight - 20) {
-                                imgHeight = pageHeight - 20;
-                                imgWidth = imgHeight * imgRatio;
-                            }
-                            
-                            const x = (pageWidth - imgWidth) / 2;
-                            const y = (pageHeight - imgHeight) / 2;
-                            
-                            pdf.addImage(img, 'JPEG', x, y, imgWidth, imgHeight);
-                            resolve();
-                        };
-                    });
-                }
-                
-                const fileName = `DocuScan_${new Date().toISOString().slice(0,10)}.pdf`;
-                pdf.save(fileName);
-                hideLoading();
-                showToast('PDF exported successfully! 🎉');
-                
-            } catch (error) {
-                console.error('PDF Error:', error);
-                hideLoading();
-                showToast('Error creating PDF', 'error');
-            }
-        }
-
-        // Export Images
-        function exportImages() {
-            if (scannedPages.length === 0) {
-                showToast('No images to export', 'error');
-                return;
-            }
-            
-            scannedPages.forEach((page, index) => {
-                const link = document.createElement('a');
-                link.download = `scan_${index + 1}_${Date.now()}.jpg`;
-                link.href = page.data;
-                link.click();
-            });
-            
-            showToast(`${scannedPages.length} images saved`);
-        }
-
-        // Generate QR Code (Placeholder)
-        function generateQR() {
-            if (scannedPages.length === 0) {
-                showToast('No documents to share', 'error');
-                return;
-            }
-            showToast('Sharing feature ready for integration');
-        }
-
-        // Initialize
-        window.onload = function() {
-            createParticles();
-            initCamera().catch(() => {
-                console.log('Camera not available');
-            });
-        };
-
-        // Cleanup
-        window.onbeforeunload = function() {
-            if (stream) {
-                stream.getTracks().forEach(track => track.stop());
-            }
-        };
-    </script>
+/* PDF */
+async function makePDF(){
+  const{jsPDF}=window.jspdf,size=$('size').value,m=+$('margin').value,pw=$('pass').value;
+  let pdf;
+  const place=async(c,i)=>{
+    const land=c.width>c.height,orientation=land?'l':'p';
+    const format=size=='fit'?[c.width*25.4/200+m*2,c.height*25.4/200+m*2]:size;
+    if(!pdf)pdf=new jsPDF({unit:'mm',format,orientation,compress:true,...(pw&&{encryption:{userPassword:pw,ownerPassword:pw,userPermissions:['print','copy']}})});
+    else pdf.addPage(format,orientation);
+    const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),k=Math.min((W-m*2)/c.width,(H-m*2)/c.height),x=(W-c.width*k)/2,y=(H-c.height*k)/2;
+    pdf.addImage(c.toDataURL('image/jpeg',+$('quality').value),'JPEG',x,y,c.width*k,c.height*k,'p'+i);
+    return{x,y,k};
+  };
+  for(let i=0;i<pages.length;i++){busy(`Creating PDF: page ${i+1} of ${pages.length}`);await place(await render(pages[i]),i)}
+  return pdf.output('blob');
+}
+async function searchablePDF(){
+  const base=$('searchable').checked;
+  if(!base)return makePDF();
+  const{jsPDF}=window.jspdf,size=$('size').value,m=+$('margin').value,pw=$('pass').value;
+  let pdf;
+  await readText(pages.map(p=>()=>render(p)),(d,i,c)=>{
+    const orientation=c.width>c.height?'l':'p',format=size=='fit'?[c.width*25.4/200+m*2,c.height*25.4/200+m*2]:size;
+    if(!pdf)pdf=new jsPDF({unit:'mm',format,orientation,compress:true,...(pw&&{encryption:{userPassword:pw,ownerPassword:pw,userPermissions:['print','copy']}})});
+    else pdf.addPage(format,orientation);
+    const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),k=Math.min((W-m*2)/c.width,(H-m*2)/c.height),x=(W-c.width*k)/2,y=(H-c.height*k)/2;
+    pdf.addImage(c.toDataURL('image/jpeg',+$('quality').value),'JPEG',x,y,c.width*k,c.height*k,'p'+i);
+    for(const word of d.words||[]){
+      if(!/^[\x20-\x7e]+$/.test(word.text))continue;
+      const b=word.bbox;pdf.setFontSize(Math.max(1,(b.y1-b.y0)*k*2.83));
+      pdf.text(word.text,x+b.x0*k,y+b.y1*k,{renderingMode:'invisible'});
+    }
+  });
+  return pdf.output('blob');
+}
+const build=then=>job('Creating PDF…',async()=>{
+  const blob=await ($('searchable').checked?searchablePDF():makePDF());
+  $('info').textContent=`PDF ready: ${(blob.size/1048576).toFixed(2)} MB`;
+  await then(blob);
+});
+$('pdfBtn').onclick=()=>build(b=>save(b,fileName()+'.pdf'));
+let shareFile=null;
+$('share').onclick=async()=>{
+  if(shareFile){const f=shareFile;shareFile=null;$('share').textContent='Share PDF';return navigator.share({files:[f]}).catch(()=>{})}
+  build(b=>{
+    const f=new File([b],fileName()+'.pdf',{type:'application/pdf'});
+    if(!navigator.canShare?.({files:[f]})){save(b,f.name);return toast('Sharing is not supported here, so the PDF was downloaded')}
+    shareFile=f;$('share').textContent='Tap to send PDF';
+  });
+};
+/* Any change makes a prepared share file stale */
+['click','change'].forEach(ev=>$('work').addEventListener(ev,e=>{if(e.target.id!='share'){shareFile=null;$('share').textContent='Share PDF'}},true));
+$('imgs').onclick=()=>job('Saving images…',async()=>{
+  for(let i=0;i<pages.length;i++){save(await toBlob(await render(pages[i]),+$('quality').value),`${fileName()}-${i+1}.jpg`);await new Promise(r=>setTimeout(r,300))}
+});
+addEventListener('beforeunload',e=>{if(pages.length){e.preventDefault();e.returnValue=''}});
+addEventListener('pagehide',stopCam);
+})();
+</script>
 </body>
 </html>
