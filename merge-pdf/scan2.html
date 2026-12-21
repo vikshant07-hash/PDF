@@ -64,6 +64,10 @@ dialog::backdrop{background:rgba(11,31,56,.7)}
 #cam #snap{width:74px;height:74px;border-radius:50%;background:#fff;border:6px solid var(--accent)}
 #cam label{width:140px}#count2{min-width:90px}
 .stage.shot{animation:shot .3s}@keyframes shot{30%{opacity:.1}}
+#cam .bar{display:flex;justify-content:space-around;align-items:center;gap:6px;padding:8px;flex:none}
+#cam .bar button{padding:9px 12px;white-space:nowrap}#cam .bar:last-child{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;padding-bottom:14px}
+#hint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#0b1f38cc;color:#fff;border-radius:99px;padding:5px 14px;font-size:.8rem;white-space:nowrap}
+.sliders{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:16px}
 </style>
 </head>
 <body>
@@ -76,18 +80,18 @@ dialog::backdrop{background:rgba(11,31,56,.7)}
 <section class="hero"><div class="container">
 <div class="hero-badge"><span class="dot"></span> 100% Browser-based · Files never leave your device</div>
 <h1>Scan Documents to <span>Clean PDF</span></h1>
-<p class="lead">Scan with your camera or add photos, crop and clean each page, then download one PDF.</p>
+<p class="lead">Scan with your camera, crop and clean each page, then download one PDF.</p>
 <div class="tool-card">
 <div class="upload-box" id="drop">
 <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>
-<h2>Scan your document</h2><p>Open the camera, or drag and drop photos here</p>
-<div class="row"><button class="pri" id="camBtn">Open Camera</button><button class="go" id="pickBtn">Browse Images</button><input type="file" id="file" accept="image/*" multiple hidden></div></div>
+<h2>Scan your document</h2><p>Place the paper on a darker surface and open the camera</p>
+<div class="row"><button class="pri" id="camBtn">Open Camera</button></div></div>
 <div id="cam" hidden>
-<div class="row"><button id="stop">✕</button><button id="torch">⚡ Flash</button><button id="gridBtn"># Grid</button><button id="timerBtn">⏱ Off</button><button id="auto2">Auto capture</button><button id="flip">🔄</button></div>
-<div class="stage" id="stage"><video id="video" autoplay playsinline muted></video><svg id="ov" preserveAspectRatio="xMidYMid meet"><path id="grid" stroke="#fff6" fill="none" vector-effect="non-scaling-stroke" style="display:none"/><polygon id="poly" fill="#d9770633" stroke="#d97706" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
-<div class="row"><label id="zoomL" hidden>Zoom<input type="range" id="zoom"></label><label id="expL" hidden>Exposure<input type="range" id="exp"></label></div>
-<div class="row"><button class="sel" id="mDoc">Document</button><button id="mId">ID card</button></div>
-<div class="row"><button id="gal">🖼 Gallery</button><button id="snap" aria-label="Capture"></button><button id="count2">Done (0)</button></div>
+<div class="bar"><button id="stop" aria-label="Close">✕</button><button id="torch">⚡</button><button id="gridBtn">Grid</button><button id="timerBtn">⏱ Off</button><button id="auto2">Auto</button><button id="flip" aria-label="Switch camera">🔄</button></div>
+<div class="stage" id="stage"><video id="video" autoplay playsinline muted></video><svg id="ov" preserveAspectRatio="xMidYMid meet"><path id="grid" stroke="#fff6" fill="none" vector-effect="non-scaling-stroke" style="display:none"/><polygon id="poly" fill="#d9770633" stroke="#d97706" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+<p id="hint"></p><div class="sliders"><label id="zoomL" hidden>Zoom<input type="range" id="zoom"></label><label id="expL" hidden>Light<input type="range" id="exp"></label></div></div>
+<div class="bar"><button class="sel" id="mDoc">Document</button><button id="mId">ID card</button></div>
+<div class="bar"><span></span><button id="snap" aria-label="Capture"></button><button id="count2">Done (0)</button></div>
 </div>
 <div id="work" hidden>
 <section class="card">
@@ -115,7 +119,7 @@ dialog::backdrop{background:rgba(11,31,56,.7)}
 </div>
 
 </div></div></section>
-<section class="section"><div class="container"><div class="section-head reveal"><div class="eyebrow">How It Works</div><h2>Three Simple Steps</h2></div><div class="grid"><div class="box reveal"><div class="num">1</div><h3>Scan or add photos</h3><p>Nothing is uploaded. Everything runs in your browser.</p></div><div class="box reveal"><div class="num">2</div><h3>Crop and clean</h3><p>Fix corners, rotate and choose a filter.</p></div><div class="box reveal"><div class="num">3</div><h3>Download</h3><p>Save or share your PDF.</p></div></div></div></section>
+<section class="section"><div class="container"><div class="section-head reveal"><div class="eyebrow">How It Works</div><h2>Three Simple Steps</h2></div><div class="grid"><div class="box reveal"><div class="num">1</div><h3>Scan your pages</h3><p>Nothing is uploaded. Everything runs in your browser.</p></div><div class="box reveal"><div class="num">2</div><h3>Crop and clean</h3><p>Fix corners, rotate and choose a filter.</p></div><div class="box reveal"><div class="num">3</div><h3>Download</h3><p>Save or share your PDF.</p></div></div></div></section>
 <section class="section" style="padding-top:0"><div class="container"><div class="section-head reveal"><div class="eyebrow">More Tools</div><h2>Keep Working With Your PDF</h2></div><div class="grid"><a class="box reveal" href="merge.html"><h3>Merge PDF</h3><p>Combine several PDFs into one file.</p><span class="go-link">Open tool →</span></a><a class="box reveal" href="split.html"><h3>Split PDF</h3><p>Extract pages or split by range.</p><span class="go-link">Open tool →</span></a><a class="box reveal" href="lock.html"><h3>Protect PDF</h3><p>Add a password to your document.</p><span class="go-link">Open tool →</span></a><a class="box reveal" href="compress.html"><h3>Compress PDF</h3><p>Reduce PDF size to a target.</p><span class="go-link">Open tool →</span></a></div></div></section>
 <section class="section" style="padding-top:0"><div class="container"><div class="cta reveal"><h2>Need another PDF tool?</h2><p>Merge, split, protect and more — all free, all private.</p><a href="tools.html">Explore All Tools</a></div></div></section>
 </main>
@@ -154,25 +158,56 @@ async function load(blob,max=2200){
   x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close();return c;
 }
 
-/* Paper detection: Otsu threshold, largest bright region, its 4 extreme points */
-function detect(src){
-  const s=300/Math.max(src.width,src.height),c=canvas(src.width*s,src.height*s),x=c.getContext('2d',{willReadFrequently:true});
-  x.drawImage(src,0,0,c.width,c.height);
-  const W=c.width,H=c.height,d=x.getImageData(0,0,W,H).data,g=new Uint8Array(W*H),hist=Array(256).fill(0);
-  let sum=0;
-  for(let i=0;i<g.length;i++){g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;hist[g[i]]++;sum+=g[i]}
-  let n=0,part=0,best=0,th=128;
-  for(let t=0;t<256;t++){n+=hist[t];part+=t*hist[t];const m=g.length-n;if(!n||!m)continue;const v=n*m*(part/n-(sum-part)/m)**2;if(v>best){best=v;th=t}}
-  const seen=new Uint8Array(W*H);let top=[];
-  for(let i=0;i<g.length;i++){
-    if(seen[i]||g[i]<=th)continue;
-    const q=[i];seen[i]=1;
-    for(let k=0;k<q.length;k++){const p=q[k],px=p%W;for(const o of[px?p-1:-1,px<W-1?p+1:-1,p-W,p+W])if(o>=0&&o<g.length&&!seen[o]&&g[o]>th){seen[o]=1;q.push(o)}}
-    if(q.length>top.length)top=q;
+/* Paper detection: several thresholds, convex hull to 4 corners, scored by edge strength */
+function findQuad(d,W,H){
+  const N=W*H,raw=new Float32Array(N),g=new Float32Array(N),hist=Array(256).fill(0);
+  for(let i=0;i<N;i++){const r=d[i*4],gr=d[i*4+1],b=d[i*4+2];raw[i]=Math.max(0,r*.3+gr*.59+b*.11-(Math.max(r,gr,b)-Math.min(r,gr,b))*.5)}
+  for(const pick of[Math.max,Math.min])for(const[dx,dy]of[[1,0],[0,1]]){
+    const o=raw.slice();
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){let v=o[y*W+x];for(let k=-4;k<=4;k++){const X=x+k*dx,Y=y+k*dy;if(X>=0&&Y>=0&&X<W&&Y<H)v=pick(v,o[Y*W+X])}raw[y*W+x]=v}
   }
-  if(top.length<g.length*.2)return full();
-  const pick=f=>{let b=top[0],v=-1e9;for(const p of top){const s=f(p%W,p/W|0);if(s>v){v=s;b=p}}return[(b%W)/(W-1),(b/W|0)/(H-1)]};
-  return[pick((a,b)=>-a-b),pick((a,b)=>a-b),pick((a,b)=>a+b),pick((a,b)=>b-a)];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){let t=0,n=0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<W&&Y<H){t+=raw[Y*W+X];n++}}g[y*W+x]=t/n;hist[t/n|0]++}
+  let sum=0,n=0,part=0,top=0,otsu=128;
+  hist.forEach((c,t)=>sum+=c*t);
+  for(let t=0;t<256;t++){n+=hist[t];part+=t*hist[t];const m=N-n;if(!n||!m)continue;const v=n*m*(part/n-(sum-part)/m)**2;if(v>top){top=v;otsu=t}}
+  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0))/2;
+  const at=(x,y)=>g[Math.min(H-1,Math.max(0,y|0))*W+Math.min(W-1,Math.max(0,x|0))];
+  let best=null,bestScore=0;
+  for(const off of[-40,-20,0,20,40]){
+    const th=otsu+off,m=new Uint8Array(N),seen=new Uint8Array(N);
+    for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){const i=y*W+x;m[i]=g[i]>th&&g[i-2]>th&&g[i+2]>th&&g[i-2*W]>th&&g[i+2*W]>th?1:0}
+    for(let i=0;i<N;i++){
+      if(!m[i]||seen[i])continue;
+      const q=[i];seen[i]=1;
+      for(let k=0;k<q.length;k++){const p=q[k];for(const o of[p-1,p+1,p-W,p+W])if(m[o]&&!seen[o]){seen[o]=1;q.push(o)}}
+      if(q.length<N*.1)continue;
+      const lo={},hi={};
+      for(const p of q){const x=p%W,y=p/W|0;if(!(y in lo)||x<lo[y])lo[y]=x;if(!(y in hi)||x>hi[y])hi[y]=x}
+      const pts=Object.keys(lo).flatMap(y=>[[lo[y],+y],[hi[y],+y]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+      const half=list=>{const h=[];for(const p of list){while(h.length>1&&cross(h[h.length-2],h[h.length-1],p)<=0)h.pop();h.push(p)}h.pop();return h};
+      const hull=half(pts).concat(half([...pts].reverse()));
+      while(hull.length>4){let k=0,v=1e18;hull.forEach((p,j)=>{const a=Math.abs(cross(hull[(j+hull.length-1)%hull.length],p,hull[(j+1)%hull.length]));if(a<v){v=a;k=j}});hull.splice(k,1)}
+      if(hull.length<4)continue;
+      const A=area(hull),span=Object.keys(lo).reduce((t,y)=>t+hi[y]-lo[y]+1,0),fill=Math.min(span,A)/Math.max(span,A);
+      if(fill<.7||A>N*.97)continue;
+      const cx=hull.reduce((s,p)=>s+p[0],0)/4,cy=hull.reduce((s,p)=>s+p[1],0)/4;
+      let edge=0;
+      hull.forEach((a,j)=>{const b=hull[(j+1)%4],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let nx=(b[1]-a[1])/L,ny=(a[0]-b[0])/L;if((a[0]-cx)*nx+(a[1]-cy)*ny<0){nx=-nx;ny=-ny}
+        for(let t=.1;t<.91;t+=.05){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;edge+=Math.max(0,at(x-nx*4,y-ny*4)-at(x+nx*4,y+ny*4))}});
+      const score=edge*fill**3*Math.sqrt(A/N);
+      if(score>bestScore){bestScore=score;best=hull.map(([x,y])=>{const k=1+1.5/(Math.hypot(x-cx,y-cy)||1);return[cx+(x-cx)*k,cy+(y-cy)*k,Math.atan2(y-cy,x-cx)]})}
+    }
+  }
+  if(!best)return null;
+  best.sort((a,b)=>a[2]-b[2]);
+  let f=0;best.forEach((p,i)=>{if(p[0]+p[1]<best[f][0]+best[f][1])f=i});
+  return[0,1,2,3].map(i=>best[(f+i)%4]).map(([x,y])=>[Math.min(1,Math.max(0,x/(W-1))),Math.min(1,Math.max(0,y/(H-1)))]);
+}
+function detect(src){
+  const s=360/Math.max(src.width,src.height),c=canvas(src.width*s,src.height*s),x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(src,0,0,c.width,c.height);
+  return findQuad(x.getImageData(0,0,c.width,c.height).data,c.width,c.height)||full();
 }
 
 /* Perspective correction */
@@ -249,16 +284,6 @@ function list(){
   $('count').textContent=pages.length+(pages.length==1?' page':' pages');
   $('pages').innerHTML=pages.map((p,i)=>`<div class="page" draggable="true" data-i="${i}"><img src="${p.thumb}" alt="Edit page ${i+1}" data-a="edit"><div>Page ${i+1}</div><button data-a="left" aria-label="Move earlier">◀</button><button data-a="edit">Edit</button><button data-a="right" aria-label="Move later">▶</button><button data-a="del" aria-label="Delete">✕</button></div>`).join('');
 }
-async function add(files){
-  const imgs=[...files].filter(f=>f.type.startsWith('image/'));
-  if(!imgs.length)return toast('Choose an image file (JPG, PNG or WebP)');
-  await job('Adding pages…',async()=>{
-    for(const f of imgs){
-      const c=await load(f),p={blob:await toBlob(c),quad:detect(c),rot:0,filter:'magic',bri:0,con:100};
-      await refresh(p);pages.push(p);list();
-    }
-  });
-}
 function move(a,b){if(b<0||b>=pages.length)return;pages.splice(b,0,pages.splice(a,1)[0]);list()}
 $('pages').onclick=e=>{
   const a=e.target.dataset.a;if(!a)return;
@@ -288,11 +313,12 @@ function draw(){
   x.strokeStyle=x.fillStyle='#d97706';x.lineWidth=3;x.beginPath();pt.forEach(q=>x.lineTo(...q));x.closePath();x.stroke();
   pt.forEach(q=>{x.beginPath();x.arc(...q,11,0,7);x.fill()});
   edit.pt=pt;edit.s=s;
+  if(edit.drag>=0){const[px,py]=pt[edit.drag],lx=px<cv.width/2?cv.width-62:62;x.save();x.beginPath();x.arc(lx,62,56,0,7);x.clip();x.fillStyle='#000';x.fillRect(lx-56,6,112,112);x.drawImage(cv,px-22,py-22,44,44,lx-56,6,112,112);x.restore();x.strokeRect(lx-1,61,2,2)}
 }
 const pos=e=>{const r=$('cv').getBoundingClientRect(),k=$('cv').width/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
 $('cv').onpointerdown=e=>{const[x,y]=pos(e);edit.drag=edit.pt.findIndex(([a,b])=>Math.hypot(a-x,b-y)<30);$('cv').setPointerCapture(e.pointerId)};
 $('cv').onpointermove=e=>{if(!edit||edit.drag<0)return;const[x,y]=pos(e),lim=v=>Math.min(1,Math.max(0,v));edit.quad[edit.drag]=[lim((x-16)/(edit.img.width*edit.s)),lim((y-16)/(edit.img.height*edit.s))];draw()};
-$('cv').onpointerup=$('cv').onpointercancel=()=>edit.drag=-1;
+$('cv').onpointerup=$('cv').onpointercancel=()=>{edit.drag=-1;draw()};
 $('auto').onclick=()=>{edit.quad=detect(edit.img);draw()};
 $('full').onclick=()=>{edit.quad=full();draw()};
 $('rot').onclick=()=>{edit.rot=(edit.rot+90)%360;$('rot').textContent='Rotate ('+edit.rot+'°)'};
@@ -306,13 +332,13 @@ $('cropAll').onclick=()=>all(async p=>p.quad=detect(await load(p.blob)));
 $('clear').onclick=()=>{if(confirm('Delete all pages?')){pages=[];$('text').value='';$('textBox').hidden=true;list()}};
 
 /* Camera */
-let timerSec=0,autoCap=false,idMode=false,sides=[],loop,last=null,still=0,armed=true,counting=false;
+let chain=Promise.resolve(),timerSec=0,autoCap=false,idMode=false,sides=[],loop,last=null,still=0,armed=true,counting=false;
 const track=()=>stream?.getVideoTracks()[0];
 function stopCam(){clearInterval(loop);stream&&stream.getTracks().forEach(t=>t.stop());stream=null;torchOn=false;sides=[];$('cam').hidden=true;document.body.style.overflow=''}
 async function startCam(){
   stopCam();
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:3840},height:{ideal:2160}}});
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:2560},height:{ideal:1920}}});
     const v=$('video');v.srcObject=stream;$('cam').hidden=false;document.body.style.overflow='hidden';$('count2').textContent=`Done (${pages.length})`;
     v.style.transform=$('ov').style.transform=facing=='user'?'scaleX(-1)':'';
     v.onloadedmetadata=v.onresize=()=>{const W=v.videoWidth,H=v.videoHeight;$('ov').setAttribute('viewBox',`0 0 ${W} ${H}`);$('grid').setAttribute('d',`M${W/3} 0V${H}M${W*2/3} 0V${H}M0 ${H/3}H${W}M0 ${H*2/3}H${W}`)};
@@ -322,12 +348,13 @@ async function startCam(){
       if(c){Object.assign(el,{min:c.min,max:c.max,step:c.step||.1});el.value=track().getSettings()[k]??c.min;el.oninput=()=>track().applyConstraints({advanced:[{[k]:+el.value}]})}
     }
     loop=setInterval(watch,450);
-  }catch(e){toast('Camera unavailable. Allow camera access or import images.')}
+  }catch(e){toast(e.name=='NotAllowedError'?'Camera permission is blocked. Allow it in browser settings.':'Camera unavailable. Close other camera apps and retry.')}
 }
 function frame(max){const v=$('video'),s=max?max/v.videoWidth:1,c=canvas(v.videoWidth*s,v.videoHeight*s);c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c}
 function watch(){
-  const v=$('video');if(!v.videoWidth||counting||!$('busy').hidden)return;
+  const v=$('video');if(!v.videoWidth||counting)return;
   const q=detect(frame(300)),found=String(q)!=String(full());
+  $('hint').textContent=found?'Document found. Hold steady':'Keep all 4 corners in view';
   $('poly').setAttribute('points',found?q.map(([a,b])=>a*v.videoWidth+','+b*v.videoHeight).join(' '):'');
   const move=last?Math.max(...q.map((p,i)=>Math.hypot(p[0]-last[i][0],p[1]-last[i][1]))):1;last=q;
   if(move>.08)armed=true;
@@ -340,17 +367,18 @@ async function shoot(){
   counting=true;
   for(let t=timerSec;t>0;t--){toast('Capturing in '+t);await new Promise(r=>setTimeout(r,1000))}
   counting=false;if(!stream)return;
+  const mode=idMode;
   const c=frame();$('stage').classList.add('shot');setTimeout(()=>$('stage').classList.remove('shot'),300);navigator.vibrate?.(40);
-  await job('Saving page…',async()=>{
-    if(!idMode)return addPage(c,detect(c),'magic');
+  chain=chain.then(async()=>{
+    if(!mode)return addPage(c,detect(c),'magic');
     sides.push(warp(c,detect(c)));
     if(sides.length<2)return toast('Front saved. Now capture the back.');
     const a=canvas(1240,1754),x=a.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);
     sides.forEach((m,i)=>{const k=Math.min(720/m.width,600/m.height);x.drawImage(m,620-m.width*k/2,500+i*700-m.height*k/2,m.width*k,m.height*k)});
-    sides=[];await addPage(a,full(),'original');toast('ID card page added');
-  });
+    sides=[];await addPage(a,full(),'original');
+  }).then(()=>stream&&sides.length==0&&toast('Page saved'),e=>{console.error(e);toast('Page not saved. Please scan it again.')});
 }
-$('camBtn').onclick=startCam;$('stop').onclick=$('count2').onclick=stopCam;$('snap').onclick=shoot;
+$('camBtn').onclick=startCam;$('stop').onclick=$('count2').onclick=()=>{stopCam();job('Saving pages…',()=>chain)};$('snap').onclick=shoot;
 $('flip').onclick=()=>{facing=facing=='user'?'environment':'user';startCam()};
 $('torch').onclick=async()=>{if(!track()?.getCapabilities?.().torch)return toast('Flash is not supported on this camera');torchOn=!torchOn;await track().applyConstraints({advanced:[{torch:torchOn}]});$('torch').classList.toggle('sel',torchOn)};
 $('gridBtn').onclick=()=>{const g=$('grid').style;g.display=g.display?'':'none';$('gridBtn').classList.toggle('sel',!g.display)};
@@ -358,18 +386,10 @@ $('timerBtn').onclick=()=>{timerSec=timerSec==0?3:timerSec==3?10:0;$('timerBtn')
 $('auto2').onclick=()=>{autoCap=!autoCap;$('auto2').classList.toggle('sel',autoCap)};
 const setMode=id=>{idMode=id;sides=[];$('mId').classList.toggle('sel',id);$('mDoc').classList.toggle('sel',!id)};
 $('mId').onclick=()=>setMode(true);$('mDoc').onclick=()=>setMode(false);
-$('gal').onclick=()=>{stopCam();$('file').click()};
 addEventListener('scroll',()=>$('nav').classList.toggle('scrolled',scrollY>8),{passive:true});
 $('navBurger').onclick=()=>$('navBurger').setAttribute('aria-expanded',$('navLinks').classList.toggle('open'));
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-$('pickBtn').onclick=()=>$('file').click();
-$('file').onchange=e=>{add([...e.target.files]);e.target.value=''};
-addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('on')});
-addEventListener('dragleave',()=>$('drop').classList.remove('on'));
-addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('on');if(e.dataTransfer.files.length)add(e.dataTransfer.files)});
-addEventListener('paste',e=>{if(e.clipboardData.files.length)add(e.clipboardData.files)});
-
 /* OCR */
 async function readText(canvases,each){
   if(!window.Tesseract)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=r;s.onerror=()=>{s.remove();j(Error('OCR needs internet'))};document.head.append(s)});
@@ -394,9 +414,9 @@ function stamp(pdf,i){
   pdf.setFontSize(10);pdf.setTextColor(15,42,74);
   if($('nums').checked)pdf.text(`${i+1} / ${pages.length}`,W/2,H-4,{align:'center'});
   if(!$('mark').checked)return;
-  let right=W-5;
-  if(logoImg.naturalWidth){const c=canvas(96,96);c.getContext('2d').drawImage(logoImg,0,0,96,96);pdf.addImage(c.toDataURL('image/png'),'PNG',W-11,H-8.5,6,6,'logo');right=W-12.5}
+  const right=W-5;
   pdf.text('PDFBoon',right,H-4,{align:'right'});
+  if(logoImg.naturalWidth){const c=canvas(96,96);c.getContext('2d').drawImage(logoImg,0,0,96,96);pdf.addImage(c.toDataURL('image/png'),'PNG',right-pdf.getTextWidth('PDFBoon')-7.5,H-8.5,6,6,'logo')}
 }
 async function makePDF(){
   const{jsPDF}=window.jspdf,size=$('size').value,m=+$('margin').value,pw=$('pass').value;
